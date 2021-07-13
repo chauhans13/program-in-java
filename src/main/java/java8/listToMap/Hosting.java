@@ -1,8 +1,10 @@
 package java8.listToMap;
 
-import lombok.Data;
+import lombok.*;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Hosting {
     private int Id;
     private String name;
