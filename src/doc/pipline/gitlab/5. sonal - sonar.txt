@@ -1,0 +1,181 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612207494:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image sa-bss-sd-docker.artifactory.rosetta.ericssondevops.com/sonarsource/sonar-scanner-cli ...
+[0;msection_end:1612207494:prepare_executor
+[0Ksection_start:1612207494:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12853-concurrent-0hz9dv to be running, status is Pending
+Waiting for pod dxpsd-auto/runner-zhnhzxcb-project-12853-concurrent-0hz9dv to be running, status is Pending
+Running on runner-zhnhzxcb-project-12853-concurrent-0hz9dv via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612207500:prepare_script
+[0Ksection_start:1612207500:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 14e7efc1 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612207504:get_sources
+[0Ksection_start:1612207504:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for lint (3428787)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428787 responseStatus[0;m=200 OK token[0;m=9BHu_nEy
+[32;1mDownloading artifacts for code-coverage (3428788)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428788 responseStatus[0;m=200 OK token[0;m=iDuL_pmk
+[32;1mDownloading artifacts for init-release (3428789)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428789 responseStatus[0;m=200 OK token[0;m=okfzjc1Y
+[32;1mDownloading artifacts for build (3428790)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428790 responseStatus[0;m=200 OK token[0;m=5mS4cV84
+section_end:1612207530:download_artifacts
+[0Ksection_start:1612207530:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ . /etc/os-release; if [ $ID == "debian" ]; then apt-get update -y; apt-get install -y python3 git curl openssh-client; elif [ $ID == "alpine" ]; then apk add --update --no-cache python3 git curl openssh-client; fi[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.11/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.11/community/x86_64/APKINDEX.tar.gz
+(1/4) Installing curl (7.67.0-r3)
+(2/4) Installing openssh-keygen (8.1_p1-r0)
+(3/4) Installing libedit (20191211.3.1-r0)
+(4/4) Installing openssh-client (8.1_p1-r0)
+Executing busybox-1.31.1-r9.trigger
+Executing glibc-bin-2.31-r0.trigger
+/usr/glibc-compat/sbin/ldconfig: /usr/glibc-compat/lib/ld-linux-x86-64.so.2 is not a symbolic link
+
+OK: 112 MiB in 39 packages
+[32;1m$ cat $SSH_CONFIG >> /etc/ssh/ssh_config[0;m
+[32;1m$ eval $(ssh-agent -s)[0;m
+Agent pid 28
+[32;1m$ cat $SSH_PRIVATE_KEY | tr -d '\r' | ssh-add -[0;m
+Identity added: (stdin) (caner.mirzabey@ericsson.com)
+[32;1m$ ssh-keyscan -p 29418 gerrit.ericsson.se >> /etc/ssh/ssh_known_hosts[0;m
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+[32;1m$ git submodule update --init --recursive[0;m
+Submodule 'bob' (ssh://gerrit.ericsson.se:29418/adp-cicd/bob) registered for path 'bob'
+Cloning into '/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/bob'...
+Warning: Permanently added the RSA host key for IP address '[10.221.32.22]:29418' to the list of known hosts.
+Total 2821 (delta 15), reused 2790 (delta 6)
+Submodule path 'bob': checked out '4b0ed5f8ee9f669d764048ed41009fe1538625a7'
+[32;1m$ sonar-scanner -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_LOGIN -Dsonar.projectKey=$CI_PROJECT_NAME -Dsonar.sourceEncoding=UTF-8 -Dsonar.java.source=$JAVA_SOURCE -Dsonar.java.binaries=$JAVA_BINARY -Dsonar.java.libraries=$JAVA_LIB -Dsonar.projectBaseDir=$SONAR_PROJ_DIR -Dsonar.sources=$SOURCE_PATH -Dsonar.coverage.jacoco.xmlReportPaths=$JOCOCO_PATH -Dsonar.findbugs.allowuncompiledcode=$FIND_BUGS -Dsonar.qualitygate.wait=true[0;m
+INFO: Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+INFO: Project root configuration file: NONE
+INFO: SonarScanner 4.5.0.2216
+INFO: Java 11.0.6 AdoptOpenJDK (64-bit)
+INFO: Linux 4.12.14-197.51-default amd64
+INFO: User cache: /opt/sonar-scanner/.sonar/cache
+INFO: Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+INFO: Project root configuration file: NONE
+INFO: Analyzing on SonarQube server 8.4.1
+INFO: Default locale: "en_US", source code encoding: "UTF-8"
+INFO: Load global settings
+INFO: Load global settings (done) | time=535ms
+INFO: Server id: AA3B5C1F-AWeQAX8ZQHdr48UBlGQh
+INFO: User cache: /opt/sonar-scanner/.sonar/cache
+INFO: Load/download plugins
+INFO: Load plugins index
+INFO: Load plugins index (done) | time=276ms
+INFO: Load/download plugins (done) | time=16749ms
+INFO: Process project properties
+INFO: Process project properties (done) | time=10ms
+INFO: Execute project builders
+INFO: Execute project builders (done) | time=4ms
+INFO: Project key: eric-bss-sd-dxp-address-validation-telstra
+INFO: Base dir: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra
+INFO: Working dir: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/.scannerwork
+INFO: Load project settings for component key: 'eric-bss-sd-dxp-address-validation-telstra'
+INFO: Load project settings for component key: 'eric-bss-sd-dxp-address-validation-telstra' (done) | time=311ms
+INFO: Load quality profiles
+INFO: Load quality profiles (done) | time=480ms
+INFO: Auto-configuring with CI 'Gitlab CI'
+INFO: Load active rules
+INFO: Load active rules (done) | time=5381ms
+INFO: Indexing files...
+INFO: Project configuration:
+INFO: 101 files indexed
+INFO: 0 files ignored because of scm ignore settings
+INFO: Quality profile for java: Sonar way
+INFO: Quality profile for yaml: Sonar way example
+INFO: ------------- Run sensors on module eric-bss-sd-dxp-address-validation-telstra
+INFO: Load metrics repository
+INFO: Load metrics repository (done) | time=228ms
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by net.sf.cglib.core.ReflectUtils$1 (file:/opt/sonar-scanner/.sonar/cache/d10bc58fef19b9375930c984f77df98d/sonar-javascript-plugin.jar) to method java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain)
+WARNING: Please consider reporting this to the maintainers of net.sf.cglib.core.ReflectUtils$1
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+INFO: Sensor JavaSquidSensor [java]
+INFO: Configured Java source version (sonar.java.source): 8
+INFO: JavaClasspath initialization
+INFO: JavaClasspath initialization (done) | time=15ms
+INFO: JavaTestClasspath initialization
+INFO: JavaTestClasspath initialization (done) | time=0ms
+INFO: Java Main Files AST scan
+INFO: 87 source files to be analyzed
+INFO: Load project repositories
+INFO: Load project repositories (done) | time=473ms
+INFO: 87/87 source files have been analyzed
+INFO: Java Main Files AST scan (done) | time=6835ms
+INFO: Java Test Files AST scan
+INFO: 0 source files to be analyzed
+INFO: Java Test Files AST scan (done) | time=1ms
+INFO: Java Generated Files AST scan
+INFO: 0/0 source files have been analyzed
+INFO: 0 source files to be analyzed
+INFO: Java Generated Files AST scan (done) | time=0ms
+INFO: Sensor JavaSquidSensor [java] (done) | time=7042ms
+INFO: Sensor Ansible Lint Sensor [ansible]
+INFO: 0/0 source files have been analyzed
+INFO: No active rules found for this plugin, skipping.
+INFO: Sensor Ansible Lint Sensor [ansible] (done) | time=0ms
+INFO: Sensor SurefireSensor [java]
+INFO: parsing [/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/surefire-reports]
+INFO: Sensor SurefireSensor [java] (done) | time=131ms
+INFO: Sensor JavaXmlSensor [java]
+INFO: Sensor JavaXmlSensor [java] (done) | time=2ms
+INFO: Sensor HTML [web]
+INFO: Sensor HTML [web] (done) | time=4ms
+INFO: Sensor YAML Sensor [yaml]
+WARN: Invalid character encountered in file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/resources/swagger-apis/NBRequest.yml at line 10 for encoding UTF-8. Please fix file content or configure the encoding to be used using property 'sonar.sourceEncoding'.
+INFO: Sensor YAML Sensor [yaml] (done) | time=4277ms
+INFO: Sensor JaCoCo XML Report Importer [jacoco]
+INFO: Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+INFO: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=127ms
+INFO: Sensor FindBugs Sensor [findbugs]
+WARN: Findbugs needs sources to be compiled. Please build project before executing sonar or check the location of compiled classes to make it possible for Findbugs to analyse your (sub)project (/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra).
+INFO: Findbugs analysis skipped for this project.
+INFO: Sensor FindBugs Sensor [findbugs] (done) | time=1072ms
+INFO: ------------- Run sensors on project
+INFO: Sensor Zero Coverage Sensor
+INFO: Sensor Zero Coverage Sensor (done) | time=13ms
+INFO: Sensor Java CPD Block Indexer
+INFO: Sensor Java CPD Block Indexer (done) | time=135ms
+INFO: CPD Executor 8 files had no CPD blocks
+INFO: CPD Executor Calculating CPD for 79 files
+INFO: CPD Executor CPD calculation finished (done) | time=33ms
+INFO: Analysis report generated in 89ms, dir size=965 KB
+INFO: Analysis report compressed in 129ms, zip size=359 KB
+INFO: Analysis report uploaded in 719ms
+INFO: ------------- Check Quality Gate status
+INFO: Waiting for the analysis report to be processed (max 300s)
+INFO: QUALITY GATE STATUS: PASSED - View details on https://sonarqube.rosetta.ericssondevops.com/dashboard?id=eric-bss-sd-dxp-address-validation-telstra
+INFO: Executing post-job 'Github PR review job'
+INFO: Shutting down connection pool: curAllocated=0 idleQueues.size=0 waitQueue.size=0 maxWaitQueueLimit=256 closed=false
+INFO: Executing post-job 'Final report'
+INFO: Turn debug info on to get more details (sonar-scanner -X -Dsonar.verbose=true ...).
+INFO: Executing post-job 'Final report'
+INFO: Turn debug info on to get more details (sonar-scanner -X -Dsonar.verbose=true ...).
+INFO: Analysis total time: 35.819 s
+INFO: ------------------------------------------------------------------------
+INFO: EXECUTION SUCCESS
+INFO: ------------------------------------------------------------------------
+INFO: Total time: 56.710s
+Exception in thread "blaze-tick-wheel-executor" INFO: Final Memory: 48M/974M
+INFO: ------------------------------------------------------------------------
+java.lang.NoClassDefFoundError: scala/runtime/java8/JFunction1$mcVI$sp
+section_end:1612207589:step_script
+[0K[32;1mJob succeeded
+[0;m

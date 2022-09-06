@@ -1,0 +1,61 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612208304:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image armdocker.rnd.ericsson.se/proj-bssf-swdp-drop/manifest_cli ...
+[0;msection_end:1612208304:prepare_executor
+[0Ksection_start:1612208304:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0272tc to be running, status is Pending
+Waiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0272tc to be running, status is Pending
+Waiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0272tc to be running, status is Pending
+Running on runner-zhnhzxcb-project-12828-concurrent-0272tc via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612208313:prepare_script
+[0Ksection_start:1612208313:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 7c6b8fa9 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612208318:get_sources
+[0Ksection_start:1612208318:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for release:on-trigger (3428829)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428829 responseStatus[0;m=200 OK token[0;m=YRApuSNZ
+[32;1mDownloading artifacts for upload:artifact (3428830)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428830 responseStatus[0;m=200 OK token[0;m=hV3U_w_R
+section_end:1612208320:download_artifacts
+[0Ksection_start:1612208320:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ mkdir -p manifest-browser[0;m
+[32;1m$ if [[ $CI_PIPELINE_SOURCE == pipeline ]]; # collapsed multi-line command[0;m
+[32;1m$ source manifest.env[0;m
+[32;1m$ echo "$REPO_NAME=$COMMIT_ID" > manifest-browser/commitids.properties[0;m
+[32;1m$ HELM_OF_HELM_CHART_VERSION=$(cat helm/eric-bss-sd-dxp-adaptation-staging/Chart.yaml | grep version | cut -d ':' -f2 | sed 's/ //g')[0;m
+[32;1m$ if [[ $CI_COMMIT_REF_NAME == master && $CI_PIPELINE_SOURCE == pipeline ]]; # collapsed multi-line command[0;m
+[32;1m$ if [[ $CI_COMMIT_REF_NAME == master ]]; then BRANCH_NAME=master; else BRANCH_NAME=hotfix; fi[0;m
+[32;1m$ python /app/manifest/ManifestCLI.py create --verbose --template dxpsd --branch $BRANCH_NAME --build_name $HELM_OF_HELM_CHART_VERSION --git_commit_id_path manifest-browser/commitids.properties --job_name ft-cucumber --job_status passing --job_result_path summary.json --output_id_path manifest-browser/manifestid.properties[0;m
+Welcome to ManifestCLI
+[WARNING] Unrecognized git repo: sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra
+{"artifacts": [], "branch": "master", "buildJobs": [{"endTime": "2021-02-01T19:38:40+00:00", "job_result_url": null, "name": "ft-cucumber", "result": {"errors": 0, "failed": 0, "filtered": 0, "passed": 175, "skipped": 0, "total": 175}, "startTime": "2021-02-01T19:38:40+00:00", "status": "passing"}], "buildName": "1.11.0-4", "createdDate": "2021-02-01T19:38:40.657000Z", "dpRaf": {}, "embeddedServices": [], "git": [], "id": "601858c02a152d064d7bd792", "lastModifiedDate": "2021-02-01T19:38:40.657000Z", "lifeCycleStatus": "passing", "product": "dxpsd", "services": [], "subBuildVersion": 0, "swgw": {}, "urls": {}, "verificationHistory": [], "verificationStatus": 0}
+[32;1m$ echo "dxpsd=${HELM_OF_HELM_CHART_VERSION}" > manifest.properties[0;m
+[32;1m$ python /app/manifest/ManifestCLI.py update --verbose --product dxpsd --build_name $HELM_OF_HELM_CHART_VERSION --services manifest.properties --output_path manifest.json[0;m
+Welcome to ManifestCLI
+{"artifacts": [], "branch": "master", "buildJobs": [{"endTime": "2021-02-01T19:38:40+00:00", "job_result_url": null, "name": "ft-cucumber", "result": {"errors": 0, "failed": 0, "filtered": 0, "passed": 175, "skipped": 0, "total": 175}, "startTime": "2021-02-01T19:38:40+00:00", "status": "passing"}], "buildName": "1.11.0-4", "createdDate": "2021-02-01T19:38:40.657000Z", "dpRaf": {}, "embeddedServices": [], "git": [], "id": "601858c02a152d064d7bd792", "lastModifiedDate": "2021-02-01T19:38:41.070000Z", "lifeCycleStatus": "passing", "product": "dxpsd", "services": [{"manifestId": "601858c02a152d064d7bd792", "name": "dxpsd", "version": "1.11.0-4"}], "subBuildVersion": 0, "swgw": {}, "urls": {}, "verificationHistory": [], "verificationStatus": 0}
+section_end:1612208321:step_script
+[0Ksection_start:1612208321:upload_artifacts_on_success
+[0K[0K[36;1mUploading artifacts for successful job[0;m
+[0;m[32;1mUploading artifacts...[0;m
+manifest.env: found 1 matching files and directories[0;m 
+manifest-browser/commitids.properties: found 1 matching files and directories[0;m 
+summary.json: found 1 matching files and directories[0;m 
+manifest.properties: found 1 matching files and directories[0;m 
+manifest-browser/manifestid.properties: found 1 matching files and directories[0;m 
+manifest.json: found 1 matching files and directories[0;m 
+Uploading artifacts as "archive" to coordinator... ok[0;m  id[0;m=3428832 responseStatus[0;m=201 Created token[0;m=FQ1PSuLx
+section_end:1612208322:upload_artifacts_on_success
+[0K[32;1mJob succeeded
+[0;m

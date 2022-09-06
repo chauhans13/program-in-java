@@ -1,0 +1,138 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612208274:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image sa-bss-sd-docker.artifactory.rosetta.ericssondevops.com/alpine/helm:2.16.9 ...
+[0;msection_end:1612208274:prepare_executor
+[0Ksection_start:1612208274:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0jpscf to be running, status is Pending
+Running on runner-zhnhzxcb-project-12828-concurrent-0jpscf via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612208277:prepare_script
+[0Ksection_start:1612208277:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 7c6b8fa9 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612208281:get_sources
+[0Ksection_start:1612208281:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for release:on-trigger (3428829)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428829 responseStatus[0;m=200 OK token[0;m=YRApuSNZ
+section_end:1612208282:download_artifacts
+[0Ksection_start:1612208282:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ apk add --no-cache bash curl jq git openssl python3 py3-yaml py3-requests[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+(1/32) Installing ncurses-terminfo-base (6.2_p20200523-r0)
+(2/32) Installing ncurses-libs (6.2_p20200523-r0)
+(3/32) Installing readline (8.0.4-r0)
+(4/32) Installing bash (5.0.17-r0)
+Executing bash-5.0.17-r0.post-install
+(5/32) Installing nghttp2-libs (1.41.0-r0)
+(6/32) Installing libcurl (7.69.1-r3)
+(7/32) Installing curl (7.69.1-r3)
+(8/32) Installing expat (2.2.9-r1)
+(9/32) Installing pcre2 (10.35-r0)
+(10/32) Installing git (2.26.2-r0)
+(11/32) Installing oniguruma (6.9.5-r2)
+(12/32) Installing jq (1.6-r1)
+(13/32) Installing openssl (1.1.1i-r0)
+(14/32) Installing libbz2 (1.0.8-r1)
+(15/32) Installing libffi (3.3-r2)
+(16/32) Installing gdbm (1.13-r1)
+(17/32) Installing xz-libs (5.2.5-r0)
+(18/32) Installing sqlite-libs (3.32.1-r0)
+(19/32) Installing python3 (3.8.5-r0)
+(20/32) Installing py3-ordered-set (4.0.1-r0)
+(21/32) Installing py3-appdirs (1.4.4-r1)
+(22/32) Installing py3-parsing (2.4.7-r0)
+(23/32) Installing py3-six (1.15.0-r0)
+(24/32) Installing py3-packaging (20.4-r0)
+(25/32) Installing py3-setuptools (47.0.0-r0)
+(26/32) Installing py3-chardet (3.0.4-r4)
+(27/32) Installing py3-idna (2.9-r0)
+(28/32) Installing py3-certifi (2020.4.5.1-r0)
+(29/32) Installing py3-urllib3 (1.25.9-r0)
+(30/32) Installing py3-requests (2.23.0-r0)
+(31/32) Installing yaml (0.2.4-r1)
+(32/32) Installing py3-yaml (5.3.1-r1)
+Executing busybox-1.31.1-r16.trigger
+OK: 79 MiB in 47 packages
+[32;1m$ ln -sf python3 /usr/bin/python[0;m
+[32;1m$ apk add --no-cache curl[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+OK: 79 MiB in 47 packages
+[32;1m$ helm init --client-only --stable-repo-url https://charts.helm.sh/stable[0;m
+Creating /root/.helm 
+Creating /root/.helm/repository 
+Creating /root/.helm/repository/cache 
+Creating /root/.helm/repository/local 
+Creating /root/.helm/plugins 
+Creating /root/.helm/starters 
+Creating /root/.helm/cache/archive 
+Creating /root/.helm/repository/repositories.yaml 
+Adding stable repo with URL: https://charts.helm.sh/stable 
+Adding local repo with URL: http://127.0.0.1:8879/charts 
+$HELM_HOME has been configured at /root/.helm.
+Not installing Tiller due to 'client-only' flag having been set
+[32;1m$ python scripts/uploadScript.py -w $CI_PROJECT_DIR --repoRoot=${CI_PROJECT_DIR}/helm --appChartDir=eric-bss-sd-dxp-adaptation-staging --appHelmRepo=${HELM_CHART_REPO_URL} --armUserName=${HELM_CHART_REPO_USER} --armUserToken=${HELM_CHART_REPO_API_TOKEN} --helm='helm'[0;m
+/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/scripts/common_functions.py:45: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+  doc = yaml.load(stream)
+2021-02-01 19:38:05,949 INFO Execute: helm package --destination /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/helm/eric-bss-sd-dxp-adaptation-staging
+2021-02-01 19:38:06,116 INFO --OUT--
+2021-02-01 19:38:06,116 INFO b'Successfully packaged chart and saved it to: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz\n'
+2021-02-01 19:38:06,116 INFO --END--
+2021-02-01 19:38:06,116 INFO Execute: curl -f -k -H  "X-JFrog-Art-Api: [MASKED]" -X PUT https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm-virtual/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz -T /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  160k    0   962  100  159k   1459   241k --:--:-- --:--:-- --:--:--  242k
+2021-02-01 19:38:06,783 INFO --OUT--
+2021-02-01 19:38:06,784 INFO b'{\n  "repo" : "sa-bss-telstra-helm",\n  "path" : "/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz",\n  "created" : "2021-02-01T19:38:06.663Z",\n  "createdBy" : "ali.dogruyurek@ericsson.com",\n  "downloadUri" : "https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz",\n  "mimeType" : "application/x-gzip",\n  "size" : "162965",\n  "checksums" : {\n    "sha1" : "d59eff6a53a368ab8353f30ada8af89f22b4a999",\n    "md5" : "44eeda07c37b750dc4491807cdda4168",\n    "sha256" : "7fca9c9b8903e8b65aadbc078fc192e5c1f9c702666894d9d22adabc1d679c36"\n  },\n  "originalChecksums" : {\n    "sha256" : "7fca9c9b8903e8b65aadbc078fc192e5c1f9c702666894d9d22adabc1d679c36"\n  },\n  "uri" : "https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz"\n}'
+2021-02-01 19:38:06,784 INFO --END--
+[32;1m$ python scripts/uploadScript.py -w $CI_PROJECT_DIR --repoRoot=${CI_PROJECT_DIR}/helm --appChartDir=eric-bss-sd-dxp-adaptation-staging --appHelmRepo=${HELM_CHART_RND_REPO_URL} --armUserName=${HELM_CHART_RND_REPO_USERNAME} --armUserToken=${HELM_CHART_RND_REPO_USER_API_TOKEN} --helm='helm'[0;m
+/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/scripts/common_functions.py:45: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+  doc = yaml.load(stream)
+2021-02-01 19:38:06,894 INFO Execute: helm package --destination /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/helm/eric-bss-sd-dxp-adaptation-staging
+2021-02-01 19:38:07,064 INFO --OUT--
+2021-02-01 19:38:07,065 INFO b'Successfully packaged chart and saved it to: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz\n'
+2021-02-01 19:38:07,065 INFO --END--
+2021-02-01 19:38:07,065 INFO Execute: curl -f -k -H  "X-JFrog-Art-Api: [MASKED]" -X PUT https://arm.rnd.ki.sw.ericsson.se/artifactory/proj-dxpstaging-helm/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz -T /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz 
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  159k    0   943  100  158k   1392   234k --:--:-- --:--:-- --:--:--  236k
+2021-02-01 19:38:07,750 INFO --OUT--
+2021-02-01 19:38:07,750 INFO b'{\n  "repo" : "proj-dxpstaging-helm-local",\n  "path" : "/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz",\n  "created" : "2021-02-01T20:38:07.723+01:00",\n  "createdBy" : "omgxuvpotz",\n  "downloadUri" : "https://arm.sero.gic.ericsson.se/artifactory/proj-dxpstaging-helm-local/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz",\n  "mimeType" : "application/x-gzip",\n  "size" : "162736",\n  "checksums" : {\n    "sha1" : "f201933823122d218b773297141fce5cbd7d56c6",\n    "md5" : "a0c1deff1f566e8839da9b26536a459c",\n    "sha256" : "05e1927097cb736f83357fbbdc29463a55733c82177303ee1ca64e9d67c49ff1"\n  },\n  "originalChecksums" : {\n    "sha256" : "05e1927097cb736f83357fbbdc29463a55733c82177303ee1ca64e9d67c49ff1"\n  },\n  "uri" : "https://arm.sero.gic.ericsson.se/artifactory/proj-dxpstaging-helm-local/eric-bss-sd-dxp-adaptation-staging/eric-bss-sd-dxp-adaptation-staging-1.11.0-4.tgz"\n}'
+2021-02-01 19:38:07,750 INFO --END--
+[32;1m$ python scripts/generate_artifact_properties.py --appChartDir=${CI_PROJECT_DIR}/helm/eric-bss-sd-dxp-adaptation-staging --appHelmRepo=${HELM_REPO_URL} --appDir=${CI_PROJECT_DIR}[0;m
+/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/scripts/common_functions.py:45: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+  doc = yaml.load(stream)
+[32;1m$ echo "CHANGE_OWNER_NAME=\"${GITLAB_USER_NAME}\"" >> artifact.properties[0;m
+[32;1m$ echo "CHANGE_OWNER_EMAIL=\"${GITLAB_USER_EMAIL}\"" >> artifact.properties[0;m
+[32;1m$ echo "CHANGE_URL=\"${CI_REPOSITORY_URL}\"" >> artifact.properties[0;m
+[32;1m$ echo "CHANGE_REVIEWER_NAME=\"${GITLAB_USER_NAME}\"" >> artifact.properties[0;m
+[32;1m$ echo "CHANGE_REVIEWER_EMAIL=\"${GITLAB_USER_EMAIL}\"" >> artifact.properties[0;m
+[32;1m$ echo "COMMIT_ID=\"${CI_COMMIT_SHA}\"" >> artifact.properties[0;m
+[32;1m$ echo "REPO_NAME=\"${CI_PROJECT_PATH}\"" >> artifact.properties[0;m
+[32;1m$ echo "JOB_NAME=\"${CI_JOB_NAME}\"" >> artifact.properties[0;m
+[32;1m$ echo "BRANCH_NAME=\"${CI_COMMIT_REF_NAME}\"" >> artifact.properties[0;m
+section_end:1612208287:step_script
+[0Ksection_start:1612208287:upload_artifacts_on_success
+[0K[0K[36;1mUploading artifacts for successful job[0;m
+[0;m[32;1mUploading artifacts...[0;m
+eric-bss-sd-dxp-adaptation-staging-*.tgz: found 1 matching files and directories[0;m 
+artifact.properties: found 1 matching files and directories[0;m 
+Uploading artifacts as "archive" to coordinator... ok[0;m  id[0;m=3428830 responseStatus[0;m=201 Created token[0;m=hV3U_w_R
+section_end:1612208289:upload_artifacts_on_success
+[0K[32;1mJob succeeded
+[0;m

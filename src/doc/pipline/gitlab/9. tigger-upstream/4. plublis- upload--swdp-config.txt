@@ -1,0 +1,49 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612208275:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image armdocker.rnd.ericsson.se/proj-bssf-swdp-dev/swdp-job-generator:latest ...
+[0;msection_end:1612208275:prepare_executor
+[0Ksection_start:1612208275:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-17qmls to be running, status is Pending
+Running on runner-zhnhzxcb-project-12828-concurrent-17qmls via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612208278:prepare_script
+[0Ksection_start:1612208278:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 7c6b8fa9 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612208281:get_sources
+[0Ksection_start:1612208281:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for release:on-trigger (3428829)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428829 responseStatus[0;m=200 OK token[0;m=YRApuSNZ
+section_end:1612208283:download_artifacts
+[0Ksection_start:1612208283:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ scripts/swdp-config-json.sh INFO $CI_PROJECT_DIR $ROSETTA_DOCKER_REGISTRY_USER $ROSETTA_ARTIFACTORY_API_KEY false[0;m
+1.11.0-4
+Running SwdpJob publish operation
+[INFO]: Welcome to SwdpJob Framework
+[INFO]: Operation publish is selected
+[INFO]: Compiling file - /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/swdp/dxpsd-config.json
+[INFO]: Syntax correct!
+[INFO]: Building archive /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/swdp/dxpsd-config-json-1.11.0-4.tgz
+[INFO]: Trying to build the archive:  
+[INFO]: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/swdp/dxpsd-config-json-1.11.0-4.tgz
+[INFO]: Successfully built archive
+[INFO]: Publishing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/swdp/dxpsd-config-json-1.11.0-4.tgz
+[INFO]: Publishing archive to ARM: 
+[INFO]: Config JSON URL: https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm/dxpsd-config/dxpsd-config-json-1.11.0-4.tgz
+[INFO]: SWDP Job will did not check existence of asset, but SWDP will publish JSON config.
+[INFO]: Publishing config JSON: https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm/dxpsd-config/dxpsd-config-json-1.11.0-4.tgz
+[INFO]: Done!
+Skipping webhook
+section_end:1612208284:step_script
+[0K[32;1mJob succeeded
+[0;m

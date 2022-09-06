@@ -1,0 +1,384 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612207374:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image sa-bss-sd-docker.artifactory.rosetta.ericssondevops.com/docker:stable ...
+[0;msection_end:1612207374:prepare_executor
+[0Ksection_start:1612207374:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12853-concurrent-0lgq4r to be running, status is Pending
+Running on runner-zhnhzxcb-project-12853-concurrent-0lgq4r via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612207377:prepare_script
+[0Ksection_start:1612207377:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 14e7efc1 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612207380:get_sources
+[0Ksection_start:1612207380:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for lint (3428787)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428787 responseStatus[0;m=200 OK token[0;m=9BHu_nEy
+[32;1mDownloading artifacts for code-coverage (3428788)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428788 responseStatus[0;m=200 OK token[0;m=iDuL_pmk
+section_end:1612207387:download_artifacts
+[0Ksection_start:1612207387:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ . /etc/os-release; if [ $ID == "debian" ]; then apt-get update -y; apt-get install -y python3 git curl openssh-client; elif [ $ID == "alpine" ]; then apk add --update --no-cache python3 git curl openssh-client; fi[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+(1/13) Installing nghttp2-libs (1.41.0-r0)
+(2/13) Installing libcurl (7.69.1-r3)
+(3/13) Installing curl (7.69.1-r3)
+(4/13) Installing expat (2.2.9-r1)
+(5/13) Installing pcre2 (10.35-r0)
+(6/13) Installing git (2.26.2-r0)
+(7/13) Installing libbz2 (1.0.8-r1)
+(8/13) Installing libffi (3.3-r2)
+(9/13) Installing gdbm (1.13-r1)
+(10/13) Installing xz-libs (5.2.5-r0)
+(11/13) Installing readline (8.0.4-r0)
+(12/13) Installing sqlite-libs (3.32.1-r0)
+(13/13) Installing python3 (3.8.5-r0)
+Executing busybox-1.31.1-r16.trigger
+OK: 73 MiB in 33 packages
+[32;1m$ cat $SSH_CONFIG >> /etc/ssh/ssh_config[0;m
+[32;1m$ eval $(ssh-agent -s)[0;m
+Agent pid 26
+[32;1m$ cat $SSH_PRIVATE_KEY | tr -d '\r' | ssh-add -[0;m
+Identity added: (stdin) (caner.mirzabey@ericsson.com)
+[32;1m$ ssh-keyscan -p 29418 gerrit.ericsson.se >> /etc/ssh/ssh_known_hosts[0;m
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+[32;1m$ git submodule update --init --recursive[0;m
+Submodule 'bob' (ssh://gerrit.ericsson.se:29418/adp-cicd/bob) registered for path 'bob'
+Cloning into '/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/bob'...
+Warning: Permanently added the RSA host key for IP address '[10.221.32.22]:29418' to the list of known hosts.
+Total 2821 (delta 15), reused 2790 (delta 6)
+Submodule path 'bob': checked out '4b0ed5f8ee9f669d764048ed41009fe1538625a7'
+[32;1m$ docker login --username $ADP_CONTAINER_REGISTRY_USER --password $ADP_CONTAINER_REGISTRY_USER_TOKEN $ADP_CONTAINER_REGISTRY[0;m
+WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+WARNING! Your password will be stored unencrypted in /root/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+[32;1m$ bob/bob init-release[0;m
+2021-02-01 19:23:09,711 - [bob] - INFO - Command to be executed: [git describe --dirty]
+2021-02-01 19:23:09,725 - [bob] - INFO - 1.7.0-25
+2021-02-01 19:23:09,725 - [bob] - INFO - Starting bob 2.0, version: [1.7.0-25]
+2021-02-01 19:23:09,760 - [bob] - INFO - 
+2021-02-01 19:23:09,760 - [bob] - INFO - ------- Executing task [init-release:version] --------
+2021-02-01 19:23:09,760 - [bob] - INFO - 
+2021-02-01 19:23:09,760 - [bob] - INFO - Pulling image adp-release-auto
+2021-02-01 19:23:09,760 - [bob] - INFO - Command to be executed: [docker pull armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest]
+2021-02-01 19:23:09,917 - [bob] - INFO - 0.3.1-latest: Pulling from sandbox/adp-staging/adp-cicd/bob-adp-release-auto
+2021-02-01 19:23:09,917 - [bob] - INFO - ff3a5c916c92: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 41b68346be95: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - d10cc58b5668: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - ed44151de629: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - fc01f4292edf: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 7c85a76a4a6f: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 8fa533e6d890: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - f4fd40149504: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 69e5ea3d0244: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - a7bddb1334a6: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 02d54498fe93: Pulling fs layer
+2021-02-01 19:23:09,918 - [bob] - INFO - 49f3cbc9402e: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - ed44151de629: Waiting
+2021-02-01 19:23:09,919 - [bob] - INFO - 2e32da5f660f: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - 4667e43fba87: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - fc01f4292edf: Waiting
+2021-02-01 19:23:09,919 - [bob] - INFO - 2471b6c64b0a: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - 82017f5149c9: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - a0eafbd75fee: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - 7c85a76a4a6f: Waiting
+2021-02-01 19:23:09,919 - [bob] - INFO - b7c023456c3f: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - 23a5b947b3ef: Pulling fs layer
+2021-02-01 19:23:09,919 - [bob] - INFO - 8fa533e6d890: Waiting
+2021-02-01 19:23:09,919 - [bob] - INFO - 5d9d37379942: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - 2726a7c7d62d: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - dfd232eb5e02: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - f4fd40149504: Waiting
+2021-02-01 19:23:09,920 - [bob] - INFO - 3f485cea2434: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - 60e97d0f6ded: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - a9f69d901ba1: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - 69e5ea3d0244: Waiting
+2021-02-01 19:23:09,920 - [bob] - INFO - 0dfb9cec8c8e: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - 9764ca3a4b5c: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - a7bddb1334a6: Waiting
+2021-02-01 19:23:09,920 - [bob] - INFO - f1d02b2638e1: Pulling fs layer
+2021-02-01 19:23:09,920 - [bob] - INFO - 02d54498fe93: Waiting
+2021-02-01 19:23:09,920 - [bob] - INFO - e4599601ab8b: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 009fb0b95b7b: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 49f3cbc9402e: Waiting
+2021-02-01 19:23:09,921 - [bob] - INFO - 0bb0619a61b6: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 2f97d730b608: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 2e32da5f660f: Waiting
+2021-02-01 19:23:09,921 - [bob] - INFO - c0c1d70debab: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 52fa951ebd42: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - b492b9d88dbe: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 70fd7a6b38f7: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 4667e43fba87: Waiting
+2021-02-01 19:23:09,921 - [bob] - INFO - a0eafbd75fee: Waiting
+2021-02-01 19:23:09,921 - [bob] - INFO - 8359e53ccc8a: Pulling fs layer
+2021-02-01 19:23:09,921 - [bob] - INFO - 2471b6c64b0a: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - 867e28b17fcc: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - b7c023456c3f: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - f3c9b29d8650: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - 82017f5149c9: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - cd0a1069a66c: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - 23a5b947b3ef: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - f2ae790e5955: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - 60e97d0f6ded: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - 5f7527c4c141: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - 2fdaa360163b: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - 5d9d37379942: Waiting
+2021-02-01 19:23:09,922 - [bob] - INFO - 6a6fd670c02c: Pulling fs layer
+2021-02-01 19:23:09,922 - [bob] - INFO - a9f69d901ba1: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - 9141ffba6d59: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 46b92eeb7f1c: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 2726a7c7d62d: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - 40c0d1d1951f: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 0dfb9cec8c8e: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - b5719d6f6150: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 1167c306f5a2: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 9764ca3a4b5c: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - 17be7a80fb1b: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - 7d26d5a578a6: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - f1d02b2638e1: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - db3efd215d59: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - d15befdf6032: Pulling fs layer
+2021-02-01 19:23:09,923 - [bob] - INFO - dfd232eb5e02: Waiting
+2021-02-01 19:23:09,923 - [bob] - INFO - e4599601ab8b: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 3f485cea2434: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 009fb0b95b7b: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 867e28b17fcc: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 0bb0619a61b6: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - f3c9b29d8650: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 2f97d730b608: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - cd0a1069a66c: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - c0c1d70debab: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - f2ae790e5955: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 8359e53ccc8a: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 5f7527c4c141: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - b492b9d88dbe: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 2fdaa360163b: Waiting
+2021-02-01 19:23:09,924 - [bob] - INFO - 70fd7a6b38f7: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 40c0d1d1951f: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 17be7a80fb1b: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - b5719d6f6150: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 7d26d5a578a6: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 1167c306f5a2: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 6a6fd670c02c: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - db3efd215d59: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 46b92eeb7f1c: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - 9141ffba6d59: Waiting
+2021-02-01 19:23:09,925 - [bob] - INFO - d15befdf6032: Waiting
+2021-02-01 19:23:09,960 - [bob] - INFO - d10cc58b5668: Verifying Checksum
+2021-02-01 19:23:09,960 - [bob] - INFO - d10cc58b5668: Download complete
+2021-02-01 19:23:10,004 - [bob] - INFO - ff3a5c916c92: Verifying Checksum
+2021-02-01 19:23:10,004 - [bob] - INFO - ff3a5c916c92: Download complete
+2021-02-01 19:23:10,059 - [bob] - INFO - fc01f4292edf: Download complete
+2021-02-01 19:23:10,097 - [bob] - INFO - ff3a5c916c92: Pull complete
+2021-02-01 19:23:10,197 - [bob] - INFO - 7c85a76a4a6f: Verifying Checksum
+2021-02-01 19:23:10,197 - [bob] - INFO - 7c85a76a4a6f: Download complete
+2021-02-01 19:23:10,210 - [bob] - INFO - 41b68346be95: Verifying Checksum
+2021-02-01 19:23:10,210 - [bob] - INFO - 41b68346be95: Download complete
+2021-02-01 19:23:10,251 - [bob] - INFO - ed44151de629: Verifying Checksum
+2021-02-01 19:23:10,251 - [bob] - INFO - ed44151de629: Download complete
+2021-02-01 19:23:10,252 - [bob] - INFO - f4fd40149504: Download complete
+2021-02-01 19:23:10,261 - [bob] - INFO - 8fa533e6d890: Verifying Checksum
+2021-02-01 19:23:10,261 - [bob] - INFO - 8fa533e6d890: Download complete
+2021-02-01 19:23:10,379 - [bob] - INFO - 02d54498fe93: Verifying Checksum
+2021-02-01 19:23:10,380 - [bob] - INFO - 02d54498fe93: Download complete
+2021-02-01 19:23:10,651 - [bob] - INFO - 49f3cbc9402e: Verifying Checksum
+2021-02-01 19:23:10,651 - [bob] - INFO - 49f3cbc9402e: Download complete
+2021-02-01 19:23:10,695 - [bob] - INFO - 2e32da5f660f: Verifying Checksum
+2021-02-01 19:23:10,696 - [bob] - INFO - 2e32da5f660f: Download complete
+2021-02-01 19:23:10,736 - [bob] - INFO - a7bddb1334a6: Verifying Checksum
+2021-02-01 19:23:10,736 - [bob] - INFO - a7bddb1334a6: Download complete
+2021-02-01 19:23:10,736 - [bob] - INFO - 4667e43fba87: Verifying Checksum
+2021-02-01 19:23:10,736 - [bob] - INFO - 4667e43fba87: Download complete
+2021-02-01 19:23:10,773 - [bob] - INFO - 2471b6c64b0a: Verifying Checksum
+2021-02-01 19:23:10,774 - [bob] - INFO - 2471b6c64b0a: Download complete
+2021-02-01 19:23:10,774 - [bob] - INFO - 82017f5149c9: Verifying Checksum
+2021-02-01 19:23:10,774 - [bob] - INFO - 82017f5149c9: Download complete
+2021-02-01 19:23:10,810 - [bob] - INFO - a0eafbd75fee: Verifying Checksum
+2021-02-01 19:23:10,811 - [bob] - INFO - a0eafbd75fee: Download complete
+2021-02-01 19:23:10,812 - [bob] - INFO - b7c023456c3f: Verifying Checksum
+2021-02-01 19:23:10,812 - [bob] - INFO - b7c023456c3f: Download complete
+2021-02-01 19:23:10,831 - [bob] - INFO - 69e5ea3d0244: Verifying Checksum
+2021-02-01 19:23:10,831 - [bob] - INFO - 69e5ea3d0244: Download complete
+2021-02-01 19:23:10,857 - [bob] - INFO - 23a5b947b3ef: Download complete
+2021-02-01 19:23:10,859 - [bob] - INFO - 5d9d37379942: Verifying Checksum
+2021-02-01 19:23:10,859 - [bob] - INFO - 5d9d37379942: Download complete
+2021-02-01 19:23:10,868 - [bob] - INFO - 2726a7c7d62d: Verifying Checksum
+2021-02-01 19:23:10,869 - [bob] - INFO - 2726a7c7d62d: Download complete
+2021-02-01 19:23:10,898 - [bob] - INFO - 3f485cea2434: Download complete
+2021-02-01 19:23:10,900 - [bob] - INFO - dfd232eb5e02: Download complete
+2021-02-01 19:23:10,914 - [bob] - INFO - 60e97d0f6ded: Verifying Checksum
+2021-02-01 19:23:10,914 - [bob] - INFO - 60e97d0f6ded: Download complete
+2021-02-01 19:23:10,934 - [bob] - INFO - 41b68346be95: Pull complete
+2021-02-01 19:23:10,936 - [bob] - INFO - a9f69d901ba1: Download complete
+2021-02-01 19:23:10,947 - [bob] - INFO - 0dfb9cec8c8e: Verifying Checksum
+2021-02-01 19:23:10,948 - [bob] - INFO - 0dfb9cec8c8e: Download complete
+2021-02-01 19:23:10,955 - [bob] - INFO - 9764ca3a4b5c: Verifying Checksum
+2021-02-01 19:23:10,955 - [bob] - INFO - 9764ca3a4b5c: Download complete
+2021-02-01 19:23:10,977 - [bob] - INFO - d10cc58b5668: Pull complete
+2021-02-01 19:23:10,979 - [bob] - INFO - f1d02b2638e1: Download complete
+2021-02-01 19:23:10,990 - [bob] - INFO - e4599601ab8b: Verifying Checksum
+2021-02-01 19:23:10,991 - [bob] - INFO - e4599601ab8b: Download complete
+2021-02-01 19:23:10,992 - [bob] - INFO - 009fb0b95b7b: Verifying Checksum
+2021-02-01 19:23:10,993 - [bob] - INFO - 009fb0b95b7b: Download complete
+2021-02-01 19:23:11,049 - [bob] - INFO - 0bb0619a61b6: Verifying Checksum
+2021-02-01 19:23:11,049 - [bob] - INFO - 0bb0619a61b6: Download complete
+2021-02-01 19:23:11,051 - [bob] - INFO - 2f97d730b608: Download complete
+2021-02-01 19:23:11,052 - [bob] - INFO - c0c1d70debab: Verifying Checksum
+2021-02-01 19:23:11,052 - [bob] - INFO - c0c1d70debab: Download complete
+2021-02-01 19:23:11,093 - [bob] - INFO - 70fd7a6b38f7: Verifying Checksum
+2021-02-01 19:23:11,093 - [bob] - INFO - 70fd7a6b38f7: Download complete
+2021-02-01 19:23:11,094 - [bob] - INFO - 52fa951ebd42: Verifying Checksum
+2021-02-01 19:23:11,094 - [bob] - INFO - 52fa951ebd42: Download complete
+2021-02-01 19:23:11,096 - [bob] - INFO - b492b9d88dbe: Download complete
+2021-02-01 19:23:11,136 - [bob] - INFO - 867e28b17fcc: Verifying Checksum
+2021-02-01 19:23:11,136 - [bob] - INFO - 867e28b17fcc: Download complete
+2021-02-01 19:23:11,136 - [bob] - INFO - f3c9b29d8650: Download complete
+2021-02-01 19:23:11,137 - [bob] - INFO - 8359e53ccc8a: Verifying Checksum
+2021-02-01 19:23:11,137 - [bob] - INFO - 8359e53ccc8a: Download complete
+2021-02-01 19:23:11,175 - [bob] - INFO - cd0a1069a66c: Verifying Checksum
+2021-02-01 19:23:11,175 - [bob] - INFO - cd0a1069a66c: Download complete
+2021-02-01 19:23:11,182 - [bob] - INFO - f2ae790e5955: Verifying Checksum
+2021-02-01 19:23:11,188 - [bob] - INFO - 5f7527c4c141: Verifying Checksum
+2021-02-01 19:23:11,188 - [bob] - INFO - 5f7527c4c141: Download complete
+2021-02-01 19:23:11,214 - [bob] - INFO - 2fdaa360163b: Verifying Checksum
+2021-02-01 19:23:11,214 - [bob] - INFO - 2fdaa360163b: Download complete
+2021-02-01 19:23:11,230 - [bob] - INFO - 9141ffba6d59: Verifying Checksum
+2021-02-01 19:23:11,230 - [bob] - INFO - 9141ffba6d59: Download complete
+2021-02-01 19:23:11,231 - [bob] - INFO - 6a6fd670c02c: Download complete
+2021-02-01 19:23:11,253 - [bob] - INFO - 46b92eeb7f1c: Download complete
+2021-02-01 19:23:11,264 - [bob] - INFO - 40c0d1d1951f: Verifying Checksum
+2021-02-01 19:23:11,265 - [bob] - INFO - 40c0d1d1951f: Download complete
+2021-02-01 19:23:11,269 - [bob] - INFO - b5719d6f6150: Verifying Checksum
+2021-02-01 19:23:11,270 - [bob] - INFO - b5719d6f6150: Download complete
+2021-02-01 19:23:11,295 - [bob] - INFO - 1167c306f5a2: Verifying Checksum
+2021-02-01 19:23:11,295 - [bob] - INFO - 1167c306f5a2: Download complete
+2021-02-01 19:23:11,313 - [bob] - INFO - 7d26d5a578a6: Download complete
+2021-02-01 19:23:11,313 - [bob] - INFO - 17be7a80fb1b: Download complete
+2021-02-01 19:23:11,340 - [bob] - INFO - db3efd215d59: Verifying Checksum
+2021-02-01 19:23:11,340 - [bob] - INFO - db3efd215d59: Download complete
+2021-02-01 19:23:11,354 - [bob] - INFO - d15befdf6032: Verifying Checksum
+2021-02-01 19:23:11,354 - [bob] - INFO - d15befdf6032: Download complete
+2021-02-01 19:23:12,238 - [bob] - INFO - ed44151de629: Pull complete
+2021-02-01 19:23:12,279 - [bob] - INFO - fc01f4292edf: Pull complete
+2021-02-01 19:23:12,667 - [bob] - INFO - 7c85a76a4a6f: Pull complete
+2021-02-01 19:23:12,702 - [bob] - INFO - 8fa533e6d890: Pull complete
+2021-02-01 19:23:12,738 - [bob] - INFO - f4fd40149504: Pull complete
+2021-02-01 19:23:13,435 - [bob] - INFO - 69e5ea3d0244: Pull complete
+2021-02-01 19:23:13,853 - [bob] - INFO - a7bddb1334a6: Pull complete
+2021-02-01 19:23:13,992 - [bob] - INFO - 02d54498fe93: Pull complete
+2021-02-01 19:23:14,580 - [bob] - INFO - 49f3cbc9402e: Pull complete
+2021-02-01 19:23:14,617 - [bob] - INFO - 2e32da5f660f: Pull complete
+2021-02-01 19:23:14,656 - [bob] - INFO - 4667e43fba87: Pull complete
+2021-02-01 19:23:14,697 - [bob] - INFO - 2471b6c64b0a: Pull complete
+2021-02-01 19:23:14,736 - [bob] - INFO - 82017f5149c9: Pull complete
+2021-02-01 19:23:14,777 - [bob] - INFO - a0eafbd75fee: Pull complete
+2021-02-01 19:23:14,815 - [bob] - INFO - b7c023456c3f: Pull complete
+2021-02-01 19:23:14,853 - [bob] - INFO - 23a5b947b3ef: Pull complete
+2021-02-01 19:23:14,902 - [bob] - INFO - 5d9d37379942: Pull complete
+2021-02-01 19:23:14,955 - [bob] - INFO - 2726a7c7d62d: Pull complete
+2021-02-01 19:23:14,990 - [bob] - INFO - dfd232eb5e02: Pull complete
+2021-02-01 19:23:15,043 - [bob] - INFO - 3f485cea2434: Pull complete
+2021-02-01 19:23:15,084 - [bob] - INFO - 60e97d0f6ded: Pull complete
+2021-02-01 19:23:15,122 - [bob] - INFO - a9f69d901ba1: Pull complete
+2021-02-01 19:23:15,158 - [bob] - INFO - 0dfb9cec8c8e: Pull complete
+2021-02-01 19:23:15,202 - [bob] - INFO - 9764ca3a4b5c: Pull complete
+2021-02-01 19:23:15,242 - [bob] - INFO - f1d02b2638e1: Pull complete
+2021-02-01 19:23:15,281 - [bob] - INFO - e4599601ab8b: Pull complete
+2021-02-01 19:23:15,320 - [bob] - INFO - 009fb0b95b7b: Pull complete
+2021-02-01 19:23:15,363 - [bob] - INFO - 0bb0619a61b6: Pull complete
+2021-02-01 19:23:15,402 - [bob] - INFO - 2f97d730b608: Pull complete
+2021-02-01 19:23:15,438 - [bob] - INFO - c0c1d70debab: Pull complete
+2021-02-01 19:23:15,477 - [bob] - INFO - 52fa951ebd42: Pull complete
+2021-02-01 19:23:15,516 - [bob] - INFO - b492b9d88dbe: Pull complete
+2021-02-01 19:23:15,553 - [bob] - INFO - 70fd7a6b38f7: Pull complete
+2021-02-01 19:23:15,595 - [bob] - INFO - 8359e53ccc8a: Pull complete
+2021-02-01 19:23:15,633 - [bob] - INFO - 867e28b17fcc: Pull complete
+2021-02-01 19:23:15,676 - [bob] - INFO - f3c9b29d8650: Pull complete
+2021-02-01 19:23:15,713 - [bob] - INFO - cd0a1069a66c: Pull complete
+2021-02-01 19:23:15,750 - [bob] - INFO - f2ae790e5955: Pull complete
+2021-02-01 19:23:15,787 - [bob] - INFO - 5f7527c4c141: Pull complete
+2021-02-01 19:23:15,827 - [bob] - INFO - 2fdaa360163b: Pull complete
+2021-02-01 19:23:15,871 - [bob] - INFO - 6a6fd670c02c: Pull complete
+2021-02-01 19:23:15,911 - [bob] - INFO - 9141ffba6d59: Pull complete
+2021-02-01 19:23:15,956 - [bob] - INFO - 46b92eeb7f1c: Pull complete
+2021-02-01 19:23:15,996 - [bob] - INFO - 40c0d1d1951f: Pull complete
+2021-02-01 19:23:16,043 - [bob] - INFO - b5719d6f6150: Pull complete
+2021-02-01 19:23:16,096 - [bob] - INFO - 1167c306f5a2: Pull complete
+2021-02-01 19:23:16,133 - [bob] - INFO - 17be7a80fb1b: Pull complete
+2021-02-01 19:23:16,173 - [bob] - INFO - 7d26d5a578a6: Pull complete
+2021-02-01 19:23:16,208 - [bob] - INFO - db3efd215d59: Pull complete
+2021-02-01 19:23:16,247 - [bob] - INFO - d15befdf6032: Pull complete
+2021-02-01 19:23:16,249 - [bob] - INFO - Digest: sha256:36c35c7df60627348ecd16f7348207312968434d814b2c432739a92baddae558
+2021-02-01 19:23:16,250 - [bob] - INFO - Status: Downloaded newer image for armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:23:16,251 - [bob] - INFO - armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:23:16,252 - [bob] - INFO - Inspecting image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:23:16,252 - [bob] - INFO - Command to be executed: [docker inspect --type=image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest -f '{{range $key, $value := .Config.Labels}}{{printf "%s: %s\n" $key $value}}{{end}}']
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.alpine: 3.7
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.app.version: 0.3.1-105
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.bob-basebuilder.alpine: 45d89c0
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.commit: d803f37
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.helm: v2.12.3
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.java: 8.222.10-r0
+2021-02-01 19:23:16,285 - [bob] - INFO - adp.pet2release: staging
+2021-02-01 19:23:16,286 - [bob] - INFO - adp.pet2version: 1.1.0
+2021-02-01 19:23:16,286 - [bob] - INFO - adp.python3: 3.6.9-r1
+2021-02-01 19:23:16,286 - [bob] - INFO - adp.repository: https://gerrit.ericsson.se/plugins/gitiles/adp-cicd/bob-adp-release-auto
+2021-02-01 19:23:16,286 - [bob] - INFO - 
+2021-02-01 19:23:16,286 - [bob] - INFO - Looking for git root directory
+2021-02-01 19:23:16,287 - [bob] - INFO - Command to be executed: [git rev-parse --show-toplevel]
+2021-02-01 19:23:16,289 - [bob] - INFO - /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra
+2021-02-01 19:23:16,290 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest generate-version --is-release true --output version]
+1.16.0-9
+2021-02-01 19:23:17,360 - [bob] - INFO - 
+2021-02-01 19:23:17,360 - [bob] - INFO - ------- Executing task [init-release:image-full-name] --------
+2021-02-01 19:23:17,360 - [bob] - INFO - 
+2021-02-01 19:23:17,361 - [bob] - INFO - Command to be executed: [echo "sa-bss-telstra-docker.artifactory.rosetta.ericssondevops.com/dxp/eric-bss-sd-dxp-address-validation-telstra" > .bob/var.image-full-name]
+2021-02-01 19:23:17,362 - [bob] - INFO - 
+2021-02-01 19:23:17,363 - [bob] - INFO - ------- Executing task [init-release:image-repo-path] --------
+2021-02-01 19:23:17,363 - [bob] - INFO - 
+2021-02-01 19:23:17,363 - [bob] - INFO - Command to be executed: [echo "dxp" > .bob/var.image-repo-path]
+2021-02-01 19:23:17,365 - [bob] - INFO - 
+2021-02-01 19:23:17,365 - [bob] - INFO - ------- Executing task [init-release:adp-artifacts-properties] --------
+2021-02-01 19:23:17,365 - [bob] - INFO - 
+2021-02-01 19:23:17,365 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest generate-adp-artifacts --chart-name eric-bss-sd-dxp-address-validation-telstra --chart-version 1.16.0-9 --chart-repo https://artifactory.rosetta.ericssondevops.com/artifactory/sa-bss-telstra-helm-virtual --image-name eric-bss-sd-dxp-address-validation-telstra --image-version 1.16.0-9 --image-repo "sa-bss-telstra-docker.artifactory.rosetta.ericssondevops.com/dxp"]
+2021-02-01 19:23:18,184 - [bob] - INFO - 
+2021-02-01 19:23:18,185 - [bob] - INFO - ------- Executing task [init-release:add-change-info] --------
+2021-02-01 19:23:18,185 - [bob] - INFO - 
+2021-02-01 19:23:18,185 - [bob] - INFO - Command to be executed: [echo "CHANGE_OWNER_NAME=\"Ali Dogruyurek\"" >> artifact.properties]
+2021-02-01 19:23:18,188 - [bob] - INFO - Command to be executed: [echo "CHANGE_OWNER_EMAIL=\"voapftzsnm@ericsson.com\"" >> artifact.properties]
+2021-02-01 19:23:18,190 - [bob] - INFO - Command to be executed: [echo "CHANGE_URL=\"https://gitlab-ci-token:[MASKED]@gitlab.rosetta.ericssondevops.com/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra.git\"" >> artifact.properties]
+2021-02-01 19:23:18,193 - [bob] - INFO - Command to be executed: [echo "CHANGE_REVIEWER_NAME=\"Ali Dogruyurek\"" >> artifact.properties]
+2021-02-01 19:23:18,195 - [bob] - INFO - Command to be executed: [echo "CHANGE_REVIEWER_EMAIL=\"voapftzsnm@ericsson.com\"" >> artifact.properties]
+2021-02-01 19:23:18,197 - [bob] - INFO - Command to be executed: [echo "COMMIT_ID=\"14e7efc17fa946345fff9c8f8827c529c607cb9f\"" >> artifact.properties]
+2021-02-01 19:23:18,200 - [bob] - INFO - Command to be executed: [echo "REPO_NAME=\"sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra\"" >> artifact.properties]
+2021-02-01 19:23:18,202 - [bob] - INFO - Command to be executed: [echo "JOB_NAME=\"init-release\"" >> artifact.properties]
+2021-02-01 19:23:18,203 - [bob] - INFO - Command to be executed: [echo "BRANCH_NAME=\"master\"" >> artifact.properties]
+2021-02-01 19:23:18,205 - [bob] - INFO - Execution finished in 0:00:08.495292 seconds
+section_end:1612207398:step_script
+[0Ksection_start:1612207398:upload_artifacts_on_success
+[0K[0K[36;1mUploading artifacts for successful job[0;m
+[0;m[32;1mUploading artifacts...[0;m
+artifact.properties: found 1 matching files and directories[0;m 
+.bob/: found 7 matching files and directories     [0;m 
+Uploading artifacts as "archive" to coordinator... ok[0;m  id[0;m=3428789 responseStatus[0;m=201 Created token[0;m=okfzjc1Y
+section_end:1612207399:upload_artifacts_on_success
+[0K[32;1mJob succeeded
+[0;m

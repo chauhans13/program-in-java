@@ -1,0 +1,129 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612207764:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image docker.artifactory.rosetta.ericssondevops.com/library/alpine:latest ...
+[0;msection_end:1612207764:prepare_executor
+[0Ksection_start:1612207764:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0glf2k to be running, status is Pending
+Waiting for pod dxpsd-auto/runner-zhnhzxcb-project-12828-concurrent-0glf2k to be running, status is Pending
+Running on runner-zhnhzxcb-project-12828-concurrent-0glf2k via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612207770:prepare_script
+[0Ksection_start:1612207770:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-adaptation-staging/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 7c6b8fa9 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612207774:get_sources
+[0Ksection_start:1612207774:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ apk add --no-cache bash curl jq git openssl python3 py3-yaml py3-requests[0;m
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.13/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.13/community/x86_64/APKINDEX.tar.gz
+(1/33) Installing ncurses-terminfo-base (6.2_p20210109-r0)
+(2/33) Installing ncurses-libs (6.2_p20210109-r0)
+(3/33) Installing readline (8.1.0-r0)
+(4/33) Installing bash (5.1.0-r0)
+Executing bash-5.1.0-r0.post-install
+(5/33) Installing ca-certificates (20191127-r5)
+(6/33) Installing brotli-libs (1.0.9-r3)
+(7/33) Installing nghttp2-libs (1.42.0-r1)
+(8/33) Installing libcurl (7.74.0-r0)
+(9/33) Installing curl (7.74.0-r0)
+(10/33) Installing expat (2.2.10-r1)
+(11/33) Installing pcre2 (10.36-r0)
+(12/33) Installing git (2.30.0-r0)
+(13/33) Installing oniguruma (6.9.6-r0)
+(14/33) Installing jq (1.6-r1)
+(15/33) Installing openssl (1.1.1i-r0)
+(16/33) Installing libbz2 (1.0.8-r1)
+(17/33) Installing libffi (3.3-r2)
+(18/33) Installing gdbm (1.19-r0)
+(19/33) Installing xz-libs (5.2.5-r0)
+(20/33) Installing sqlite-libs (3.34.1-r0)
+(21/33) Installing python3 (3.8.7-r0)
+(22/33) Installing py3-ordered-set (4.0.2-r0)
+(23/33) Installing py3-appdirs (1.4.4-r1)
+(24/33) Installing py3-parsing (2.4.7-r1)
+(25/33) Installing py3-six (1.15.0-r0)
+(26/33) Installing py3-packaging (20.9-r0)
+(27/33) Installing py3-setuptools (51.3.3-r0)
+(28/33) Installing py3-chardet (4.0.0-r0)
+(29/33) Installing py3-idna (3.1-r0)
+(30/33) Installing py3-urllib3 (1.26.2-r1)
+(31/33) Installing py3-requests (2.25.1-r1)
+(32/33) Installing yaml (0.2.5-r0)
+(33/33) Installing py3-yaml (5.3.1-r2)
+Executing busybox-1.32.1-r2.trigger
+Executing ca-certificates-20191127-r5.trigger
+OK: 78 MiB in 47 packages
+[32;1m$ ln -sf python3 /usr/bin/python[0;m
+[32;1m$ curl -L https://git.io/get_helm.sh | bash[0;m
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+100  7160  100  7160    0     0  11066      0 --:--:-- --:--:-- --:--:-- 11066
+Downloading https://get.helm.sh/helm-v2.17.0-linux-amd64.tar.gz
+Preparing to install helm and tiller into /usr/local/bin
+helm installed into /usr/local/bin/helm
+tiller installed into /usr/local/bin/tiller
+Run 'helm init' to configure helm.
+[32;1m$ helm version[0;m
+Client: &version.Version{SemVer:"v2.17.0", GitCommit:"a690bad98af45b015bd3da1a41f6218b1a451dbe", GitTreeState:"clean"}
+Server: &version.Version{SemVer:"v2.16.1", GitCommit:"bbdfe5e7803a12bbdf97e94cd847859890cf4050", GitTreeState:"clean"}
+[32;1m$ export HELM_SERVER_VERSION=$(helm version --server --short | cut -d ':' -f 2 | cut -d '+' -f 1)[0;m
+[32;1m$ export HELM_SERVER_VERSION=${HELM_SERVER_VERSION// /} && echo $HELM_SERVER_VERSION[0;m
+v2.16.1
+[32;1m$ curl -LO "https://get.helm.sh/helm-${HELM_SERVER_VERSION}-linux-amd64.tar.gz"[0;m
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0 24.0M    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 24.0M  100 24.0M    0     0  27.9M      0 --:--:-- --:--:-- --:--:-- 27.9M
+[32;1m$ tar -zxvf "helm-${HELM_SERVER_VERSION}-linux-amd64.tar.gz"[0;m
+linux-amd64/
+linux-amd64/helm
+linux-amd64/LICENSE
+linux-amd64/tiller
+linux-amd64/README.md
+[32;1m$ mv linux-amd64/helm /usr/local/bin/helm[0;m
+[32;1m$ helm init --client-only --stable-repo-url https://charts.helm.sh/stable[0;m
+Creating /root/.helm 
+Creating /root/.helm/repository 
+Creating /root/.helm/repository/cache 
+Creating /root/.helm/repository/local 
+Creating /root/.helm/plugins 
+Creating /root/.helm/starters 
+Creating /root/.helm/cache/archive 
+Creating /root/.helm/repository/repositories.yaml 
+Adding stable repo with URL: https://charts.helm.sh/stable 
+Adding local repo with URL: http://127.0.0.1:8879/charts 
+$HELM_HOME has been configured at /root/.helm.
+Not installing Tiller due to 'client-only' flag having been set
+[32;1m$ helm version[0;m
+Client: &version.Version{SemVer:"v2.16.1", GitCommit:"bbdfe5e7803a12bbdf97e94cd847859890cf4050", GitTreeState:"clean"}
+Server: &version.Version{SemVer:"v2.16.1", GitCommit:"bbdfe5e7803a12bbdf97e94cd847859890cf4050", GitTreeState:"clean"}
+[32;1m$ helm repo add baseline-repo ${HELM_CHART_REPO_URL} --username ${HELM_CHART_REPO_USER} --password ${HELM_CHART_REPO_API_TOKEN}[0;m
+"baseline-repo" has been added to your repositories
+[32;1m$ helm repo update baseline-repo[0;m
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "baseline-repo" chart repository
+Update Complete.
+[32;1m$ helm lint helm/eric-bss-sd-dxp-adaptation-staging[0;m
+2021/02/01 19:29:45 [INFO] Missing required value: OKAPI-backend-client-secret is required in SD Helm of Helm
+==> Linting helm/eric-bss-sd-dxp-adaptation-staging
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, no failures
+section_end:1612207785:step_script
+[0K[32;1mJob succeeded
+[0;m

@@ -1,0 +1,553 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612207404:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image sa-bss-sd-docker.artifactory.rosetta.ericssondevops.com/docker:stable ...
+[0;msection_end:1612207404:prepare_executor
+[0Ksection_start:1612207404:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12853-concurrent-09p99g to be running, status is Pending
+Running on runner-zhnhzxcb-project-12853-concurrent-09p99g via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612207407:prepare_script
+[0Ksection_start:1612207407:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 14e7efc1 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612207411:get_sources
+[0Ksection_start:1612207411:restore_cache
+[0K[0K[36;1mRestoring cache[0;m
+[0;m[32;1mChecking cache for maven...[0;m
+Downloading cache.zip from http://minio-gitlab-runner-cache-telstra-dxp-sd:9000/gitlab-runner/project/12853/maven[0;m 
+[32;1mSuccessfully extracted cache[0;m
+section_end:1612207416:restore_cache
+[0Ksection_start:1612207416:download_artifacts
+[0K[0K[36;1mDownloading artifacts[0;m
+[0;m[32;1mDownloading artifacts for lint (3428787)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428787 responseStatus[0;m=200 OK token[0;m=9BHu_nEy
+[32;1mDownloading artifacts for code-coverage (3428788)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428788 responseStatus[0;m=200 OK token[0;m=iDuL_pmk
+[32;1mDownloading artifacts for init-release (3428789)...[0;m
+Downloading artifacts from coordinator... ok      [0;m  id[0;m=3428789 responseStatus[0;m=200 OK token[0;m=okfzjc1Y
+section_end:1612207423:download_artifacts
+[0Ksection_start:1612207423:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ . /etc/os-release; if [ $ID == "debian" ]; then apt-get update -y; apt-get install -y python3 git curl openssh-client; elif [ $ID == "alpine" ]; then apk add --update --no-cache python3 git curl openssh-client; fi[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+(1/13) Installing nghttp2-libs (1.41.0-r0)
+(2/13) Installing libcurl (7.69.1-r3)
+(3/13) Installing curl (7.69.1-r3)
+(4/13) Installing expat (2.2.9-r1)
+(5/13) Installing pcre2 (10.35-r0)
+(6/13) Installing git (2.26.2-r0)
+(7/13) Installing libbz2 (1.0.8-r1)
+(8/13) Installing libffi (3.3-r2)
+(9/13) Installing gdbm (1.13-r1)
+(10/13) Installing xz-libs (5.2.5-r0)
+(11/13) Installing readline (8.0.4-r0)
+(12/13) Installing sqlite-libs (3.32.1-r0)
+(13/13) Installing python3 (3.8.5-r0)
+Executing busybox-1.31.1-r16.trigger
+OK: 73 MiB in 33 packages
+[32;1m$ cat $SSH_CONFIG >> /etc/ssh/ssh_config[0;m
+[32;1m$ eval $(ssh-agent -s)[0;m
+Agent pid 26
+[32;1m$ cat $SSH_PRIVATE_KEY | tr -d '\r' | ssh-add -[0;m
+Identity added: (stdin) (caner.mirzabey@ericsson.com)
+[32;1m$ ssh-keyscan -p 29418 gerrit.ericsson.se >> /etc/ssh/ssh_known_hosts[0;m
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+[32;1m$ git submodule update --init --recursive[0;m
+Submodule 'bob' (ssh://gerrit.ericsson.se:29418/adp-cicd/bob) registered for path 'bob'
+Cloning into '/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/bob'...
+Warning: Permanently added the RSA host key for IP address '[10.221.32.22]:29418' to the list of known hosts.
+Total 2821 (delta 15), reused 2790 (delta 6)
+Submodule path 'bob': checked out '4b0ed5f8ee9f669d764048ed41009fe1538625a7'
+[32;1m$ docker login --username $ADP_CONTAINER_REGISTRY_USER --password $ADP_CONTAINER_REGISTRY_USER_TOKEN $ADP_CONTAINER_REGISTRY[0;m
+WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+WARNING! Your password will be stored unencrypted in /root/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+[32;1m$ bob/bob build[0;m
+2021-02-01 19:23:44,872 - [bob] - INFO - Command to be executed: [git describe --dirty]
+2021-02-01 19:23:44,885 - [bob] - INFO - 1.7.0-25
+2021-02-01 19:23:44,886 - [bob] - INFO - Starting bob 2.0, version: [1.7.0-25]
+2021-02-01 19:23:44,918 - [bob] - INFO - 
+2021-02-01 19:23:44,919 - [bob] - INFO - ------- Executing task [build:mvn-build] --------
+2021-02-01 19:23:44,919 - [bob] - INFO - 
+2021-02-01 19:23:44,919 - [bob] - INFO - Pulling image maven-builder
+2021-02-01 19:23:44,919 - [bob] - INFO - Command to be executed: [docker pull armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest]
+2021-02-01 19:23:46,752 - [bob] - INFO - 1.0.0-latest: Pulling from sandbox/adp-staging/bob-javamvnbuilder.minideb
+2021-02-01 19:23:46,752 - [bob] - INFO - 2a69eb85b21c: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - a5b3ff701478: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - de5dd5e1791d: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - d78d08de6dd4: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - d179dd899391: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - 6e0cedb168ba: Pulling fs layer
+2021-02-01 19:23:46,753 - [bob] - INFO - 6e0cedb168ba: Waiting
+2021-02-01 19:23:46,753 - [bob] - INFO - d78d08de6dd4: Waiting
+2021-02-01 19:23:46,753 - [bob] - INFO - d179dd899391: Waiting
+2021-02-01 19:23:46,800 - [bob] - INFO - de5dd5e1791d: Verifying Checksum
+2021-02-01 19:23:46,800 - [bob] - INFO - de5dd5e1791d: Download complete
+2021-02-01 19:23:47,003 - [bob] - INFO - 2a69eb85b21c: Verifying Checksum
+2021-02-01 19:23:47,003 - [bob] - INFO - 2a69eb85b21c: Download complete
+2021-02-01 19:23:47,226 - [bob] - INFO - d179dd899391: Verifying Checksum
+2021-02-01 19:23:47,226 - [bob] - INFO - d179dd899391: Download complete
+2021-02-01 19:23:47,281 - [bob] - INFO - 6e0cedb168ba: Verifying Checksum
+2021-02-01 19:23:47,281 - [bob] - INFO - 6e0cedb168ba: Download complete
+2021-02-01 19:23:47,321 - [bob] - INFO - a5b3ff701478: Verifying Checksum
+2021-02-01 19:23:47,322 - [bob] - INFO - a5b3ff701478: Download complete
+2021-02-01 19:23:47,876 - [bob] - INFO - 2a69eb85b21c: Pull complete
+2021-02-01 19:23:48,553 - [bob] - INFO - d78d08de6dd4: Verifying Checksum
+2021-02-01 19:23:48,554 - [bob] - INFO - d78d08de6dd4: Download complete
+2021-02-01 19:23:49,335 - [bob] - INFO - a5b3ff701478: Pull complete
+2021-02-01 19:23:49,370 - [bob] - INFO - de5dd5e1791d: Pull complete
+2021-02-01 19:23:54,749 - [bob] - INFO - d78d08de6dd4: Pull complete
+2021-02-01 19:23:54,876 - [bob] - INFO - d179dd899391: Pull complete
+2021-02-01 19:23:54,912 - [bob] - INFO - 6e0cedb168ba: Pull complete
+2021-02-01 19:23:54,913 - [bob] - INFO - Digest: sha256:dd5a0feb4fc1e50b617e1ea9563a3cc3523d4aa83eaf984e064b1e288792dbed
+2021-02-01 19:23:54,914 - [bob] - INFO - Status: Downloaded newer image for armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest
+2021-02-01 19:23:54,914 - [bob] - INFO - armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest
+2021-02-01 19:23:54,917 - [bob] - INFO - Inspecting image armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest
+2021-02-01 19:23:54,917 - [bob] - INFO - Command to be executed: [docker inspect --type=image armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest -f '{{range $key, $value := .Config.Labels}}{{printf "%s: %s\n" $key $value}}{{end}}']
+2021-02-01 19:23:54,951 - [bob] - INFO - adp.commit: b9281fb
+2021-02-01 19:23:54,952 - [bob] - INFO - adp.minideb: stretch
+2021-02-01 19:23:54,952 - [bob] - INFO - adp.mvn: 3.5.4
+2021-02-01 19:23:54,952 - [bob] - INFO - adp.repository: https://gerrit.ericsson.se/plugins/gitiles/adp-cicd/bob-javamvnbuilder
+2021-02-01 19:23:54,952 - [bob] - INFO - 
+2021-02-01 19:23:54,954 - [bob] - INFO - Looking for git root directory
+2021-02-01 19:23:54,954 - [bob] - INFO - Command to be executed: [git rev-parse --show-toplevel]
+2021-02-01 19:23:54,958 - [bob] - INFO - /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra
+2021-02-01 19:23:54,958 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/bob-javamvnbuilder.minideb:1.0.0-latest mvn -Duser.home=. clean install -s settings.xml]
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for com.ericsson.bss.sd.dxp.telstra.address:eric-telstra-addressvalidation-connector:jar:1.0.0-SNAPSHOT
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-project-info-reports-plugin is missing. @ line 190, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] --< com.ericsson.bss.sd.dxp.telstra.address:eric-telstra-addressvalidation-connector >--
+[INFO] Building eric-telstra-addressvalidation-connector 1.0.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ eric-telstra-addressvalidation-connector ---
+[INFO] Deleting /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target
+[INFO] 
+[INFO] --- jsonschema2pojo-maven-plugin:0.4.34:generate (generate-first) @ eric-telstra-addressvalidation-connector ---
+[INFO] 
+[INFO] --- swagger-codegen-maven-plugin:2.4.13:generate (generate-swagger-southbound-validate) @ eric-telstra-addressvalidation-connector ---
+[INFO] reading from /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/resources/swagger-apis/multiformat_Address_Search_Private_v2.json
+[INFO] No .swagger-codegen-ignore file found.
+[INFO] Invoker Package Name, originally not set, is now dervied from model package name: com.ericsson.bss.sd.dxp.telstra.address.entity.swagger.sb.validate
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/BadRequestErrorResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/DownstreamError.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Level1Subaddress.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Level2Subaddress.java
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Level3Subaddress.java
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Model422Error.java
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Model500Error.java
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 422Error (model name starts with number) cannot be used as model name. Renamed to Model422Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 500Error (model name starts with number) cannot be used as model name. Renamed to Model500Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[WARNING] 503Error (model name starts with number) cannot be used as model name. Renamed to Model503Error
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/Model503Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataParentParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataParentParentParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataParentServiceLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataPrimarySummary.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataPrimarySummaryServiceLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataServiceLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataStructured.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataSubaddresses.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatStructuredAddressResponseDataUnstructuredAUPost.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatUnStructuredAddressResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatUnStructuredAddressResponseData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatUnStructuredAddressResponseDataPrimarySummary.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/MultiformatUnStructuredAddressResponseDataStructured.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/QuotaFailureResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/RequestResponseMetaDataErrorResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SearchData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SimplifiedAddressSearchResponseSuccess.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SimplifiedStructuredAddressSearchRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SimplifiedStructuredAddressSearchRequestData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SimplifiedStructuredAddressSearchRequestDataSearchData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/SimplifiedStructuredAddressSearchRequestDataSearchOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/StructuredAddressSearchRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/StructuredAddressSearchRequestData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/StructuredAddressSearchRequestDataSearchData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/StructuredAddressSearchRequestDataSearchOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/StructuredAddressSearchRequestDataSearchOptionsFuzzyOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/UnStructuredAddressSearchRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/UnStructuredAddressSearchRequestData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/UnStructuredAddressSearchRequestDataSearchData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/UnStructuredAddressSearchRequestDataSearchOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/UnStructuredAddressSearchRequestDataSearchOptionsFuzzyOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationAuthFailureResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseDownstreamError.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccess.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataParentParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataParentParentParent.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataPrimarySummary.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataStructured.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseSuccessDataUnstructuredAUPost.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationResponseValidationError.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSearchRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSearchRequestData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSearchRequestDataSearchData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSearchRequestDataSearchOptions.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSearchResponseSuccess.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSuccessData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSuccessDataData.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/validate/model/ValidationSimplifiedAddressSuccessDataDataSimplifiedStructured.java
+[INFO] 
+[INFO] --- swagger-codegen-maven-plugin:2.4.13:generate (generate-swagger-southbound-search) @ eric-telstra-addressvalidation-connector ---
+[INFO] reading from /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/resources/swagger-apis/search.yml
+[INFO] No .swagger-codegen-ignore file found.
+[INFO] Invoker Package Name, originally not set, is now dervied from model package name: com.ericsson.bss.sd.dxp.telstra.address.entity.swagger.sb.search
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseStructured.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseStructuredAddresses.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseStructuredServiceLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseTwoLineAUPost.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseUnstructuredAUPost.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/AddressResponseUnstructuredAUPostAddresses.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP400Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP401Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP411Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP422Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP429Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP500Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP502Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/HTTP504Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressResponseAddress.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressResponseAddressAddresses.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressResponseAddressServiceLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/StructuredAddressResponseElapsedTimes.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/UnstructuredAddressResponse.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/sb/search/model/UnstructuredAddressResponseResults.java
+[INFO] 
+[INFO] --- swagger-codegen-maven-plugin:2.4.13:generate (generate-swagger-northbound) @ eric-telstra-addressvalidation-connector ---
+[INFO] reading from /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/resources/swagger-apis/NBRequest.yml
+[INFO] No .swagger-codegen-ignore file found.
+[INFO] Invoker Package Name, originally not set, is now dervied from model package name: com.ericsson.bss.sd.dxp.telstra.address.entity.swagger.nb
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/Error.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicAddress.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicAddressRequestValidation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicAddressResponseValidation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicAddressValidation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicAddressValidationRequest.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicLocation.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicPoint.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/GeographicSubAddress.java
+[INFO] writing file /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/generated-sources/./com/ericsson/bss/sd/dxp/telstra/address/entity/swagger/nb/model/SourceError.java
+[INFO] 
+[INFO] --- maven-resources-plugin:3.1.0:resources (default-resources) @ eric-telstra-addressvalidation-connector ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 10 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ eric-telstra-addressvalidation-connector ---
+[INFO] Compiling 145 source files to /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/classes
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/java/com/ericsson/bss/sd/dxp/telstra/address/mapper/SBResponseToNBMapper.java: Some input files use or override a deprecated API.
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/main/java/com/ericsson/bss/sd/dxp/telstra/address/mapper/SBResponseToNBMapper.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.1.0:testResources (default-testResources) @ eric-telstra-addressvalidation-connector ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 4 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.8.1:testCompile (default-testCompile) @ eric-telstra-addressvalidation-connector ---
+[INFO] Compiling 43 source files to /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/test-classes
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/test/java/com/ericsson/bss/sd/dxp/telstra/address/exception/RestTemplateResponseErrorHandlerTest.java: Some input files use or override a deprecated API.
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/test/java/com/ericsson/bss/sd/dxp/telstra/address/exception/RestTemplateResponseErrorHandlerTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/test/java/com/ericsson/bss/sd/dxp/telstra/address/routes/ProcessorForSBInteractionTest.java: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/test/java/com/ericsson/bss/sd/dxp/telstra/address/routes/ProcessorForSBInteractionTest.java uses unchecked or unsafe operations.
+[INFO] /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/src/test/java/com/ericsson/bss/sd/dxp/telstra/address/routes/ProcessorForSBInteractionTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- maven-surefire-plugin:2.22.2:test (default-test) @ eric-telstra-addressvalidation-connector ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadConnectorExceptionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s - in com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadConnectorExceptionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadBusRouteBuilderTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:09.801Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadBusRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.196 s - in com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadBusRouteBuilderTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadNBRouteBuilderTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:10.134Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadNBRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s - in com.ericsson.bss.sd.dxp.telstra.address.common.router.reload.ReloadNBRouteBuilderTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.PayloadValidatorTest
+HV000001: Hibernate Validator 6.1.2.Final
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.246 s - in com.ericsson.bss.sd.dxp.telstra.address.common.PayloadValidatorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.AddressValidationConfigManagerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s - in com.ericsson.bss.sd.dxp.telstra.address.common.AddressValidationConfigManagerTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.DXPLogProcessorTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:11.440Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.common.DXPLogProcessorTest","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=error","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:11.445Z","severity":"warning","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.common.DXPLogProcessorTest","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=error","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:11.450Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.common.DXPLogProcessorTest","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=error","facility":"local use 0"}
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s - in com.ericsson.bss.sd.dxp.telstra.address.common.DXPLogProcessorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.common.BusinessValidatorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s - in com.ericsson.bss.sd.dxp.telstra.address.common.BusinessValidatorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.RestConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.29 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.RestConfigurationTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientCustomExceptionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientCustomExceptionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.filter.MdcHystrixConcurrencyStrategyTest
+ScriptEngineManager providers.next(): javax.script.ScriptEngineFactory: Provider jdk.nashorn.api.scripting.NashornScriptEngineFactory not a subtype
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.464 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.filter.MdcHystrixConcurrencyStrategyTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.filter.AddressFilterConfiguratorTest
+No URLs will be polled as dynamic configuration sources.
+To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.filter.AddressFilterConfiguratorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptorTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.411Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=http://localhost:4000/v2/addressautocomplete/search, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.428Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=http://localhost:4000/v2/addressautocomplete/search, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.435Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=http://localhost:4000/v2/addressautocomplete/search, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.442Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=http://localhost:4000/v2/address/validation/address-validation, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.447Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=okApiUrl, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.454Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=http://localhost:4000/v2/addressautocomplete/search/dfgd, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.464Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptor","category":"DXP-SB-access-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=FROM=DXP, METHOD=null, URI=okApiUrl, STATUS=200 OK, RESPONSE_TIME=0","facility":"local use 1"}
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.rest.AddressRestTemplateInterceptorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.AddressValidationLogConfigurationTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.471Z","severity":"debug","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.cm.AddressValidationLogConfiguration","category":"DXP-app-debug-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Updating logging level, logging level set to DEBUG: Exit","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.476Z","severity":"debug","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.cm.AddressValidationLogConfiguration","category":"DXP-app-debug-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Updating logging level: Enter","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.479Z","severity":"debug","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.cm.AddressValidationLogConfiguration","category":"DXP-app-debug-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Updating logging level: Enter","facility":"local use 0"}
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.AddressValidationLogConfigurationTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.DxpOAuth2ClientContextTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.DxpOAuth2ClientContextTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfigTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.825Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Pooling Connection Manager Initialization failure because of hi (No such file or directory)java.io.FileNotFoundException: hi (No such file or directory)\n\tat java.io.FileInputStream.open0(Native Method)\n\tat java.io.FileInputStream.open(FileInputStream.java:195)\n\tat java.io.FileInputStream.<init>(FileInputStream.java:138)\n\tat org.apache.http.ssl.SSLContextBuilder.loadKeyMaterial(SSLContextBuilder.java:333)\n\tat org.apache.http.ssl.SSLContextBuilder.loadKeyMaterial(SSLContextBuilder.java:346)\n\tat com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig.createSSLConnectionSocketFactory(HttpClientConfig.java:134)\n\tat com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig.createHttpComponentsClientHttpRequestFactory(HttpClientConfig.java:117)\n\tat com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig.httpComponentsClientHttpRequestFactory(HttpClientConfig.java:101)\n\tat com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfigTest.testhttpComponentsClientHttpRequestFactorySSl(HttpClientConfigTest.java:160)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\n\tat org.junit.internal.runners.statements.ExpectException.evaluate(ExpectException.java:19)\n\tat org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)\n\tat org.mockito.internal.runners.DefaultInternalRunner$1$1.evaluate(DefaultInternalRunner.java:46)\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\n\tat org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:77)\n\tat org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:83)\n\tat org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:39)\n\tat org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\n\tat org.junit.vintage.engine.execution.RunnerExecutor.execute(RunnerExecutor.java:40)\n\tat java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:193)\n\tat java.util.Iterator.forEachRemaining(Iterator.java:116)\n\tat java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1801)\n\tat java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:482)\n\tat java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:472)\n\tat java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:418)\n\tat org.junit.vintage.engine.VintageTestEngine.executeAllChildren(VintageTestEngine.java:80)\n\tat org.junit.vintage.engine.VintageTestEngine.execute(VintageTestEngine.java:71)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:229)\n\tat org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:197)\n\tat org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:211)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:191)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)\n\tat org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)\n","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.836Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=HttpComponentsClientHttpRequestFactory created","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.846Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfig","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=HttpComponentsClientHttpRequestFactory created","facility":"local use 0"}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.343 s - in com.ericsson.bss.sd.dxp.telstra.address.configuration.HttpClientConfigTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.mapper.SBResponseToNBMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s - in com.ericsson.bss.sd.dxp.telstra.address.mapper.SBResponseToNBMapperTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.mapper.AddressValidationMapperTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.mapper.AddressValidationMapperTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.cm.AddressCmMediatorConfigurationStartUpTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.895Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.cm.AddressCmMediatorConfigurationStartUp","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Address CM Mediator Initialized Successfully: Exit","facility":"local use 0"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s - in com.ericsson.bss.sd.dxp.telstra.address.cm.AddressCmMediatorConfigurationStartUpTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.cm.AddressDataTaggingConfigurationTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.911Z","severity":"warning","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.cm.AddressDataTaggingConfiguration","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Data Tagging Config doesn't exist in cm mediator","facility":"local use 0"}
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.cm.AddressDataTaggingConfigurationTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.cm.AddressValidationConfigManagerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.cm.AddressValidationConfigManagerTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.cm.NotifyListenerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.cm.NotifyListenerTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.RouterTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:13.981Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorNBRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+Apache Camel 2.25.2 (CamelContext: camel-3) is starting
+JMX is enabled
+Type converters loaded (core: 195, classpath: 11)
+StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+Route: searchAddressNbRouterId started and consuming from: servlet:/geographicAddress?httpMethodRestrict=GET
+Route: validateAddressNbRouterId started and consuming from: servlet:/geographicAddressValidation?httpMethodRestrict=POST
+Route: route1 started and consuming from: servlet:/api-doc?httpMethodRestrict=GET&matchOnUriPrefix=true
+Total 3 routes, of which 3 are started
+Apache Camel 2.25.2 (CamelContext: camel-3) started in 0.541 seconds
+Apache Camel 2.25.2 (CamelContext: camel-3) is shutting down
+Starting to graceful shutdown 3 routes (timeout 300 seconds)
+Route: route1 shutdown complete, was consuming from: servlet:/api-doc?httpMethodRestrict=GET&matchOnUriPrefix=true
+Route: validateAddressNbRouterId shutdown complete, was consuming from: servlet:/geographicAddressValidation?httpMethodRestrict=POST
+Route: searchAddressNbRouterId shutdown complete, was consuming from: servlet:/geographicAddress?httpMethodRestrict=GET
+Graceful shutdown of 3 routes completed in 0 seconds
+Apache Camel 2.25.2 (CamelContext: camel-3) uptime 0.581 seconds
+Apache Camel 2.25.2 (CamelContext: camel-3) is shutdown in 0.040 seconds
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:14.597Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorSBRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+Apache Camel 2.25.2 (CamelContext: camel-4) is starting
+JMX is enabled
+Type converters loaded (core: 195, classpath: 11)
+StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+Route: route:addressSearchConnectorSB started and consuming from: direct://addressSearchConnectorSB
+Route: route:addressValidateConnectorSB started and consuming from: direct://addressValidateConnectorSB
+Total 2 routes, of which 2 are started
+Apache Camel 2.25.2 (CamelContext: camel-4) started in 0.095 seconds
+Apache Camel 2.25.2 (CamelContext: camel-4) is shutting down
+Starting to graceful shutdown 2 routes (timeout 300 seconds)
+Route: route:addressValidateConnectorSB shutdown complete, was consuming from: direct://addressValidateConnectorSB
+Route: route:addressSearchConnectorSB shutdown complete, was consuming from: direct://addressSearchConnectorSB
+Graceful shutdown of 2 routes completed in 0 seconds
+Apache Camel 2.25.2 (CamelContext: camel-4) uptime 0.126 seconds
+Apache Camel 2.25.2 (CamelContext: camel-4) is shutdown in 0.030 seconds
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:14.733Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorBUSRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+Apache Camel 2.25.2 (CamelContext: camel-5) is starting
+JMX is enabled
+Type converters loaded (core: 195, classpath: 11)
+StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+Route: route:addressSearchConnectorBUS started and consuming from: direct://addressSearchConnectorBUS
+Route: route:validateAddressBUS started and consuming from: direct://addressValiadateConnectorBUS
+Total 2 routes, of which 2 are started
+Apache Camel 2.25.2 (CamelContext: camel-5) started in 0.056 seconds
+Apache Camel 2.25.2 (CamelContext: camel-5) is shutting down
+Starting to graceful shutdown 2 routes (timeout 300 seconds)
+Route: route:validateAddressBUS shutdown complete, was consuming from: direct://addressValiadateConnectorBUS
+Route: route:addressSearchConnectorBUS shutdown complete, was consuming from: direct://addressSearchConnectorBUS
+Graceful shutdown of 2 routes completed in 0 seconds
+Apache Camel 2.25.2 (CamelContext: camel-5) uptime 0.063 seconds
+Apache Camel 2.25.2 (CamelContext: camel-5) is shutdown in 0.007 seconds
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.862 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.RouterTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteractionTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.100Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteraction","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Detailed message: Invalid Token URI","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.105Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteraction","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Address connector: Fallback is invoked for Address verification service unavailable for geographicAddress {\"code\":\"AVCSR-1017\",\"reason\":null,\"message\":\"geographicAddress SB Endpoint class org.springframework.security.oauth2.client.resource.OAuth2AccessDeniedException : http://eric-bss-sd-dxp-mock-server-telstra:4000/v2/addressautocomplete/search is not responding properly. Reason : Invalid Token URI\",\"sourceErrorList\":[]}","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.141Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteraction","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Detailed message: Access token provider returned a null access","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.143Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteraction","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Address connector: Fallback is invoked for Address verification service unavailable for geographicAddressValidation {\"code\":\"AVC-2501\",\"reason\":null,\"message\":\"geographicAddressValidation SB Endpoint class java.lang.IllegalStateException : http://eric-bss-sd-dxp-mock-server-telstra:4000/v2/address/validation/address-validation is not responding properly. Reason : Access token provider returned a null access\",\"sourceErrorList\":[]}","facility":"local use 0"}
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.343 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.ProcessorForSBInteractionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorBUSRouteBuilderTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.155Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorBUSRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorBUSRouteBuilderTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorNBRouteBuilderTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.168Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorNBRouteBuilder","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.AddressConnectorNBRouteBuilderTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.BaseRouteBuilderTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.404Z","severity":"info","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.routes.BaseRouteBuilderTest$1","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Camel context has been created successfully","facility":"local use 0"}
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.BaseRouteBuilderTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.SBRequestMappingProcessorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.SBRequestMappingProcessorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.routes.NBResponseMappingProcessorTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s - in com.ericsson.bss.sd.dxp.telstra.address.routes.NBResponseMappingProcessorTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.service.reload.ReloadServiceTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.542Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.service.reload.ReloadService","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Connector Not Found","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.546Z","severity":"warning","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.service.reload.ReloadService","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=AddressValidationConnector : Client is not valid","facility":"local use 0"}
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s - in com.ericsson.bss.sd.dxp.telstra.address.service.reload.ReloadServiceTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.util.HttpUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.util.HttpUtilTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.util.JsonMaskerUtilTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s - in com.ericsson.bss.sd.dxp.telstra.address.util.JsonMaskerUtilTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.util.LoggingUtilTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:15.648Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.util.LoggingUtil","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=Failed to set the MDC execution idnulljava.lang.NullPointerException\n\tat com.ericsson.bss.sd.dxp.telstra.address.util.LoggingUtil.setMDCProperty(LoggingUtil.java:66)\n\tat com.ericsson.bss.sd.dxp.telstra.address.util.LoggingUtilTest.testOnError(LoggingUtilTest.java:101)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.lang.reflect.Method.invoke(Method.java:498)\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\n\tat org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)\n\tat org.mockito.internal.runners.DefaultInternalRunner$1$1.evaluate(DefaultInternalRunner.java:46)\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\n\tat org.mockito.internal.runners.DefaultInternalRunner$1.run(DefaultInternalRunner.java:77)\n\tat org.mockito.internal.runners.DefaultInternalRunner.run(DefaultInternalRunner.java:83)\n\tat org.mockito.internal.runners.StrictRunner.run(StrictRunner.java:39)\n\tat org.mockito.junit.MockitoJUnitRunner.run(MockitoJUnitRunner.java:163)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\n\tat org.junit.vintage.engine.execution.RunnerExecutor.execute(RunnerExecutor.java:40)\n\tat java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)\n\tat java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:193)\n\tat java.util.Iterator.forEachRemaining(Iterator.java:116)\n\tat java.util.Spliterators$IteratorSpliterator.forEachRemaining(Spliterators.java:1801)\n\tat java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:482)\n\tat java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:472)\n\tat java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)\n\tat java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)\n\tat java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)\n\tat java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:418)\n\tat org.junit.vintage.engine.VintageTestEngine.executeAllChildren(VintageTestEngine.java:80)\n\tat org.junit.vintage.engine.VintageTestEngine.execute(VintageTestEngine.java:71)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:229)\n\tat org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:197)\n\tat org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:211)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:191)\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)\n\tat org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)\n","facility":"local use 0"}
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s - in com.ericsson.bss.sd.dxp.telstra.address.util.LoggingUtilTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.util.FaultHandlerUtilTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.39 s - in com.ericsson.bss.sd.dxp.telstra.address.util.FaultHandlerUtilTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.util.FilterUtilTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in com.ericsson.bss.sd.dxp.telstra.address.util.FilterUtilTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.RestTemplateResponseErrorHandlerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.RestTemplateResponseErrorHandlerTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.BusinessExceptionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.BusinessExceptionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.AddressValidationExceptionTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.136Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.exception.AddressValidationException","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=java.lang.NullPointerException","facility":"local use 0"}
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.AddressValidationExceptionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.AddressSearchExceptionTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.328Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.exception.AddressSearchException","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=java.lang.NullPointerException","facility":"local use 0"}
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.178 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.AddressSearchExceptionTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.RouteExceptionHandlerTest
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.333Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.exception.RouteExceptionHandler","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=AVC-2011: AVC-2011","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.367Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=AVCSR_1016: FullMsg","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.375Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"function":"class com.ericsson.bss.sd.dxp.telstra.address.exception.RouteExceptionHandlerTest","category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=AVSR_2007: null","facility":"local use 0"}
+{"version":"0.3.0","timestamp":"2021-02-01T19:24:16.392Z","severity":"error","extra_data":{"SOURCE":"dxp","HOST":"c349e834ef42"},"metadata":{"category":"DXP-application-log"},"message":"HOST=c349e834ef42,SOURCE=dxp,MESSAGE=DXP-9999: FullMsg","facility":"local use 0"}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.06 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.RouteExceptionHandlerTest
+[INFO] Running com.ericsson.bss.sd.dxp.telstra.address.exception.ErrorDefinitionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.ericsson.bss.sd.dxp.telstra.address.exception.ErrorDefinitionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 167, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ eric-telstra-addressvalidation-connector ---
+[INFO] Building jar: /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/eric-telstra-addressvalidation-connector.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:2.2.5.RELEASE:repackage (default) @ eric-telstra-addressvalidation-connector ---
+[INFO] Replacing main artifact with repackaged archive
+[INFO] 
+[INFO] --- maven-install-plugin:2.4:install (default-install) @ eric-telstra-addressvalidation-connector ---
+[INFO] Installing /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/target/eric-telstra-addressvalidation-connector.jar to /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/./.m2/repository/com/ericsson/bss/sd/dxp/telstra/address/eric-telstra-addressvalidation-connector/1.0.0-SNAPSHOT/eric-telstra-addressvalidation-connector-1.0.0-SNAPSHOT.jar
+[INFO] Installing /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/pom.xml to /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/./.m2/repository/com/ericsson/bss/sd/dxp/telstra/address/eric-telstra-addressvalidation-connector/1.0.0-SNAPSHOT/eric-telstra-addressvalidation-connector-1.0.0-SNAPSHOT.pom
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 20.375 s
+[INFO] Finished at: 2021-02-01T19:24:17Z
+[INFO] ------------------------------------------------------------------------
+2021-02-01 19:24:18,329 - [bob] - INFO - Execution finished in 0:00:33.457998 seconds
+section_end:1612207458:step_script
+[0Ksection_start:1612207458:archive_cache
+[0K[0K[36;1mSaving cache[0;m
+[0;m[32;1mCreating cache maven...[0;m
+.m2/: found 6161 matching files and directories   [0;m 
+Uploading cache.zip to http://minio-gitlab-runner-cache-telstra-dxp-sd:9000/gitlab-runner/project/12853/maven[0;m 
+[32;1mCreated cache[0;m
+section_end:1612207468:archive_cache
+[0Ksection_start:1612207468:upload_artifacts_on_success
+[0K[0K[36;1mUploading artifacts for successful job[0;m
+[0;m[32;1mUploading artifacts...[0;m
+target/*.jar: found 1 matching files and directories[0;m 
+target/surefire-reports/: found 81 matching files and directories[0;m 
+Uploading artifacts as "archive" to coordinator... ok[0;m  id[0;m=3428790 responseStatus[0;m=201 Created token[0;m=5mS4cV84
+[32;1mUploading artifacts...[0;m
+target/surefire-reports/*.xml: found 40 matching files and directories[0;m 
+Uploading artifacts as "junit" to coordinator... ok[0;m  id[0;m=3428790 responseStatus[0;m=201 Created token[0;m=5mS4cV84
+section_end:1612207483:upload_artifacts_on_success
+[0K[32;1mJob succeeded
+[0;m

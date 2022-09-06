@@ -1,0 +1,91 @@
+
+============================================================================
+1. public class Test {
+2. int i=8;
+3. int j=9;
+4. public static void main(String[] args){
+5. add();
+6. }
+7. public static void add(){
+8. int k = i+j;
+9. System.out.println(k);
+10. }
+11. }
+Options are
+A.17
+B.0
+C.Compilation fails with an error at line 5
+D.Compilation fails with an error at line 8
+Answer :
+D is the correct answer.
+i and j are instance variable and attempting to access an instance variable from a static
+method. So Compilation fails .
+
+============================================================================
+
+What is the output for the below code ?
+public class Test {
+public static void main(String... args) {
+int a =5 , b=6, c =7;
+System.out.println("Value is "+ b +c);
+System.out.println(a + b +c);
+System.out.println("String "+(b+c));
+}
+}
+Options are
+A.Value is 67 18 String 13
+B.Value is 13 18 String 13
+C.Value is 13 18 String
+D.Compilation fails
+Answer :
+A is the correct answer.
+If the left hand operand is not a String then + operator treat as plus BUT if left hand
+operand is a String then + perform String concatenation.
+
+
+====================================================
+public class Test implements Runnable 
+
+{ 
+
+    public void run() 
+
+    { 
+
+        System.out.printf("GFG "); 
+
+    } 
+
+    public static void main(String[] args) throws InterruptedException 
+
+    { 
+
+        Thread thread1 = new Thread(new Test()); 
+
+        thread1.start(); 
+
+        thread1.start(); 
+
+        System.out.println(thread1.getState()); 
+
+    } 
+}
+
+
+
+========================================
+public class Test22 {
+
+ 
+
+public static void main(String... args) {
+
+ 
+
+System.out.println(null);
+
+ 
+
+}
+}
+==============================

@@ -1,0 +1,145 @@
+https://java2blog.com/java-interview-programs/#Array
+1. find the distinct elements in array for k range
+2. {1,2,1,3,4,2,3}
+k =4
+First window: 3 {1,2,1,3}
+Second window: 4 {2,1,3,4}
+3. find out the merging of two linked list
+3 4 5 6 7 8
+1 2 4
+here 4 is the merging point.
+4. http://javaconceptoftheday.com/how-to-find-all-pairs-of-elements-in-an-array-whosesum-
+is-equal-to-a-given-number/ - What is time complexity and how can you optimize the
+written code
+5. https://java2blog.com/how-to-reverse-linked-list-in-java/
+6. Program to remove the adjacent same characters from the string.
+7. program to find missing number in an array
+8. How to check if two Strings are Anagrams in Java
+9. Program to find nth element in linked list?
+10. An unordered array of some elements. You need to find sum of maximum 3 elements and
+two shouldn’t be adjacent to each other.
+11. Given an array of ‘1’ and ‘0’ and write a program separating ‘0’ and ‘1’ -
+https://www.geeksforgeeks.org/segregate-0s-and-1s-in-an-array-by-traversing-array-once/
+12. Find the longest path in a matrix with given constraints -
+https://www.geeksforgeeks.org/find-the-longest-path-in-a-matrix-with-given-constraints/
+13. https://codereview.stackexchange.com/questions/144312/animal-shelter-in-java
+14. Count number of occurrences of character in given string
+15. Reverse a string a given string, complexity, complete code
+16. Given a sorted array of n integers that has been rotated i(unknown) number of times, give a
+(log n) algorithm that finds an element in the array.
+17. find if a given string is palindrome or not
+18. Write a program which returns the first non repetitive character in the string
+19. Given MxN matrix with sorted elements row wise and column wise, find an element?
+20. Two linked lists are given, find out the sum of them without altering the linked list?
+21. There are two threads named A and B. they are running parallell. First, thread A prints “A”
+and after its output thread B will print “B”. Then again thread A prints A and after that B and
+so on..
+Output should be : ABABABA….so on
+Use native approach.
+22. Given an array A[] of size n and an integer k, your task is to complete the function
+countDistinct which prints the count of distinct numbers in all windows of size k in the array
+A[].
+23. Given a range [m,n] , print the count of numbers having distinct digits.
+a. For eg, 12 is said to have all digits distinct while 121 is not.
+24. To find the maximum length of the subsequence from a given array of integers with
+difference between the elements as either 0 or 1
+25. Write Code on how to print nth Fibonacci number in series.
+26. Write a program to convert first character uppercase in a sentence and if apart from first
+character if any character is in Uppercase then convert in into Lowercase?
+27. Given some random numbers 2,5,9,6,3,4,8,15,12. Replace each number by its next bigger
+number from right side of current index. if no bigger number found print that number itself.
+Output of given array will be 3,6,12,8,4,8,12,15,1
+28. Given a string like “xyzonexyzthreeabrdcminusfourctgd”. Fetch each number from string and
+return the sum of all numbers.output of given string will be 1 + 3 + (-4) = 0
+29. Given a singly linked list, find middle of the linked list. For example, if given linked list is 1-
+>2->3->4->5 then output should be 3. If there are even nodes, then there would be two
+middle nodes, we need to print second middle element. For example, if given linked list is 1-
+>2->3->4->5->6 then output should be 4
+30. Given a book of words. Assume you have enough main memory to accommodate all words.
+design a data structure to find top K maximum occurring words. The data structure should
+be dynamic so that new words can be added.
+31. Rearrange a linked list such that all even and odd positioned nodes are together.
+32. Given an unsorted array which has a number in the majority (a number appears more than
+50% in the array), find that number?
+33. Write a program to Remove Duplicate characters from String
+34. Find majority element in an unsorted array.
+a. Ex. {1,2,3,4,5,2,2,2,2}, 2 is the majority element because it accounts for more than
+50% of the array
+35. Write a program to remove duplicates from a sorted linked list.
+
+
+
+
+JAVA
+1. Hashmap and concurrenthashmap internal working and benefits?
+2. Treeset and hash set difference?
+3. Implement your own Integer.parseInt?
+4. Overriding in Exceptions?
+5. 4 gb ram is there and integer 4 bytes size for array list implementation how many
+integers can be stored?
+6. Decorator design patterns use case
+7. Factory design pattern use case
+8. Take Thread dump in java?
+9. Checked vs unchecked exceptions
+10. How to maintain a mutable object in an immutable class?
+11. Difference between soap and rest
+12. Difference between ajax and rest
+13. Focus on Encapsulation,Abstraction,Inheritance,Method overloading and method
+overriding.
+14. In-depth scenario questions can be asked on Collections,List,Set,Duplicate filtering
+in Hashset,Hashmap(how values and key are stored in memory),Hashtable
+15. why String class is immutable in java. how will you make a class final?
+16. Are static methods inherently thread safe?
+17. difference between array & arrayList
+18. difference bw iterator & listIterator
+19. Types of exception? what happens to the exception object once the exception is
+caught & handled? when is it garbage collected?
+20. Design a vending machine – test cases & design pattern.
+21. Decorator pattern (design & code)
+22. write code to Implement a singleton in multi-threaded env. Explain
+23. Qustions on JVM memory management, heap, stack & garbage collection.
+24. Diff bw ’String str = new String(“abc”)’ & ’String str = “abc”’
+25. how will u identify a deadlock? implement ways to prevent & resolve.
+26. how will you implement advanced search using Hibernate?use of Criteria &
+Pagination APIs?
+JAVASCRIPT
+1. what is a var in javascript? types & scope?
+2. difference between ‘var x=3;’ & ‘x=3;’?
+3. given: a baseURL & a map containing queryStrings – write a code to return a complete
+URL string. how will u handle special characters in it.
+4. what is an enum? diff between enum & constant? uses of enum?
+5. What is event propagation?
+6. Explain Inheritance in Javascript
+7. Explain Prototype in Javascript
+8. What is the purpose of onError event handler in javascript?
+9. Can you name some events in javascript?
+10. What is the use of throw statement in javascript?
+11. How will you create of cookie using javascript?
+12. How will you access the value of textbox using javascript?
+13. How will you get the Checkbox status whether it is checked or not?
+14. What are the popup boxes available in javascript?
+15. What is difference between == and ===?
+16. What isNaN() ? [Not-a-Number]
+17. How to create array in javascript?
+18. How to remove a text box out of 5 boxes arranged in loop (Parent Box to Child box) with
+the help of Javascript?
+19. Validation through javascript
+20. How to increase font size in web page with javascript
+21. How do we add JavaScript onto a web page?
+22. How to access the value of a textbox using JavaScript?
+23. You may be asked to write script for particular output
+24. Difference between == & ===?
+25. Two functions with different parameters like one has 1 parameter and another would
+have 3 parameters.
+26. How to remove a text box out of 5 boxes arranged in loop (Parent Box to Child box) with
+the help of Javascript?
+27. What is closure? How to create singleton class in Javascript?
+28. How to implement protected methods in JavaScript.
+29. Explain closure with examples
+30. http://javascriptissexy.com/understand-javascript-closures-with-ease/
+31. How Callback Functions Work?
+32. http://javascriptissexy.com/understand-javascript-callback-functions-and-usethem/#
+How_Callback_Functions_Work
+33. How do you generate dynamic content in javascript - https://html5hive.org/creatingdynamic-
+content-with-javascript/
+Anjular JS 4 - https://www.code-sample.com/2017/04/angular-4-interview-questions

@@ -1,0 +1,51 @@
+1) Define Association and its types i.e. Aggregation and Composition.
+2) To make  immutable class, if immutable class have mutable reference, how we can maintain immutability?
+3) How to make a class Singleton?
+4) method over loading and overriding
+5) Serliazable vs Externalizable
+6) What are Checked & non-checked exceptions?
+7) How you can avoid Deserialization process creating another instance of Singleton class?
+8) HashMap implementation
+9) @Component, @Controller, @Repository & @Service
+10) difference between @Controller and @RestController
+11) Design pattern Chain of responsibility
+
+HIbernate:
+1)states of an object in hibernate
+2) save() vs persistent
+3) update() vs merge()
+4) get() vs load()
+5)aselect
+
+
+Q: What is the output of below program?
+
+package com.interviewbubble.strings;
+public class StringTest {
+ 
+public static void main(String[] args) {
+String s1 = new String("bubble");
+String s2 = new String("BUBBLE");
+System.out.println(s1 = s2);
+}
+ 
+}
+Q: What is the output of below program?
+
+package com.interviewbubble.strings;
+ 
+public class Test {
+ 
+public void foo(String s) {
+System.out.println("String");
+}
+ 
+public void foo(StringBuffer sb){
+System.out.println("StringBuffer");
+}
+ 
+public static void main(String[] args) {
+new Test().foo(null);
+}
+ 
+}

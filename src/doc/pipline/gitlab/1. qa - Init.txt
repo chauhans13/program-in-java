@@ -1,0 +1,3077 @@
+[0KRunning with gitlab-runner 13.3.0 (86ad88ea)
+[0;m[0K  on gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8 zhNHZxCB
+[0;msection_start:1612207224:prepare_executor
+[0K[0K[36;1mPreparing the "kubernetes" executor[0;m
+[0;m[0KUsing Kubernetes namespace: dxpsd-auto
+[0;m[0KUsing Kubernetes executor with image sa-bss-sd-docker.artifactory.rosetta.ericssondevops.com/docker:stable ...
+[0;msection_end:1612207224:prepare_executor
+[0Ksection_start:1612207224:prepare_script
+[0K[0K[36;1mPreparing environment[0;m
+[0;mWaiting for pod dxpsd-auto/runner-zhnhzxcb-project-12853-concurrent-0drkbk to be running, status is Pending
+Running on runner-zhnhzxcb-project-12853-concurrent-0drkbk via gitlab-runner-telstra-dxp-sd-gitlab-runner-5c9d495d4-6tvj8...
+section_end:1612207227:prepare_script
+[0Ksection_start:1612207227:get_sources
+[0K[0K[36;1mGetting source from Git repository[0;m
+[0;m[32;1mFetching changes with git depth set to 300...[0;m
+Initialized empty Git repository in /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/.git/
+[32;1mCreated fresh repository.[0;m
+[32;1mChecking out 14e7efc1 as master...[0;m
+
+[32;1mSkipping Git submodules setup[0;m
+section_end:1612207231:get_sources
+[0Ksection_start:1612207231:step_script
+[0K[0K[36;1mExecuting "step_script" stage of the job script[0;m
+[0;m[32;1m$ . /etc/os-release; if [ $ID == "debian" ]; then apt-get update -y; apt-get install -y python3 git curl openssh-client; elif [ $ID == "alpine" ]; then apk add --update --no-cache python3 git curl openssh-client; fi[0;m
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/main/x86_64/APKINDEX.tar.gz
+fetch http://dl-cdn.alpinelinux.org/alpine/v3.12/community/x86_64/APKINDEX.tar.gz
+(1/13) Installing nghttp2-libs (1.41.0-r0)
+(2/13) Installing libcurl (7.69.1-r3)
+(3/13) Installing curl (7.69.1-r3)
+(4/13) Installing expat (2.2.9-r1)
+(5/13) Installing pcre2 (10.35-r0)
+(6/13) Installing git (2.26.2-r0)
+(7/13) Installing libbz2 (1.0.8-r1)
+(8/13) Installing libffi (3.3-r2)
+(9/13) Installing gdbm (1.13-r1)
+(10/13) Installing xz-libs (5.2.5-r0)
+(11/13) Installing readline (8.0.4-r0)
+(12/13) Installing sqlite-libs (3.32.1-r0)
+(13/13) Installing python3 (3.8.5-r0)
+Executing busybox-1.31.1-r16.trigger
+OK: 73 MiB in 33 packages
+[32;1m$ cat $SSH_CONFIG >> /etc/ssh/ssh_config[0;m
+[32;1m$ eval $(ssh-agent -s)[0;m
+Agent pid 26
+[32;1m$ cat $SSH_PRIVATE_KEY | tr -d '\r' | ssh-add -[0;m
+[32;1m$ ssh-keyscan -p 29418 gerrit.ericsson.se >> /etc/ssh/ssh_known_hosts[0;m
+Identity added: (stdin) (caner.mirzabey@ericsson.com)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+# gerrit.ericsson.se:29418 SSH-2.0-GerritCodeReview_2.14.22-121-gfa2c7acb16 (SSHD-CORE-1.6.0.2)
+[32;1m$ git submodule update --init --recursive[0;m
+Submodule 'bob' (ssh://gerrit.ericsson.se:29418/adp-cicd/bob) registered for path 'bob'
+Cloning into '/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra/bob'...
+Warning: Permanently added the RSA host key for IP address '[10.221.32.22]:29418' to the list of known hosts.
+Total 2821 (delta 15), reused 2790 (delta 6)
+Submodule path 'bob': checked out '4b0ed5f8ee9f669d764048ed41009fe1538625a7'
+[32;1m$ docker login --username $ADP_CONTAINER_REGISTRY_USER --password $ADP_CONTAINER_REGISTRY_USER_TOKEN $ADP_CONTAINER_REGISTRY[0;m
+WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+WARNING! Your password will be stored unencrypted in /root/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+Login Succeeded
+[32;1m$ bob/bob lint[0;m
+2021-02-01 19:20:33,092 - [bob] - INFO - Command to be executed: [git describe --dirty]
+2021-02-01 19:20:33,105 - [bob] - INFO - 1.7.0-25
+2021-02-01 19:20:33,106 - [bob] - INFO - Starting bob 2.0, version: [1.7.0-25]
+2021-02-01 19:20:33,136 - [bob] - INFO - 
+2021-02-01 19:20:33,136 - [bob] - INFO - ------- Executing task [lint:helm] --------
+2021-02-01 19:20:33,136 - [bob] - INFO - 
+2021-02-01 19:20:33,136 - [bob] - INFO - Pulling image adp-release-auto
+2021-02-01 19:20:33,136 - [bob] - INFO - Command to be executed: [docker pull armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest]
+2021-02-01 19:20:36,983 - [bob] - INFO - 0.3.1-latest: Pulling from sandbox/adp-staging/adp-cicd/bob-adp-release-auto
+2021-02-01 19:20:36,984 - [bob] - INFO - ff3a5c916c92: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - 41b68346be95: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - d10cc58b5668: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - ed44151de629: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - fc01f4292edf: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - 7c85a76a4a6f: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - 8fa533e6d890: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - f4fd40149504: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - 69e5ea3d0244: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - a7bddb1334a6: Pulling fs layer
+2021-02-01 19:20:36,984 - [bob] - INFO - 02d54498fe93: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 49f3cbc9402e: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 2e32da5f660f: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 4667e43fba87: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 2471b6c64b0a: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 82017f5149c9: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - a0eafbd75fee: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - b7c023456c3f: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 23a5b947b3ef: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - ed44151de629: Waiting
+2021-02-01 19:20:36,985 - [bob] - INFO - 5d9d37379942: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - fc01f4292edf: Waiting
+2021-02-01 19:20:36,985 - [bob] - INFO - 2726a7c7d62d: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - dfd232eb5e02: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 3f485cea2434: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - 7c85a76a4a6f: Waiting
+2021-02-01 19:20:36,985 - [bob] - INFO - 60e97d0f6ded: Pulling fs layer
+2021-02-01 19:20:36,985 - [bob] - INFO - a9f69d901ba1: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 0dfb9cec8c8e: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 8fa533e6d890: Waiting
+2021-02-01 19:20:36,986 - [bob] - INFO - 9764ca3a4b5c: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - f1d02b2638e1: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - f4fd40149504: Waiting
+2021-02-01 19:20:36,986 - [bob] - INFO - e4599601ab8b: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 009fb0b95b7b: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 0bb0619a61b6: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 2f97d730b608: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - c0c1d70debab: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 69e5ea3d0244: Waiting
+2021-02-01 19:20:36,986 - [bob] - INFO - 52fa951ebd42: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - b492b9d88dbe: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - 70fd7a6b38f7: Pulling fs layer
+2021-02-01 19:20:36,986 - [bob] - INFO - a7bddb1334a6: Waiting
+2021-02-01 19:20:36,986 - [bob] - INFO - 8359e53ccc8a: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 867e28b17fcc: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - f3c9b29d8650: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - cd0a1069a66c: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - f2ae790e5955: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 23a5b947b3ef: Waiting
+2021-02-01 19:20:36,987 - [bob] - INFO - 5f7527c4c141: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 2fdaa360163b: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 5d9d37379942: Waiting
+2021-02-01 19:20:36,987 - [bob] - INFO - 6a6fd670c02c: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 9141ffba6d59: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 46b92eeb7f1c: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 2726a7c7d62d: Waiting
+2021-02-01 19:20:36,987 - [bob] - INFO - dfd232eb5e02: Waiting
+2021-02-01 19:20:36,987 - [bob] - INFO - 40c0d1d1951f: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - b5719d6f6150: Pulling fs layer
+2021-02-01 19:20:36,987 - [bob] - INFO - 3f485cea2434: Waiting
+2021-02-01 19:20:36,987 - [bob] - INFO - 1167c306f5a2: Pulling fs layer
+2021-02-01 19:20:36,988 - [bob] - INFO - 17be7a80fb1b: Pulling fs layer
+2021-02-01 19:20:36,988 - [bob] - INFO - 60e97d0f6ded: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 7d26d5a578a6: Pulling fs layer
+2021-02-01 19:20:36,988 - [bob] - INFO - db3efd215d59: Pulling fs layer
+2021-02-01 19:20:36,988 - [bob] - INFO - a9f69d901ba1: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - d15befdf6032: Pulling fs layer
+2021-02-01 19:20:36,988 - [bob] - INFO - 0dfb9cec8c8e: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - e4599601ab8b: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 009fb0b95b7b: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 5f7527c4c141: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 0bb0619a61b6: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 2fdaa360163b: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 2f97d730b608: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - c0c1d70debab: Waiting
+2021-02-01 19:20:36,988 - [bob] - INFO - 6a6fd670c02c: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 52fa951ebd42: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 9141ffba6d59: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - b492b9d88dbe: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 70fd7a6b38f7: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 9764ca3a4b5c: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 8359e53ccc8a: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 7d26d5a578a6: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - f1d02b2638e1: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 46b92eeb7f1c: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 867e28b17fcc: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - db3efd215d59: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - f3c9b29d8650: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 40c0d1d1951f: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - 1167c306f5a2: Waiting
+2021-02-01 19:20:36,989 - [bob] - INFO - d15befdf6032: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - b5719d6f6150: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - cd0a1069a66c: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 17be7a80fb1b: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - f2ae790e5955: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 82017f5149c9: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 2e32da5f660f: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - a0eafbd75fee: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 4667e43fba87: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 2471b6c64b0a: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - b7c023456c3f: Waiting
+2021-02-01 19:20:36,990 - [bob] - INFO - 02d54498fe93: Waiting
+2021-02-01 19:20:37,039 - [bob] - INFO - d10cc58b5668: Verifying Checksum
+2021-02-01 19:20:37,039 - [bob] - INFO - d10cc58b5668: Download complete
+2021-02-01 19:20:37,090 - [bob] - INFO - ff3a5c916c92: Verifying Checksum
+2021-02-01 19:20:37,091 - [bob] - INFO - ff3a5c916c92: Download complete
+2021-02-01 19:20:37,143 - [bob] - INFO - fc01f4292edf: Download complete
+2021-02-01 19:20:37,195 - [bob] - INFO - ff3a5c916c92: Pull complete
+2021-02-01 19:20:37,227 - [bob] - INFO - 41b68346be95: Verifying Checksum
+2021-02-01 19:20:37,227 - [bob] - INFO - 41b68346be95: Download complete
+2021-02-01 19:20:37,265 - [bob] - INFO - 8fa533e6d890: Verifying Checksum
+2021-02-01 19:20:37,265 - [bob] - INFO - 8fa533e6d890: Download complete
+2021-02-01 19:20:37,337 - [bob] - INFO - 7c85a76a4a6f: Verifying Checksum
+2021-02-01 19:20:37,337 - [bob] - INFO - 7c85a76a4a6f: Download complete
+2021-02-01 19:20:37,352 - [bob] - INFO - ed44151de629: Verifying Checksum
+2021-02-01 19:20:37,353 - [bob] - INFO - ed44151de629: Download complete
+2021-02-01 19:20:37,842 - [bob] - INFO - a7bddb1334a6: Verifying Checksum
+2021-02-01 19:20:37,842 - [bob] - INFO - a7bddb1334a6: Download complete
+2021-02-01 19:20:37,898 - [bob] - INFO - 41b68346be95: Pull complete
+2021-02-01 19:20:37,940 - [bob] - INFO - d10cc58b5668: Pull complete
+2021-02-01 19:20:37,961 - [bob] - INFO - 02d54498fe93: Verifying Checksum
+2021-02-01 19:20:37,961 - [bob] - INFO - 02d54498fe93: Download complete
+2021-02-01 19:20:38,152 - [bob] - INFO - 69e5ea3d0244: Verifying Checksum
+2021-02-01 19:20:38,153 - [bob] - INFO - 69e5ea3d0244: Download complete
+2021-02-01 19:20:38,317 - [bob] - INFO - 49f3cbc9402e: Verifying Checksum
+2021-02-01 19:20:38,317 - [bob] - INFO - 49f3cbc9402e: Download complete
+2021-02-01 19:20:38,358 - [bob] - INFO - 4667e43fba87: Verifying Checksum
+2021-02-01 19:20:38,359 - [bob] - INFO - 4667e43fba87: Download complete
+2021-02-01 19:20:38,406 - [bob] - INFO - 2471b6c64b0a: Verifying Checksum
+2021-02-01 19:20:38,406 - [bob] - INFO - 2471b6c64b0a: Download complete
+2021-02-01 19:20:38,462 - [bob] - INFO - 82017f5149c9: Download complete
+2021-02-01 19:20:38,530 - [bob] - INFO - a0eafbd75fee: Verifying Checksum
+2021-02-01 19:20:38,530 - [bob] - INFO - a0eafbd75fee: Download complete
+2021-02-01 19:20:39,289 - [bob] - INFO - ed44151de629: Pull complete
+2021-02-01 19:20:39,339 - [bob] - INFO - fc01f4292edf: Pull complete
+2021-02-01 19:20:39,738 - [bob] - INFO - 7c85a76a4a6f: Pull complete
+2021-02-01 19:20:39,773 - [bob] - INFO - 8fa533e6d890: Pull complete
+2021-02-01 19:20:39,827 - [bob] - INFO - 2e32da5f660f: Download complete
+2021-02-01 19:20:39,828 - [bob] - INFO - f4fd40149504: Download complete
+2021-02-01 19:20:39,864 - [bob] - INFO - 23a5b947b3ef: Verifying Checksum
+2021-02-01 19:20:39,865 - [bob] - INFO - 23a5b947b3ef: Download complete
+2021-02-01 19:20:39,871 - [bob] - INFO - f4fd40149504: Pull complete
+2021-02-01 19:20:39,873 - [bob] - INFO - 5d9d37379942: Verifying Checksum
+2021-02-01 19:20:39,873 - [bob] - INFO - 5d9d37379942: Download complete
+2021-02-01 19:20:39,909 - [bob] - INFO - 2726a7c7d62d: Verifying Checksum
+2021-02-01 19:20:39,909 - [bob] - INFO - 2726a7c7d62d: Download complete
+2021-02-01 19:20:39,913 - [bob] - INFO - b7c023456c3f: Verifying Checksum
+2021-02-01 19:20:39,913 - [bob] - INFO - b7c023456c3f: Download complete
+2021-02-01 19:20:39,924 - [bob] - INFO - dfd232eb5e02: Verifying Checksum
+2021-02-01 19:20:39,924 - [bob] - INFO - dfd232eb5e02: Download complete
+2021-02-01 19:20:39,949 - [bob] - INFO - 3f485cea2434: Verifying Checksum
+2021-02-01 19:20:39,950 - [bob] - INFO - 3f485cea2434: Download complete
+2021-02-01 19:20:39,957 - [bob] - INFO - 60e97d0f6ded: Verifying Checksum
+2021-02-01 19:20:39,957 - [bob] - INFO - 60e97d0f6ded: Download complete
+2021-02-01 19:20:39,982 - [bob] - INFO - a9f69d901ba1: Verifying Checksum
+2021-02-01 19:20:39,982 - [bob] - INFO - a9f69d901ba1: Download complete
+2021-02-01 19:20:39,996 - [bob] - INFO - 9764ca3a4b5c: Verifying Checksum
+2021-02-01 19:20:39,996 - [bob] - INFO - 9764ca3a4b5c: Download complete
+2021-02-01 19:20:39,999 - [bob] - INFO - 0dfb9cec8c8e: Verifying Checksum
+2021-02-01 19:20:39,999 - [bob] - INFO - 0dfb9cec8c8e: Download complete
+2021-02-01 19:20:40,028 - [bob] - INFO - f1d02b2638e1: Verifying Checksum
+2021-02-01 19:20:40,034 - [bob] - INFO - e4599601ab8b: Verifying Checksum
+2021-02-01 19:20:40,034 - [bob] - INFO - e4599601ab8b: Download complete
+2021-02-01 19:20:40,059 - [bob] - INFO - 009fb0b95b7b: Download complete
+2021-02-01 19:20:40,073 - [bob] - INFO - 0bb0619a61b6: Verifying Checksum
+2021-02-01 19:20:40,073 - [bob] - INFO - 0bb0619a61b6: Download complete
+2021-02-01 19:20:40,078 - [bob] - INFO - 2f97d730b608: Download complete
+2021-02-01 19:20:40,109 - [bob] - INFO - c0c1d70debab: Verifying Checksum
+2021-02-01 19:20:40,110 - [bob] - INFO - c0c1d70debab: Download complete
+2021-02-01 19:20:40,116 - [bob] - INFO - 52fa951ebd42: Download complete
+2021-02-01 19:20:40,124 - [bob] - INFO - b492b9d88dbe: Verifying Checksum
+2021-02-01 19:20:40,124 - [bob] - INFO - b492b9d88dbe: Download complete
+2021-02-01 19:20:40,152 - [bob] - INFO - 70fd7a6b38f7: Verifying Checksum
+2021-02-01 19:20:40,153 - [bob] - INFO - 70fd7a6b38f7: Download complete
+2021-02-01 19:20:40,175 - [bob] - INFO - 8359e53ccc8a: Verifying Checksum
+2021-02-01 19:20:40,176 - [bob] - INFO - 8359e53ccc8a: Download complete
+2021-02-01 19:20:40,178 - [bob] - INFO - 867e28b17fcc: Verifying Checksum
+2021-02-01 19:20:40,179 - [bob] - INFO - 867e28b17fcc: Download complete
+2021-02-01 19:20:40,207 - [bob] - INFO - f3c9b29d8650: Verifying Checksum
+2021-02-01 19:20:40,208 - [bob] - INFO - f3c9b29d8650: Download complete
+2021-02-01 19:20:40,220 - [bob] - INFO - f2ae790e5955: Verifying Checksum
+2021-02-01 19:20:40,220 - [bob] - INFO - f2ae790e5955: Download complete
+2021-02-01 19:20:40,226 - [bob] - INFO - cd0a1069a66c: Verifying Checksum
+2021-02-01 19:20:40,227 - [bob] - INFO - cd0a1069a66c: Download complete
+2021-02-01 19:20:40,280 - [bob] - INFO - 2fdaa360163b: Download complete
+2021-02-01 19:20:40,282 - [bob] - INFO - 5f7527c4c141: Verifying Checksum
+2021-02-01 19:20:40,282 - [bob] - INFO - 5f7527c4c141: Download complete
+2021-02-01 19:20:40,284 - [bob] - INFO - 6a6fd670c02c: Verifying Checksum
+2021-02-01 19:20:40,284 - [bob] - INFO - 6a6fd670c02c: Download complete
+2021-02-01 19:20:40,322 - [bob] - INFO - 46b92eeb7f1c: Download complete
+2021-02-01 19:20:40,323 - [bob] - INFO - 40c0d1d1951f: Verifying Checksum
+2021-02-01 19:20:40,323 - [bob] - INFO - 40c0d1d1951f: Download complete
+2021-02-01 19:20:40,327 - [bob] - INFO - 9141ffba6d59: Verifying Checksum
+2021-02-01 19:20:40,327 - [bob] - INFO - 9141ffba6d59: Download complete
+2021-02-01 19:20:40,364 - [bob] - INFO - 1167c306f5a2: Verifying Checksum
+2021-02-01 19:20:40,365 - [bob] - INFO - 1167c306f5a2: Download complete
+2021-02-01 19:20:40,377 - [bob] - INFO - 17be7a80fb1b: Download complete
+2021-02-01 19:20:40,387 - [bob] - INFO - b5719d6f6150: Verifying Checksum
+2021-02-01 19:20:40,387 - [bob] - INFO - b5719d6f6150: Download complete
+2021-02-01 19:20:40,413 - [bob] - INFO - 7d26d5a578a6: Verifying Checksum
+2021-02-01 19:20:40,413 - [bob] - INFO - 7d26d5a578a6: Download complete
+2021-02-01 19:20:40,436 - [bob] - INFO - d15befdf6032: Verifying Checksum
+2021-02-01 19:20:40,436 - [bob] - INFO - d15befdf6032: Download complete
+2021-02-01 19:20:40,436 - [bob] - INFO - db3efd215d59: Download complete
+2021-02-01 19:20:40,618 - [bob] - INFO - 69e5ea3d0244: Pull complete
+2021-02-01 19:20:41,027 - [bob] - INFO - a7bddb1334a6: Pull complete
+2021-02-01 19:20:41,180 - [bob] - INFO - 02d54498fe93: Pull complete
+2021-02-01 19:20:41,656 - [bob] - INFO - 49f3cbc9402e: Pull complete
+2021-02-01 19:20:41,701 - [bob] - INFO - 2e32da5f660f: Pull complete
+2021-02-01 19:20:41,744 - [bob] - INFO - 4667e43fba87: Pull complete
+2021-02-01 19:20:41,784 - [bob] - INFO - 2471b6c64b0a: Pull complete
+2021-02-01 19:20:41,828 - [bob] - INFO - 82017f5149c9: Pull complete
+2021-02-01 19:20:41,866 - [bob] - INFO - a0eafbd75fee: Pull complete
+2021-02-01 19:20:41,926 - [bob] - INFO - b7c023456c3f: Pull complete
+2021-02-01 19:20:42,036 - [bob] - INFO - 23a5b947b3ef: Pull complete
+2021-02-01 19:20:42,098 - [bob] - INFO - 5d9d37379942: Pull complete
+2021-02-01 19:20:42,146 - [bob] - INFO - 2726a7c7d62d: Pull complete
+2021-02-01 19:20:42,184 - [bob] - INFO - dfd232eb5e02: Pull complete
+2021-02-01 19:20:42,232 - [bob] - INFO - 3f485cea2434: Pull complete
+2021-02-01 19:20:42,269 - [bob] - INFO - 60e97d0f6ded: Pull complete
+2021-02-01 19:20:42,308 - [bob] - INFO - a9f69d901ba1: Pull complete
+2021-02-01 19:20:42,341 - [bob] - INFO - 0dfb9cec8c8e: Pull complete
+2021-02-01 19:20:42,376 - [bob] - INFO - 9764ca3a4b5c: Pull complete
+2021-02-01 19:20:42,414 - [bob] - INFO - f1d02b2638e1: Pull complete
+2021-02-01 19:20:42,451 - [bob] - INFO - e4599601ab8b: Pull complete
+2021-02-01 19:20:42,496 - [bob] - INFO - 009fb0b95b7b: Pull complete
+2021-02-01 19:20:42,530 - [bob] - INFO - 0bb0619a61b6: Pull complete
+2021-02-01 19:20:42,567 - [bob] - INFO - 2f97d730b608: Pull complete
+2021-02-01 19:20:42,618 - [bob] - INFO - c0c1d70debab: Pull complete
+2021-02-01 19:20:42,654 - [bob] - INFO - 52fa951ebd42: Pull complete
+2021-02-01 19:20:42,700 - [bob] - INFO - b492b9d88dbe: Pull complete
+2021-02-01 19:20:42,735 - [bob] - INFO - 70fd7a6b38f7: Pull complete
+2021-02-01 19:20:42,778 - [bob] - INFO - 8359e53ccc8a: Pull complete
+2021-02-01 19:20:42,815 - [bob] - INFO - 867e28b17fcc: Pull complete
+2021-02-01 19:20:42,850 - [bob] - INFO - f3c9b29d8650: Pull complete
+2021-02-01 19:20:42,887 - [bob] - INFO - cd0a1069a66c: Pull complete
+2021-02-01 19:20:42,920 - [bob] - INFO - f2ae790e5955: Pull complete
+2021-02-01 19:20:42,958 - [bob] - INFO - 5f7527c4c141: Pull complete
+2021-02-01 19:20:42,999 - [bob] - INFO - 2fdaa360163b: Pull complete
+2021-02-01 19:20:43,083 - [bob] - INFO - 6a6fd670c02c: Pull complete
+2021-02-01 19:20:43,126 - [bob] - INFO - 9141ffba6d59: Pull complete
+2021-02-01 19:20:43,169 - [bob] - INFO - 46b92eeb7f1c: Pull complete
+2021-02-01 19:20:43,217 - [bob] - INFO - 40c0d1d1951f: Pull complete
+2021-02-01 19:20:43,256 - [bob] - INFO - b5719d6f6150: Pull complete
+2021-02-01 19:20:43,294 - [bob] - INFO - 1167c306f5a2: Pull complete
+2021-02-01 19:20:43,336 - [bob] - INFO - 17be7a80fb1b: Pull complete
+2021-02-01 19:20:43,380 - [bob] - INFO - 7d26d5a578a6: Pull complete
+2021-02-01 19:20:43,425 - [bob] - INFO - db3efd215d59: Pull complete
+2021-02-01 19:20:43,462 - [bob] - INFO - d15befdf6032: Pull complete
+2021-02-01 19:20:43,465 - [bob] - INFO - Digest: sha256:36c35c7df60627348ecd16f7348207312968434d814b2c432739a92baddae558
+2021-02-01 19:20:43,466 - [bob] - INFO - Status: Downloaded newer image for armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:20:43,467 - [bob] - INFO - armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:20:43,468 - [bob] - INFO - Inspecting image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest
+2021-02-01 19:20:43,468 - [bob] - INFO - Command to be executed: [docker inspect --type=image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest -f '{{range $key, $value := .Config.Labels}}{{printf "%s: %s\n" $key $value}}{{end}}']
+2021-02-01 19:20:43,500 - [bob] - INFO - adp.alpine: 3.7
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.app.version: 0.3.1-105
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.bob-basebuilder.alpine: 45d89c0
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.commit: d803f37
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.helm: v2.12.3
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.java: 8.222.10-r0
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.pet2release: staging
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.pet2version: 1.1.0
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.python3: 3.6.9-r1
+2021-02-01 19:20:43,501 - [bob] - INFO - adp.repository: https://gerrit.ericsson.se/plugins/gitiles/adp-cicd/bob-adp-release-auto
+2021-02-01 19:20:43,501 - [bob] - INFO - 
+2021-02-01 19:20:43,502 - [bob] - INFO - Looking for git root directory
+2021-02-01 19:20:43,502 - [bob] - INFO - Command to be executed: [git rev-parse --show-toplevel]
+2021-02-01 19:20:43,505 - [bob] - INFO - /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra
+2021-02-01 19:20:43,506 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest helm lint helm/eric-bss-sd-dxp-address-validation-telstra]
+==> Linting helm/eric-bss-sd-dxp-address-validation-telstra
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, no failures
+2021-02-01 19:20:44,532 - [bob] - INFO - 
+2021-02-01 19:20:44,532 - [bob] - INFO - ------- Executing task [lint:helm-template] --------
+2021-02-01 19:20:44,532 - [bob] - INFO - 
+2021-02-01 19:20:44,532 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/bob-adp-release-auto:0.3.1-latest helm template helm/eric-bss-sd-dxp-address-validation-telstra]
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-secret
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+type: Opaque
+data:
+  # For custom security password
+  serverkeystorepwd: "cGFzc3dvcmQ="
+  servertruststorepwd: "cGFzc3dvcmQ="
+  securityoauth2telstraokapiclientid: "b1dNQTFEa2FTREFlU2dUMGt2TU56T1dTWVVDTWdpUzM="
+  securityoauth2telstraokapiclientsecret: "c0x6YUlxQndETnVOalZzYw=="
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/deployment.yaml
+apiVersion: v1
+data:
+  application.yml: |
+    http:
+      connect:
+        timeout: 35000
+      read:
+        timeout: 35000
+    remote:
+      address:
+        management:
+          validation:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/address/validation/address-validation
+          search:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/addressautocomplete/search
+    camel:
+      thread:
+        pool:
+          size: 2
+          maxsize: 2
+    cm:
+      https:
+        enabled: true
+      service:
+        name: eric-cm-mediator
+        port: 5004
+    client:
+      keystore:
+        /keystores/serverkeystore.p12
+      truststore:
+        /keystores/truststore.p12
+      trust-store-password:
+        ${SERVER_TRUSTSTORE_PASSWORD}
+    auth:
+      ignored:
+        urls:
+          /geographicAddressManagement/v1/reload-http-client,/geographicAddressManagement/v1/reload-connector,/eric-telstra-addressvalidation-connector/actuator/prometheus,/geographicAddressManagement/v1/configurationListener/**,/eric-telstra-addressvalidation-connector/actuator/health,/eric-telstra-addressvalidation-connector/actuator,/geographicAddressManagement/v1/api-doc
+      enabled: ${AUTH_ENABLED}
+    keycloak:
+      auth-server-url: https://eric-sec-access-mgmt-http:8443/auth/
+      realm: dxp
+      resource: dxp-backend
+      bearer-only: true
+      principal-attribute: preferred_username
+      truststore: /keystores/truststore.p12
+      truststore-password:  ${SERVER_TRUSTSTORE_PASSWORD}
+      ssl-required: all
+  
+    dxp:
+      sd:
+        env:
+          name: PROD
+    mask:
+      api:
+        fields: addressLine:3,addressType:3,addressLine1:3,correlationId:3,query:4,limit:1
+    management:
+      server:
+        port:
+          8281
+        ssl:
+          enabled:
+            false
+    server:
+      tomcat:
+        max-connections: 100
+        max-threads: 10
+      port:
+        8280
+      ssl:
+        enabled:
+          true
+        key-store:
+          /keystores/serverkeystore.p12
+        keyStoreType:
+          PKCS12
+        key-store-password:
+          ${SERVER_KEYSTORE_PASSWORD}
+        key-alias:
+          serverkey
+        trust-store:
+          /keystores/truststore.p12
+        trust-store-password:
+          ${SERVER_TRUSTSTORE_PASSWORD}
+    spring:
+      security:
+        oauth2:
+          client:
+            telstra-okapi:
+              grantType:
+                client_credentials
+              clientId:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID}
+              clientSecret:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET}
+              accessTokenUri:
+                temporaryAddressTokenUri
+              expireCorrectionInSeconds:
+                10
+  
+  
+  
+    # Address Search Min and max limit
+    geographic:
+      address:
+        limit:
+          min: 5
+          max: 100
+    mdc:
+      additional:
+        fields: TARGET:AddressSQ
+    headers:
+      to:
+        mdc:
+          properties: APPLICATION_LABEL
+  
+kind: ConfigMap
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-configmap
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra-configmap
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/version: 1.0.0
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+
+spec:
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxUnavailable: "25%"
+      maxSurge: "25%" 
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+      app.kubernetes.io/instance: release-name
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+        app.kubernetes.io/instance: release-name
+        app.kubernetes.io/version: 1.0.0
+      annotations:
+        prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+        prometheus.io/port: "8281"
+        prometheus.io/scrape: "true"
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: eric-bss-sd-dxp-address-validation-telstra-configmap
+        - name: sip-tls-root-ca-cert
+          secret:
+            secretName: eric-sec-sip-tls-trusted-root-cert
+        - name: client-ca-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+        - name: server-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+        - name: apigee-client
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-client-secret
+        - name: apigee-server
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-server-ca-secret
+      containers:
+        - name: eric-bss-sd-dxp-address-validation-telstra
+          image: "sa-bss-telstra-docker.artifactory.rosetta.ericssondevops.com/REPOPATH/eric-bss-sd-dxp-address-validation-telstra:VERSION"
+          imagePullPolicy: "IfNotPresent"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+            - name: sip-tls-root-ca-cert
+              mountPath: /sip-tls-root-ca
+              readOnly: true
+            - name: client-ca-cert
+              mountPath: /client-ca
+              readOnly: true
+            - name: server-cert
+              mountPath: /server-cert
+              readOnly: true
+            - name: apigee-client
+              mountPath: /apigee-client
+              readOnly: true
+            - name: apigee-server
+              mountPath: /apigee-server
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: 8280
+              protocol: TCP
+            - name: management
+              containerPort: 8281
+              protocol: TCP
+          livenessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          readinessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          env:
+          - name: TZ
+            value: UTC
+          - name: AUTH_ENABLED
+            value: "true"
+          - name: KAFKA_SSL_ENABLED
+            value: "false"
+          - name: KAFKA_PORT
+            value: "9092"
+          - name: TLS_PROTOCOLS
+            value: "TLSv1.2"
+          - name: TLS_CIPHERS
+            value: "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+          - name: FAULT_MANAGEMENT
+            value: "true"
+          - name: NFR_CONTEXT_PATH
+            value: /eric-telstra-addressvalidation-connector
+          - name: SERVER_KEYSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "serverkeystorepwd"
+          - name: SERVER_TRUSTSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "servertruststorepwd"
+          - name: SERVER_PORT
+            value: "8280"
+          - name: MANAGEMENT_PORT
+            value: "8281"
+          - name: SSL_ENABLED
+            value: "true"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientid"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientsecret"
+          - name: RELOAD_SERVICE_CONTEXT_PATH
+            value: /geographicAddressManagement/v1
+          - name: HTTPCONNPOOL_MAXPERROUTES_SCHEMA
+            value: "1"
+          - name: HTTPCONNPOOL_MAXTOTAL
+            value: "2"
+          - name: HTTPCONNPOOL_DEFAULTMAXPERROUTE
+            value: "2"
+          - name: HTTPCONNPOOL_MAXPERROUTES_HOST
+            value: "ericsson-dxp-business-online"
+          - name: HTTPCONNPOOL_MAXPERROUTES_PORT
+            value: "443"
+          - name: HTTPCONNPOOL_MAXPERROUTES_MAXPERROUTE
+            value: "1"
+          - name: HYSTRIX_THREADTIMEOUT_MILLIS
+            value: "10000"
+          - name: HYSTRIX_REQUESTVOLUMETHRESHOLD
+            value: "10"
+          - name: HYSTRIX_SLEEPWINDOW_MILLIS
+            value: "5000"
+          - name: HYSTRIX_ERRORTHRESHOLD_PERCENT
+            value: "50"
+          - name: RELOAD_HTTP_CLIENT_MAX_RETRY_COUNT
+            value: "10"
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          resources:
+            limits:
+              cpu: 600m
+              memory: 1024Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:
+    prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+    prometheus.io/port: "8281"
+    prometheus.io/scrape: "true"    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  type: ClusterIP  
+  selector:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/instance: release-name
+  ports:
+    - port: 8280
+      protocol: TCP
+      targetPort: https
+      name: https
+    - port: 8281
+      targetPort: management
+      protocol: TCP
+      name: management
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/ingress.yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    
+spec:
+  rules:
+    - host: mydxp.local.com
+      http:
+        paths:
+          - path: /geographicAddressManagement/v1
+            backend:
+              serviceName: eric-bss-sd-dxp-address-validation-telstra
+              servicePort: https
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/certificate-authority.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: CertificateAuthority
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-ca
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the CA certificate is stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+  ## Mandatory; string
+  ## CA certificate Issuer/Subject CN. E.g. "<service-name> Internal Client CA"
+  common-name: eric-bss-sd-dxp-address-validation-telstra-ICCA
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/client-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ClientCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-client-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the client certificate and key are stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-secret
+  ## Mandatory; string
+  ## The Subject CN within the client certificate
+  ## OR subject-name if allowed
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  ## Mandatory; string
+  ## The identifier for the service provider client CA. Decides from which CA to request the client certificate
+  ## This refers to field 'CertificateAuthority.metadata.name' in the 'CertificateAuthority'.
+  issuer-ref: eric-bss-sd-dxp-address-validation-telstra-ca
+  ## Optional; integer, given in seconds
+  ## The time-to-live of the certificate. Uses SIP-TLS default if not provided.
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/server-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ServerCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-server-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  # Mandatory; string
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+  # Mandatory; string
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  # Optional; array of strings
+  # additional-sans:
+  #  - DNS:localhost
+  # Optional; integer, given in seconds
+2021-02-01 19:20:45,389 - [bob] - INFO - 
+2021-02-01 19:20:45,390 - [bob] - INFO - ------- Executing task [lint:helm-chart-check] --------
+2021-02-01 19:20:45,390 - [bob] - INFO - 
+2021-02-01 19:20:45,390 - [bob] - INFO - Pulling image adp-helm-dr-check
+2021-02-01 19:20:45,390 - [bob] - INFO - Command to be executed: [docker pull armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest]
+2021-02-01 19:20:45,560 - [bob] - INFO - 4.0.0-latest: Pulling from sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check
+2021-02-01 19:20:45,560 - [bob] - INFO - ff3a5c916c92: Already exists
+2021-02-01 19:20:45,560 - [bob] - INFO - 41b68346be95: Already exists
+2021-02-01 19:20:45,561 - [bob] - INFO - 557b92ada26a: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 3fbaf5db7643: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - f10e66db097f: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 2b0aba634815: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 683eb87866a6: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 118cf542aa0c: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 9cd9d1b9b1fe: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - b4e4678f482a: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - be590cf10174: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 1ac92fa50c52: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 4d1857412af7: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - c3437191f6cb: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - a78c2408aaa2: Pulling fs layer
+2021-02-01 19:20:45,562 - [bob] - INFO - 2b0aba634815: Waiting
+2021-02-01 19:20:45,562 - [bob] - INFO - be590cf10174: Waiting
+2021-02-01 19:20:45,562 - [bob] - INFO - 1ac92fa50c52: Waiting
+2021-02-01 19:20:45,562 - [bob] - INFO - 4d1857412af7: Waiting
+2021-02-01 19:20:45,562 - [bob] - INFO - c3437191f6cb: Waiting
+2021-02-01 19:20:45,563 - [bob] - INFO - 683eb87866a6: Waiting
+2021-02-01 19:20:45,563 - [bob] - INFO - 9cd9d1b9b1fe: Waiting
+2021-02-01 19:20:45,563 - [bob] - INFO - b4e4678f482a: Waiting
+2021-02-01 19:20:45,563 - [bob] - INFO - 118cf542aa0c: Waiting
+2021-02-01 19:20:45,563 - [bob] - INFO - a78c2408aaa2: Waiting
+2021-02-01 19:20:45,606 - [bob] - INFO - f10e66db097f: Verifying Checksum
+2021-02-01 19:20:45,607 - [bob] - INFO - f10e66db097f: Download complete
+2021-02-01 19:20:45,634 - [bob] - INFO - 3fbaf5db7643: Verifying Checksum
+2021-02-01 19:20:45,634 - [bob] - INFO - 3fbaf5db7643: Download complete
+2021-02-01 19:20:45,728 - [bob] - INFO - 683eb87866a6: Verifying Checksum
+2021-02-01 19:20:45,729 - [bob] - INFO - 683eb87866a6: Download complete
+2021-02-01 19:20:45,823 - [bob] - INFO - 557b92ada26a: Verifying Checksum
+2021-02-01 19:20:45,824 - [bob] - INFO - 557b92ada26a: Download complete
+2021-02-01 19:20:45,872 - [bob] - INFO - 9cd9d1b9b1fe: Download complete
+2021-02-01 19:20:45,925 - [bob] - INFO - 118cf542aa0c: Verifying Checksum
+2021-02-01 19:20:45,925 - [bob] - INFO - 118cf542aa0c: Download complete
+2021-02-01 19:20:45,948 - [bob] - INFO - b4e4678f482a: Verifying Checksum
+2021-02-01 19:20:45,948 - [bob] - INFO - b4e4678f482a: Download complete
+2021-02-01 19:20:46,042 - [bob] - INFO - 557b92ada26a: Pull complete
+2021-02-01 19:20:46,105 - [bob] - INFO - 3fbaf5db7643: Pull complete
+2021-02-01 19:20:46,142 - [bob] - INFO - f10e66db097f: Pull complete
+2021-02-01 19:20:46,188 - [bob] - INFO - be590cf10174: Verifying Checksum
+2021-02-01 19:20:46,188 - [bob] - INFO - be590cf10174: Download complete
+2021-02-01 19:20:46,231 - [bob] - INFO - 4d1857412af7: Verifying Checksum
+2021-02-01 19:20:46,231 - [bob] - INFO - 4d1857412af7: Download complete
+2021-02-01 19:20:46,272 - [bob] - INFO - c3437191f6cb: Verifying Checksum
+2021-02-01 19:20:46,272 - [bob] - INFO - c3437191f6cb: Download complete
+2021-02-01 19:20:46,301 - [bob] - INFO - 1ac92fa50c52: Verifying Checksum
+2021-02-01 19:20:46,301 - [bob] - INFO - 1ac92fa50c52: Download complete
+2021-02-01 19:20:46,397 - [bob] - INFO - 2b0aba634815: Download complete
+2021-02-01 19:20:46,434 - [bob] - INFO - a78c2408aaa2: Verifying Checksum
+2021-02-01 19:20:46,434 - [bob] - INFO - a78c2408aaa2: Download complete
+2021-02-01 19:20:47,426 - [bob] - INFO - 2b0aba634815: Pull complete
+2021-02-01 19:20:47,508 - [bob] - INFO - 683eb87866a6: Pull complete
+2021-02-01 19:20:47,737 - [bob] - INFO - 118cf542aa0c: Pull complete
+2021-02-01 19:20:47,777 - [bob] - INFO - 9cd9d1b9b1fe: Pull complete
+2021-02-01 19:20:47,834 - [bob] - INFO - b4e4678f482a: Pull complete
+2021-02-01 19:20:48,140 - [bob] - INFO - be590cf10174: Pull complete
+2021-02-01 19:20:48,425 - [bob] - INFO - 1ac92fa50c52: Pull complete
+2021-02-01 19:20:48,460 - [bob] - INFO - 4d1857412af7: Pull complete
+2021-02-01 19:20:48,507 - [bob] - INFO - c3437191f6cb: Pull complete
+2021-02-01 19:20:48,621 - [bob] - INFO - a78c2408aaa2: Pull complete
+2021-02-01 19:20:48,623 - [bob] - INFO - Digest: sha256:9ae93c0d024d72bf6020a7566d6f977f9cebabbacd431dc1368b44cde0d5c0e4
+2021-02-01 19:20:48,625 - [bob] - INFO - Status: Downloaded newer image for armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest
+2021-02-01 19:20:48,625 - [bob] - INFO - armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest
+2021-02-01 19:20:48,627 - [bob] - INFO - Inspecting image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest
+2021-02-01 19:20:48,627 - [bob] - INFO - Command to be executed: [docker inspect --type=image armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest -f '{{range $key, $value := .Config.Labels}}{{printf "%s: %s\n" $key $value}}{{end}}']
+2021-02-01 19:20:48,661 - [bob] - INFO - adp.alpine: 3.7
+2021-02-01 19:20:48,661 - [bob] - INFO - adp.app.version: 4.0.0-54
+2021-02-01 19:20:48,661 - [bob] - INFO - adp.commit: dad3214
+2021-02-01 19:20:48,661 - [bob] - INFO - adp.helm: v2.9.1
+2021-02-01 19:20:48,662 - [bob] - INFO - adp.repository: https://gerrit.ericsson.se/plugins/gitiles/adp-cicd/common-library-adp-helm-dr-check
+2021-02-01 19:20:48,662 - [bob] - INFO - 
+2021-02-01 19:20:48,677 - [bob] - INFO - Command to be executed: [docker run --init --rm --user $(id -u):$(id -g) --volume /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra:/opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra --workdir /opt/gitlab-runner/builds/sa-bss-telstra/dxp/eric-bss-sd-dxp-address-validation-telstra armdocker.rnd.ericsson.se/sandbox/adp-staging/adp-cicd/common-library-adp-helm-dr-check:4.0.0-latest helm-dr-check --helm-chart helm/eric-bss-sd-dxp-address-validation-telstra -DhelmDesignRule.config.drHc001=skip -DhelmDesignRule.config.drHc181=skip -DhelmDesignRule.config.drHc101=skip --output  .bob/]
+log4j: reset attribute= "false".
+log4j: Threshold ="null".
+log4j: Level value for root is  [INFO].
+log4j: root level set to INFO
+log4j: Class name: [org.apache.log4j.ConsoleAppender]
+log4j: Parsing layout of class: "org.apache.log4j.PatternLayout"
+log4j: Setting property [conversionPattern] to [%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n].
+log4j: Adding appender named [console] to category [root].
+2021-02-01 19:20:49 INFO  HelmApi:44 - Start creating helm api 
+2021-02-01 19:20:49 INFO  ShellCommand:137 - sh: <code style="color:blue">helm package .bob/helmdrck_temp_20210201192049a9cca31c-c5eb-443f-9047-c8d689c86264/eric-bss-sd-dxp-address-validation-telstra --version 1.0.1+99 -d .bob/version_plus_202102011920499f5778a1-2fcb-4842-a974-3af7e8f7d8b0</code>
+2021-02-01 19:20:49 INFO  ShellCommand:171 - <pre>Successfully packaged chart and saved it to: .bob/version_plus_202102011920499f5778a1-2fcb-4842-a974-3af7e8f7d8b0/eric-bss-sd-dxp-address-validation-telstra-1.0.1+99.tgz
+</pre>
+2021-02-01 19:20:49 INFO  ShellCommand:173 - [Exit code: 0]
+2021-02-01 19:20:49 INFO  ShellCommand:137 - sh: <code style="color:blue">helm template .bob/helmdrck_temp_20210201192049a9cca31c-c5eb-443f-9047-c8d689c86264/eric-bss-sd-dxp-address-validation-telstra  --name spider-design-rule-dry-release --namespace adp-staging-designrule-check </code>
+2021-02-01 19:20:49 INFO  ShellCommand:171 - <pre>---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-secret
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+type: Opaque
+data:
+  # For custom security password
+  serverkeystorepwd: "cGFzc3dvcmQ="
+  servertruststorepwd: "cGFzc3dvcmQ="
+  securityoauth2telstraokapiclientid: "b1dNQTFEa2FTREFlU2dUMGt2TU56T1dTWVVDTWdpUzM="
+  securityoauth2telstraokapiclientsecret: "c0x6YUlxQndETnVOalZzYw=="
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/deployment.yaml
+apiVersion: v1
+data:
+  application.yml: |
+    http:
+      connect:
+        timeout: 35000
+      read:
+        timeout: 35000
+    remote:
+      address:
+        management:
+          validation:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/address/validation/address-validation
+          search:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/addressautocomplete/search
+    camel:
+      thread:
+        pool:
+          size: 2
+          maxsize: 2
+    cm:
+      https:
+        enabled: true
+      service:
+        name: eric-cm-mediator
+        port: 5004
+    client:
+      keystore:
+        /keystores/serverkeystore.p12
+      truststore:
+        /keystores/truststore.p12
+      trust-store-password:
+        ${SERVER_TRUSTSTORE_PASSWORD}
+    auth:
+      ignored:
+        urls:
+          /geographicAddressManagement/v1/reload-http-client,/geographicAddressManagement/v1/reload-connector,/eric-telstra-addressvalidation-connector/actuator/prometheus,/geographicAddressManagement/v1/configurationListener/**,/eric-telstra-addressvalidation-connector/actuator/health,/eric-telstra-addressvalidation-connector/actuator,/geographicAddressManagement/v1/api-doc
+      enabled: ${AUTH_ENABLED}
+    keycloak:
+      auth-server-url: https://eric-sec-access-mgmt-http:8443/auth/
+      realm: dxp
+      resource: dxp-backend
+      bearer-only: true
+      principal-attribute: preferred_username
+      truststore: /keystores/truststore.p12
+      truststore-password:  ${SERVER_TRUSTSTORE_PASSWORD}
+      ssl-required: all
+  
+    dxp:
+      sd:
+        env:
+          name: PROD
+    mask:
+      api:
+        fields: addressLine:3,addressType:3,addressLine1:3,correlationId:3,query:4,limit:1
+    management:
+      server:
+        port:
+          8281
+        ssl:
+          enabled:
+            false
+    server:
+      tomcat:
+        max-connections: 100
+        max-threads: 10
+      port:
+        8280
+      ssl:
+        enabled:
+          true
+        key-store:
+          /keystores/serverkeystore.p12
+        keyStoreType:
+          PKCS12
+        key-store-password:
+          ${SERVER_KEYSTORE_PASSWORD}
+        key-alias:
+          serverkey
+        trust-store:
+          /keystores/truststore.p12
+        trust-store-password:
+          ${SERVER_TRUSTSTORE_PASSWORD}
+    spring:
+      security:
+        oauth2:
+          client:
+            telstra-okapi:
+              grantType:
+                client_credentials
+              clientId:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID}
+              clientSecret:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET}
+              accessTokenUri:
+                temporaryAddressTokenUri
+              expireCorrectionInSeconds:
+                10
+  
+  
+  
+    # Address Search Min and max limit
+    geographic:
+      address:
+        limit:
+          min: 5
+          max: 100
+    mdc:
+      additional:
+        fields: TARGET:AddressSQ
+    headers:
+      to:
+        mdc:
+          properties: APPLICATION_LABEL
+  
+kind: ConfigMap
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-configmap
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra-configmap
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/version: 1.0.0
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+
+spec:
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxUnavailable: "25%"
+      maxSurge: "25%" 
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+      app.kubernetes.io/instance: spider-design-rule-dry-release
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+        app.kubernetes.io/instance: spider-design-rule-dry-release
+        app.kubernetes.io/version: 1.0.0
+      annotations:
+        prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+        prometheus.io/port: "8281"
+        prometheus.io/scrape: "true"
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: eric-bss-sd-dxp-address-validation-telstra-configmap
+        - name: sip-tls-root-ca-cert
+          secret:
+            secretName: eric-sec-sip-tls-trusted-root-cert
+        - name: client-ca-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+        - name: server-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+        - name: apigee-client
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-client-secret
+        - name: apigee-server
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-server-ca-secret
+      containers:
+        - name: eric-bss-sd-dxp-address-validation-telstra
+          image: "sa-bss-telstra-docker.artifactory.rosetta.ericssondevops.com/REPOPATH/eric-bss-sd-dxp-address-validation-telstra:VERSION"
+          imagePullPolicy: "IfNotPresent"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+            - name: sip-tls-root-ca-cert
+              mountPath: /sip-tls-root-ca
+              readOnly: true
+            - name: client-ca-cert
+              mountPath: /client-ca
+              readOnly: true
+            - name: server-cert
+              mountPath: /server-cert
+              readOnly: true
+            - name: apigee-client
+              mountPath: /apigee-client
+              readOnly: true
+            - name: apigee-server
+              mountPath: /apigee-server
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: 8280
+              protocol: TCP
+            - name: management
+              containerPort: 8281
+              protocol: TCP
+          livenessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          readinessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          env:
+          - name: TZ
+            value: UTC
+          - name: AUTH_ENABLED
+            value: "true"
+          - name: KAFKA_SSL_ENABLED
+            value: "false"
+          - name: KAFKA_PORT
+            value: "9092"
+          - name: TLS_PROTOCOLS
+            value: "TLSv1.2"
+          - name: TLS_CIPHERS
+            value: "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+          - name: FAULT_MANAGEMENT
+            value: "true"
+          - name: NFR_CONTEXT_PATH
+            value: /eric-telstra-addressvalidation-connector
+          - name: SERVER_KEYSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "serverkeystorepwd"
+          - name: SERVER_TRUSTSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "servertruststorepwd"
+          - name: SERVER_PORT
+            value: "8280"
+          - name: MANAGEMENT_PORT
+            value: "8281"
+          - name: SSL_ENABLED
+            value: "true"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientid"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientsecret"
+          - name: RELOAD_SERVICE_CONTEXT_PATH
+            value: /geographicAddressManagement/v1
+          - name: HTTPCONNPOOL_MAXPERROUTES_SCHEMA
+            value: "1"
+          - name: HTTPCONNPOOL_MAXTOTAL
+            value: "2"
+          - name: HTTPCONNPOOL_DEFAULTMAXPERROUTE
+            value: "2"
+          - name: HTTPCONNPOOL_MAXPERROUTES_HOST
+            value: "ericsson-dxp-business-online"
+          - name: HTTPCONNPOOL_MAXPERROUTES_PORT
+            value: "443"
+          - name: HTTPCONNPOOL_MAXPERROUTES_MAXPERROUTE
+            value: "1"
+          - name: HYSTRIX_THREADTIMEOUT_MILLIS
+            value: "10000"
+          - name: HYSTRIX_REQUESTVOLUMETHRESHOLD
+            value: "10"
+          - name: HYSTRIX_SLEEPWINDOW_MILLIS
+            value: "5000"
+          - name: HYSTRIX_ERRORTHRESHOLD_PERCENT
+            value: "50"
+          - name: RELOAD_HTTP_CLIENT_MAX_RETRY_COUNT
+            value: "10"
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          resources:
+            limits:
+              cpu: 600m
+              memory: 1024Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:
+    prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+    prometheus.io/port: "8281"
+    prometheus.io/scrape: "true"    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  type: ClusterIP  
+  selector:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+  ports:
+    - port: 8280
+      protocol: TCP
+      targetPort: https
+      name: https
+    - port: 8281
+      targetPort: management
+      protocol: TCP
+      name: management
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/ingress.yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    
+spec:
+  rules:
+    - host: mydxp.local.com
+      http:
+        paths:
+          - path: /geographicAddressManagement/v1
+            backend:
+              serviceName: eric-bss-sd-dxp-address-validation-telstra
+              servicePort: https
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/certificate-authority.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: CertificateAuthority
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-ca
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the CA certificate is stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+  ## Mandatory; string
+  ## CA certificate Issuer/Subject CN. E.g. "&lt;service-name&gt; Internal Client CA"
+  common-name: eric-bss-sd-dxp-address-validation-telstra-ICCA
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/client-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ClientCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-client-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the client certificate and key are stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-secret
+  ## Mandatory; string
+  ## The Subject CN within the client certificate
+  ## OR subject-name if allowed
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  ## Mandatory; string
+  ## The identifier for the service provider client CA. Decides from which CA to request the client certificate
+  ## This refers to field 'CertificateAuthority.metadata.name' in the 'CertificateAuthority'.
+  issuer-ref: eric-bss-sd-dxp-address-validation-telstra-ca
+  ## Optional; integer, given in seconds
+  ## The time-to-live of the certificate. Uses SIP-TLS default if not provided.
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/server-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ServerCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-server-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  # Mandatory; string
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+  # Mandatory; string
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  # Optional; array of strings
+  # additional-sans:
+  #  - DNS:localhost
+  # Optional; integer, given in seconds
+</pre>
+2021-02-01 19:20:49 INFO  ShellCommand:173 - [Exit code: 0]
+2021-02-01 19:20:50 INFO  ShellCommand:137 - sh: <code style="color:blue">helm template .bob/helmdrck_temp_20210201192049a9cca31c-c5eb-443f-9047-c8d689c86264/eric-bss-sd-dxp-address-validation-telstra  --name spider-design-rule-dry-release --namespace adp-staging-designrule-check  --set nameOverride=new-nameoverride --set global.registry.url=newarmdocker.test.ericsson.se --set imageCredentials.repoPath=proj-new-url-path/new-folder --set global.registry.pullSecret=globalweirdsecret</code>
+2021-02-01 19:20:50 INFO  ShellCommand:171 - <pre>---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: new-nameoverride-secret
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+type: Opaque
+data:
+  # For custom security password
+  serverkeystorepwd: "cGFzc3dvcmQ="
+  servertruststorepwd: "cGFzc3dvcmQ="
+  securityoauth2telstraokapiclientid: "b1dNQTFEa2FTREFlU2dUMGt2TU56T1dTWVVDTWdpUzM="
+  securityoauth2telstraokapiclientsecret: "c0x6YUlxQndETnVOalZzYw=="
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/deployment.yaml
+apiVersion: v1
+data:
+  application.yml: |
+    http:
+      connect:
+        timeout: 35000
+      read:
+        timeout: 35000
+    remote:
+      address:
+        management:
+          validation:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/address/validation/address-validation
+          search:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/addressautocomplete/search
+    camel:
+      thread:
+        pool:
+          size: 2
+          maxsize: 2
+    cm:
+      https:
+        enabled: true
+      service:
+        name: eric-cm-mediator
+        port: 5004
+    client:
+      keystore:
+        /keystores/serverkeystore.p12
+      truststore:
+        /keystores/truststore.p12
+      trust-store-password:
+        ${SERVER_TRUSTSTORE_PASSWORD}
+    auth:
+      ignored:
+        urls:
+          /geographicAddressManagement/v1/reload-http-client,/geographicAddressManagement/v1/reload-connector,/eric-telstra-addressvalidation-connector/actuator/prometheus,/geographicAddressManagement/v1/configurationListener/**,/eric-telstra-addressvalidation-connector/actuator/health,/eric-telstra-addressvalidation-connector/actuator,/geographicAddressManagement/v1/api-doc
+      enabled: ${AUTH_ENABLED}
+    keycloak:
+      auth-server-url: https://eric-sec-access-mgmt-http:8443/auth/
+      realm: dxp
+      resource: dxp-backend
+      bearer-only: true
+      principal-attribute: preferred_username
+      truststore: /keystores/truststore.p12
+      truststore-password:  ${SERVER_TRUSTSTORE_PASSWORD}
+      ssl-required: all
+  
+    dxp:
+      sd:
+        env:
+          name: PROD
+    mask:
+      api:
+        fields: addressLine:3,addressType:3,addressLine1:3,correlationId:3,query:4,limit:1
+    management:
+      server:
+        port:
+          8281
+        ssl:
+          enabled:
+            false
+    server:
+      tomcat:
+        max-connections: 100
+        max-threads: 10
+      port:
+        8280
+      ssl:
+        enabled:
+          true
+        key-store:
+          /keystores/serverkeystore.p12
+        keyStoreType:
+          PKCS12
+        key-store-password:
+          ${SERVER_KEYSTORE_PASSWORD}
+        key-alias:
+          serverkey
+        trust-store:
+          /keystores/truststore.p12
+        trust-store-password:
+          ${SERVER_TRUSTSTORE_PASSWORD}
+    spring:
+      security:
+        oauth2:
+          client:
+            telstra-okapi:
+              grantType:
+                client_credentials
+              clientId:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID}
+              clientSecret:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET}
+              accessTokenUri:
+                temporaryAddressTokenUri
+              expireCorrectionInSeconds:
+                10
+  
+  
+  
+    # Address Search Min and max limit
+    geographic:
+      address:
+        limit:
+          min: 5
+          max: 100
+    mdc:
+      additional:
+        fields: TARGET:AddressSQ
+    headers:
+      to:
+        mdc:
+          properties: APPLICATION_LABEL
+  
+kind: ConfigMap
+metadata:
+  name: new-nameoverride-configmap
+  labels:
+    app.kubernetes.io/name: new-nameoverride-configmap
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/version: 1.0.0
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: new-nameoverride
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+
+spec:
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxUnavailable: "25%"
+      maxSurge: "25%" 
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: new-nameoverride
+      app.kubernetes.io/instance: spider-design-rule-dry-release
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: new-nameoverride
+        app.kubernetes.io/instance: spider-design-rule-dry-release
+        app.kubernetes.io/version: 1.0.0
+      annotations:
+        prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+        prometheus.io/port: "8281"
+        prometheus.io/scrape: "true"
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: new-nameoverride-configmap
+        - name: sip-tls-root-ca-cert
+          secret:
+            secretName: eric-sec-sip-tls-trusted-root-cert
+        - name: client-ca-cert
+          secret:
+            secretName: new-nameoverride-tls-client-ca-secret
+        - name: server-cert
+          secret:
+            secretName: new-nameoverride-tls-server-secret
+        - name: apigee-client
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-client-secret
+        - name: apigee-server
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-server-ca-secret
+      containers:
+        - name: eric-bss-sd-dxp-address-validation-telstra
+          image: "newarmdocker.test.ericsson.se/proj-new-url-path/new-folder/eric-bss-sd-dxp-address-validation-telstra:VERSION"
+          imagePullPolicy: "IfNotPresent"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+            - name: sip-tls-root-ca-cert
+              mountPath: /sip-tls-root-ca
+              readOnly: true
+            - name: client-ca-cert
+              mountPath: /client-ca
+              readOnly: true
+            - name: server-cert
+              mountPath: /server-cert
+              readOnly: true
+            - name: apigee-client
+              mountPath: /apigee-client
+              readOnly: true
+            - name: apigee-server
+              mountPath: /apigee-server
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: 8280
+              protocol: TCP
+            - name: management
+              containerPort: 8281
+              protocol: TCP
+          livenessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          readinessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          env:
+          - name: TZ
+            value: UTC
+          - name: AUTH_ENABLED
+            value: "true"
+          - name: KAFKA_SSL_ENABLED
+            value: "false"
+          - name: KAFKA_PORT
+            value: "9092"
+          - name: TLS_PROTOCOLS
+            value: "TLSv1.2"
+          - name: TLS_CIPHERS
+            value: "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+          - name: FAULT_MANAGEMENT
+            value: "true"
+          - name: NFR_CONTEXT_PATH
+            value: /eric-telstra-addressvalidation-connector
+          - name: SERVER_KEYSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: new-nameoverride-secret
+                key: "serverkeystorepwd"
+          - name: SERVER_TRUSTSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: new-nameoverride-secret
+                key: "servertruststorepwd"
+          - name: SERVER_PORT
+            value: "8280"
+          - name: MANAGEMENT_PORT
+            value: "8281"
+          - name: SSL_ENABLED
+            value: "true"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: new-nameoverride-secret
+                key: "securityoauth2telstraokapiclientid"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: new-nameoverride-secret
+                key: "securityoauth2telstraokapiclientsecret"
+          - name: RELOAD_SERVICE_CONTEXT_PATH
+            value: /geographicAddressManagement/v1
+          - name: HTTPCONNPOOL_MAXPERROUTES_SCHEMA
+            value: "1"
+          - name: HTTPCONNPOOL_MAXTOTAL
+            value: "2"
+          - name: HTTPCONNPOOL_DEFAULTMAXPERROUTE
+            value: "2"
+          - name: HTTPCONNPOOL_MAXPERROUTES_HOST
+            value: "ericsson-dxp-business-online"
+          - name: HTTPCONNPOOL_MAXPERROUTES_PORT
+            value: "443"
+          - name: HTTPCONNPOOL_MAXPERROUTES_MAXPERROUTE
+            value: "1"
+          - name: HYSTRIX_THREADTIMEOUT_MILLIS
+            value: "10000"
+          - name: HYSTRIX_REQUESTVOLUMETHRESHOLD
+            value: "10"
+          - name: HYSTRIX_SLEEPWINDOW_MILLIS
+            value: "5000"
+          - name: HYSTRIX_ERRORTHRESHOLD_PERCENT
+            value: "50"
+          - name: RELOAD_HTTP_CLIENT_MAX_RETRY_COUNT
+            value: "10"
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          resources:
+            limits:
+              cpu: 600m
+              memory: 1024Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            
+      imagePullSecrets:
+        - name: globalweirdsecret
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: new-nameoverride
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:
+    prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+    prometheus.io/port: "8281"
+    prometheus.io/scrape: "true"    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  type: ClusterIP  
+  selector:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+  ports:
+    - port: 8280
+      protocol: TCP
+      targetPort: https
+      name: https
+    - port: 8281
+      targetPort: management
+      protocol: TCP
+      name: management
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/ingress.yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: new-nameoverride
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    
+spec:
+  rules:
+    - host: mydxp.local.com
+      http:
+        paths:
+          - path: /geographicAddressManagement/v1
+            backend:
+              serviceName: new-nameoverride
+              servicePort: https
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/certificate-authority.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: CertificateAuthority
+metadata:
+  name: new-nameoverride-ca
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the CA certificate is stored.
+  generated-secret-name: new-nameoverride-tls-client-ca-secret
+  ## Mandatory; string
+  ## CA certificate Issuer/Subject CN. E.g. "&lt;service-name&gt; Internal Client CA"
+  common-name: new-nameoverride-ICCA
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/client-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ClientCertificate
+metadata:
+  name: new-nameoverride-client-certificate
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the client certificate and key are stored.
+  generated-secret-name: new-nameoverride-tls-client-secret
+  ## Mandatory; string
+  ## The Subject CN within the client certificate
+  ## OR subject-name if allowed
+  common-name: new-nameoverride
+  ## Mandatory; string
+  ## The identifier for the service provider client CA. Decides from which CA to request the client certificate
+  ## This refers to field 'CertificateAuthority.metadata.name' in the 'CertificateAuthority'.
+  issuer-ref: new-nameoverride-ca
+  ## Optional; integer, given in seconds
+  ## The time-to-live of the certificate. Uses SIP-TLS default if not provided.
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/server-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ServerCertificate
+metadata:
+  name: new-nameoverride-server-certificate
+  labels:
+    app.kubernetes.io/name: new-nameoverride
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  # Mandatory; string
+  generated-secret-name: new-nameoverride-tls-server-secret
+  # Mandatory; string
+  common-name: new-nameoverride
+  # Optional; array of strings
+  # additional-sans:
+  #  - DNS:localhost
+  # Optional; integer, given in seconds
+</pre>
+2021-02-01 19:20:50 INFO  ShellCommand:173 - [Exit code: 0]
+2021-02-01 19:20:50 INFO  ShellCommand:137 - sh: <code style="color:blue">helm template .bob/helmdrck_temp_20210201192049a9cca31c-c5eb-443f-9047-c8d689c86264/eric-bss-sd-dxp-address-validation-telstra  --name spider-design-rule-dry-release --namespace adp-staging-designrule-check  --set global.registry.url=newarmdocker.test.ericsson.se --set imageCredentials.registry.url=imagearmdocker.test.ericsson.se --set imageCredentials.repoPath=proj-new-url-path/new-folder --set global.registry.pullSecret=globalweirdsecret --set imageCredentials.registry.pullSecret=imageweirdsecret</code>
+2021-02-01 19:20:50 INFO  ShellCommand:171 - <pre>---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-secret
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+type: Opaque
+data:
+  # For custom security password
+  serverkeystorepwd: "cGFzc3dvcmQ="
+  servertruststorepwd: "cGFzc3dvcmQ="
+  securityoauth2telstraokapiclientid: "b1dNQTFEa2FTREFlU2dUMGt2TU56T1dTWVVDTWdpUzM="
+  securityoauth2telstraokapiclientsecret: "c0x6YUlxQndETnVOalZzYw=="
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/deployment.yaml
+apiVersion: v1
+data:
+  application.yml: |
+    http:
+      connect:
+        timeout: 35000
+      read:
+        timeout: 35000
+    remote:
+      address:
+        management:
+          validation:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/address/validation/address-validation
+          search:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/addressautocomplete/search
+    camel:
+      thread:
+        pool:
+          size: 2
+          maxsize: 2
+    cm:
+      https:
+        enabled: true
+      service:
+        name: eric-cm-mediator
+        port: 5004
+    client:
+      keystore:
+        /keystores/serverkeystore.p12
+      truststore:
+        /keystores/truststore.p12
+      trust-store-password:
+        ${SERVER_TRUSTSTORE_PASSWORD}
+    auth:
+      ignored:
+        urls:
+          /geographicAddressManagement/v1/reload-http-client,/geographicAddressManagement/v1/reload-connector,/eric-telstra-addressvalidation-connector/actuator/prometheus,/geographicAddressManagement/v1/configurationListener/**,/eric-telstra-addressvalidation-connector/actuator/health,/eric-telstra-addressvalidation-connector/actuator,/geographicAddressManagement/v1/api-doc
+      enabled: ${AUTH_ENABLED}
+    keycloak:
+      auth-server-url: https://eric-sec-access-mgmt-http:8443/auth/
+      realm: dxp
+      resource: dxp-backend
+      bearer-only: true
+      principal-attribute: preferred_username
+      truststore: /keystores/truststore.p12
+      truststore-password:  ${SERVER_TRUSTSTORE_PASSWORD}
+      ssl-required: all
+  
+    dxp:
+      sd:
+        env:
+          name: PROD
+    mask:
+      api:
+        fields: addressLine:3,addressType:3,addressLine1:3,correlationId:3,query:4,limit:1
+    management:
+      server:
+        port:
+          8281
+        ssl:
+          enabled:
+            false
+    server:
+      tomcat:
+        max-connections: 100
+        max-threads: 10
+      port:
+        8280
+      ssl:
+        enabled:
+          true
+        key-store:
+          /keystores/serverkeystore.p12
+        keyStoreType:
+          PKCS12
+        key-store-password:
+          ${SERVER_KEYSTORE_PASSWORD}
+        key-alias:
+          serverkey
+        trust-store:
+          /keystores/truststore.p12
+        trust-store-password:
+          ${SERVER_TRUSTSTORE_PASSWORD}
+    spring:
+      security:
+        oauth2:
+          client:
+            telstra-okapi:
+              grantType:
+                client_credentials
+              clientId:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID}
+              clientSecret:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET}
+              accessTokenUri:
+                temporaryAddressTokenUri
+              expireCorrectionInSeconds:
+                10
+  
+  
+  
+    # Address Search Min and max limit
+    geographic:
+      address:
+        limit:
+          min: 5
+          max: 100
+    mdc:
+      additional:
+        fields: TARGET:AddressSQ
+    headers:
+      to:
+        mdc:
+          properties: APPLICATION_LABEL
+  
+kind: ConfigMap
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-configmap
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra-configmap
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/version: 1.0.0
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+
+spec:
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxUnavailable: "25%"
+      maxSurge: "25%" 
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+      app.kubernetes.io/instance: spider-design-rule-dry-release
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+        app.kubernetes.io/instance: spider-design-rule-dry-release
+        app.kubernetes.io/version: 1.0.0
+      annotations:
+        prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+        prometheus.io/port: "8281"
+        prometheus.io/scrape: "true"
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: eric-bss-sd-dxp-address-validation-telstra-configmap
+        - name: sip-tls-root-ca-cert
+          secret:
+            secretName: eric-sec-sip-tls-trusted-root-cert
+        - name: client-ca-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+        - name: server-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+        - name: apigee-client
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-client-secret
+        - name: apigee-server
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-server-ca-secret
+      containers:
+        - name: eric-bss-sd-dxp-address-validation-telstra
+          image: "imagearmdocker.test.ericsson.se/proj-new-url-path/new-folder/eric-bss-sd-dxp-address-validation-telstra:VERSION"
+          imagePullPolicy: "IfNotPresent"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+            - name: sip-tls-root-ca-cert
+              mountPath: /sip-tls-root-ca
+              readOnly: true
+            - name: client-ca-cert
+              mountPath: /client-ca
+              readOnly: true
+            - name: server-cert
+              mountPath: /server-cert
+              readOnly: true
+            - name: apigee-client
+              mountPath: /apigee-client
+              readOnly: true
+            - name: apigee-server
+              mountPath: /apigee-server
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: 8280
+              protocol: TCP
+            - name: management
+              containerPort: 8281
+              protocol: TCP
+          livenessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          readinessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          env:
+          - name: TZ
+            value: UTC
+          - name: AUTH_ENABLED
+            value: "true"
+          - name: KAFKA_SSL_ENABLED
+            value: "false"
+          - name: KAFKA_PORT
+            value: "9092"
+          - name: TLS_PROTOCOLS
+            value: "TLSv1.2"
+          - name: TLS_CIPHERS
+            value: "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+          - name: FAULT_MANAGEMENT
+            value: "true"
+          - name: NFR_CONTEXT_PATH
+            value: /eric-telstra-addressvalidation-connector
+          - name: SERVER_KEYSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "serverkeystorepwd"
+          - name: SERVER_TRUSTSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "servertruststorepwd"
+          - name: SERVER_PORT
+            value: "8280"
+          - name: MANAGEMENT_PORT
+            value: "8281"
+          - name: SSL_ENABLED
+            value: "true"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientid"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientsecret"
+          - name: RELOAD_SERVICE_CONTEXT_PATH
+            value: /geographicAddressManagement/v1
+          - name: HTTPCONNPOOL_MAXPERROUTES_SCHEMA
+            value: "1"
+          - name: HTTPCONNPOOL_MAXTOTAL
+            value: "2"
+          - name: HTTPCONNPOOL_DEFAULTMAXPERROUTE
+            value: "2"
+          - name: HTTPCONNPOOL_MAXPERROUTES_HOST
+            value: "ericsson-dxp-business-online"
+          - name: HTTPCONNPOOL_MAXPERROUTES_PORT
+            value: "443"
+          - name: HTTPCONNPOOL_MAXPERROUTES_MAXPERROUTE
+            value: "1"
+          - name: HYSTRIX_THREADTIMEOUT_MILLIS
+            value: "10000"
+          - name: HYSTRIX_REQUESTVOLUMETHRESHOLD
+            value: "10"
+          - name: HYSTRIX_SLEEPWINDOW_MILLIS
+            value: "5000"
+          - name: HYSTRIX_ERRORTHRESHOLD_PERCENT
+            value: "50"
+          - name: RELOAD_HTTP_CLIENT_MAX_RETRY_COUNT
+            value: "10"
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          resources:
+            limits:
+              cpu: 600m
+              memory: 1024Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            
+      imagePullSecrets:
+        - name: imageweirdsecret
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:
+    prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+    prometheus.io/port: "8281"
+    prometheus.io/scrape: "true"    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  type: ClusterIP  
+  selector:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+  ports:
+    - port: 8280
+      protocol: TCP
+      targetPort: https
+      name: https
+    - port: 8281
+      targetPort: management
+      protocol: TCP
+      name: management
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/ingress.yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    
+spec:
+  rules:
+    - host: mydxp.local.com
+      http:
+        paths:
+          - path: /geographicAddressManagement/v1
+            backend:
+              serviceName: eric-bss-sd-dxp-address-validation-telstra
+              servicePort: https
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/certificate-authority.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: CertificateAuthority
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-ca
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the CA certificate is stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+  ## Mandatory; string
+  ## CA certificate Issuer/Subject CN. E.g. "&lt;service-name&gt; Internal Client CA"
+  common-name: eric-bss-sd-dxp-address-validation-telstra-ICCA
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/client-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ClientCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-client-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the client certificate and key are stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-secret
+  ## Mandatory; string
+  ## The Subject CN within the client certificate
+  ## OR subject-name if allowed
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  ## Mandatory; string
+  ## The identifier for the service provider client CA. Decides from which CA to request the client certificate
+  ## This refers to field 'CertificateAuthority.metadata.name' in the 'CertificateAuthority'.
+  issuer-ref: eric-bss-sd-dxp-address-validation-telstra-ca
+  ## Optional; integer, given in seconds
+  ## The time-to-live of the certificate. Uses SIP-TLS default if not provided.
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/server-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ServerCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-server-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.0 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.0
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  # Mandatory; string
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+  # Mandatory; string
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  # Optional; array of strings
+  # additional-sans:
+  #  - DNS:localhost
+  # Optional; integer, given in seconds
+</pre>
+2021-02-01 19:20:50 INFO  ShellCommand:173 - [Exit code: 0]
+2021-02-01 19:20:50 INFO  ShellCommand:137 - sh: <code style="color:blue">helm template .bob/version_plus_202102011920499f5778a1-2fcb-4842-a974-3af7e8f7d8b0/eric-bss-sd-dxp-address-validation-telstra-1.0.1+99.tgz  --name spider-design-rule-dry-release --namespace adp-staging-designrule-check </code>
+2021-02-01 19:20:50 INFO  ShellCommand:171 - <pre>---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/secret.yaml
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-secret
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+type: Opaque
+data:
+  # For custom security password
+  serverkeystorepwd: "cGFzc3dvcmQ="
+  servertruststorepwd: "cGFzc3dvcmQ="
+  securityoauth2telstraokapiclientid: "b1dNQTFEa2FTREFlU2dUMGt2TU56T1dTWVVDTWdpUzM="
+  securityoauth2telstraokapiclientsecret: "c0x6YUlxQndETnVOalZzYw=="
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/deployment.yaml
+apiVersion: v1
+data:
+  application.yml: |
+    http:
+      connect:
+        timeout: 35000
+      read:
+        timeout: 35000
+    remote:
+      address:
+        management:
+          validation:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/address/validation/address-validation
+          search:
+            uri:
+              https://eric-bss-sd-dxp-mock-server-telstra:4001/v2/addressautocomplete/search
+    camel:
+      thread:
+        pool:
+          size: 2
+          maxsize: 2
+    cm:
+      https:
+        enabled: true
+      service:
+        name: eric-cm-mediator
+        port: 5004
+    client:
+      keystore:
+        /keystores/serverkeystore.p12
+      truststore:
+        /keystores/truststore.p12
+      trust-store-password:
+        ${SERVER_TRUSTSTORE_PASSWORD}
+    auth:
+      ignored:
+        urls:
+          /geographicAddressManagement/v1/reload-http-client,/geographicAddressManagement/v1/reload-connector,/eric-telstra-addressvalidation-connector/actuator/prometheus,/geographicAddressManagement/v1/configurationListener/**,/eric-telstra-addressvalidation-connector/actuator/health,/eric-telstra-addressvalidation-connector/actuator,/geographicAddressManagement/v1/api-doc
+      enabled: ${AUTH_ENABLED}
+    keycloak:
+      auth-server-url: https://eric-sec-access-mgmt-http:8443/auth/
+      realm: dxp
+      resource: dxp-backend
+      bearer-only: true
+      principal-attribute: preferred_username
+      truststore: /keystores/truststore.p12
+      truststore-password:  ${SERVER_TRUSTSTORE_PASSWORD}
+      ssl-required: all
+  
+    dxp:
+      sd:
+        env:
+          name: PROD
+    mask:
+      api:
+        fields: addressLine:3,addressType:3,addressLine1:3,correlationId:3,query:4,limit:1
+    management:
+      server:
+        port:
+          8281
+        ssl:
+          enabled:
+            false
+    server:
+      tomcat:
+        max-connections: 100
+        max-threads: 10
+      port:
+        8280
+      ssl:
+        enabled:
+          true
+        key-store:
+          /keystores/serverkeystore.p12
+        keyStoreType:
+          PKCS12
+        key-store-password:
+          ${SERVER_KEYSTORE_PASSWORD}
+        key-alias:
+          serverkey
+        trust-store:
+          /keystores/truststore.p12
+        trust-store-password:
+          ${SERVER_TRUSTSTORE_PASSWORD}
+    spring:
+      security:
+        oauth2:
+          client:
+            telstra-okapi:
+              grantType:
+                client_credentials
+              clientId:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID}
+              clientSecret:
+                ${SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET}
+              accessTokenUri:
+                temporaryAddressTokenUri
+              expireCorrectionInSeconds:
+                10
+  
+  
+  
+    # Address Search Min and max limit
+    geographic:
+      address:
+        limit:
+          min: 5
+          max: 100
+    mdc:
+      additional:
+        fields: TARGET:AddressSQ
+    headers:
+      to:
+        mdc:
+          properties: APPLICATION_LABEL
+  
+kind: ConfigMap
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-configmap
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra-configmap
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/version: 1.0.1_99
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+
+spec:
+  strategy:
+    type: "RollingUpdate"
+    rollingUpdate:
+      maxUnavailable: "25%"
+      maxSurge: "25%" 
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+      app.kubernetes.io/instance: spider-design-rule-dry-release
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+        app.kubernetes.io/instance: spider-design-rule-dry-release
+        app.kubernetes.io/version: 1.0.1_99
+      annotations:
+        prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+        prometheus.io/port: "8281"
+        prometheus.io/scrape: "true"
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: eric-bss-sd-dxp-address-validation-telstra-configmap
+        - name: sip-tls-root-ca-cert
+          secret:
+            secretName: eric-sec-sip-tls-trusted-root-cert
+        - name: client-ca-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+        - name: server-cert
+          secret:
+            secretName: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+        - name: apigee-client
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-client-secret
+        - name: apigee-server
+          secret:
+            secretName: eric-bss-sd-dxp-installation-okapi-server-ca-secret
+      containers:
+        - name: eric-bss-sd-dxp-address-validation-telstra
+          image: "sa-bss-telstra-docker.artifactory.rosetta.ericssondevops.com/REPOPATH/eric-bss-sd-dxp-address-validation-telstra:VERSION"
+          imagePullPolicy: "IfNotPresent"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /config
+            - name: sip-tls-root-ca-cert
+              mountPath: /sip-tls-root-ca
+              readOnly: true
+            - name: client-ca-cert
+              mountPath: /client-ca
+              readOnly: true
+            - name: server-cert
+              mountPath: /server-cert
+              readOnly: true
+            - name: apigee-client
+              mountPath: /apigee-client
+              readOnly: true
+            - name: apigee-server
+              mountPath: /apigee-server
+              readOnly: true
+          ports:
+            - name: https
+              containerPort: 8280
+              protocol: TCP
+            - name: management
+              containerPort: 8281
+              protocol: TCP
+          livenessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          readinessProbe:
+            initialDelaySeconds: 60 # Added initialDelaySeconds as the application is taking to come up
+            periodSeconds: 5
+            failureThreshold: 30
+            httpGet:
+              path: /eric-telstra-addressvalidation-connector/actuator/health
+              port: management
+          env:
+          - name: TZ
+            value: UTC
+          - name: AUTH_ENABLED
+            value: "true"
+          - name: KAFKA_SSL_ENABLED
+            value: "false"
+          - name: KAFKA_PORT
+            value: "9092"
+          - name: TLS_PROTOCOLS
+            value: "TLSv1.2"
+          - name: TLS_CIPHERS
+            value: "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_DHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+          - name: FAULT_MANAGEMENT
+            value: "true"
+          - name: NFR_CONTEXT_PATH
+            value: /eric-telstra-addressvalidation-connector
+          - name: SERVER_KEYSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "serverkeystorepwd"
+          - name: SERVER_TRUSTSTORE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "servertruststorepwd"
+          - name: SERVER_PORT
+            value: "8280"
+          - name: MANAGEMENT_PORT
+            value: "8281"
+          - name: SSL_ENABLED
+            value: "true"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTID
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientid"
+          - name: SECURITY_OAUTH2_TELSTRA_OKAPI_CLIENTSECRET
+            valueFrom:
+              secretKeyRef:
+                name: eric-bss-sd-dxp-address-validation-telstra-secret
+                key: "securityoauth2telstraokapiclientsecret"
+          - name: RELOAD_SERVICE_CONTEXT_PATH
+            value: /geographicAddressManagement/v1
+          - name: HTTPCONNPOOL_MAXPERROUTES_SCHEMA
+            value: "1"
+          - name: HTTPCONNPOOL_MAXTOTAL
+            value: "2"
+          - name: HTTPCONNPOOL_DEFAULTMAXPERROUTE
+            value: "2"
+          - name: HTTPCONNPOOL_MAXPERROUTES_HOST
+            value: "ericsson-dxp-business-online"
+          - name: HTTPCONNPOOL_MAXPERROUTES_PORT
+            value: "443"
+          - name: HTTPCONNPOOL_MAXPERROUTES_MAXPERROUTE
+            value: "1"
+          - name: HYSTRIX_THREADTIMEOUT_MILLIS
+            value: "10000"
+          - name: HYSTRIX_REQUESTVOLUMETHRESHOLD
+            value: "10"
+          - name: HYSTRIX_SLEEPWINDOW_MILLIS
+            value: "5000"
+          - name: HYSTRIX_ERRORTHRESHOLD_PERCENT
+            value: "50"
+          - name: RELOAD_HTTP_CLIENT_MAX_RETRY_COUNT
+            value: "10"
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
+          resources:
+            limits:
+              cpu: 600m
+              memory: 1024Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:
+    prometheus.io/path: "/eric-telstra-addressvalidation-connector/actuator/prometheus"
+    prometheus.io/port: "8281"
+    prometheus.io/scrape: "true"    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  type: ClusterIP  
+  selector:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+  ports:
+    - port: 8280
+      protocol: TCP
+      targetPort: https
+      name: https
+    - port: 8281
+      targetPort: management
+      protocol: TCP
+      name: management
+
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/ingress.yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTPS
+    
+spec:
+  rules:
+    - host: mydxp.local.com
+      http:
+        paths:
+          - path: /geographicAddressManagement/v1
+            backend:
+              serviceName: eric-bss-sd-dxp-address-validation-telstra
+              servicePort: https
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/certificate-authority.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: CertificateAuthority
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-ca
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the CA certificate is stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-ca-secret
+  ## Mandatory; string
+  ## CA certificate Issuer/Subject CN. E.g. "&lt;service-name&gt; Internal Client CA"
+  common-name: eric-bss-sd-dxp-address-validation-telstra-ICCA
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/client-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ClientCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-client-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  ## Mandatory; string
+  ## The Kubernetes Secret where the client certificate and key are stored.
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-client-secret
+  ## Mandatory; string
+  ## The Subject CN within the client certificate
+  ## OR subject-name if allowed
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  ## Mandatory; string
+  ## The identifier for the service provider client CA. Decides from which CA to request the client certificate
+  ## This refers to field 'CertificateAuthority.metadata.name' in the 'CertificateAuthority'.
+  issuer-ref: eric-bss-sd-dxp-address-validation-telstra-ca
+  ## Optional; integer, given in seconds
+  ## The time-to-live of the certificate. Uses SIP-TLS default if not provided.
+---
+# Source: eric-bss-sd-dxp-address-validation-telstra/templates/server-certificate.yaml
+
+apiVersion: com.ericsson.sec.tls/v1alpha1
+kind: ServerCertificate
+metadata:
+  name: eric-bss-sd-dxp-address-validation-telstra-server-certificate
+  labels:
+    app.kubernetes.io/name: eric-bss-sd-dxp-address-validation-telstra
+    app.kubernetes.io/version: 1.0.1_99 
+    helm.sh/chart: eric-bss-sd-dxp-address-validation-telstra-1.0.1_99
+    app.kubernetes.io/instance: spider-design-rule-dry-release
+    app.kubernetes.io/managed-by: Tiller
+  annotations:    
+    ericsson.com/product-name: "eric-bss-sd-dxp-address-validation-telstra"
+    ericsson.com/product-number: "XXX 000 00/0"
+    ericsson.com/product-revision: "R1A"
+spec:
+  # Mandatory; string
+  generated-secret-name: eric-bss-sd-dxp-address-validation-telstra-tls-server-secret
+  # Mandatory; string
+  common-name: eric-bss-sd-dxp-address-validation-telstra
+  # Optional; array of strings
+  # additional-sans:
+  #  - DNS:localhost
+  # Optional; integer, given in seconds
+</pre>
+2021-02-01 19:20:50 INFO  ShellCommand:173 - [Exit code: 0]
+2021-02-01 19:20:50 INFO  DesginRuleCkChartLib:59 - eric-bss-sd-dxp-address-validation-telstra (version: 1.0.0)
+Helm design rule guide (version: 4.0.0) -- https://confluence.lmera.ericsson.se/display/AA/Helm+Chart+Design+Rules+and+Guidelines
+eric-bss-sd-dxp-address-validation-telstra: 1.0.0
+Helm Chart Design Rule Check
+SKIPPED	DR-HC-001	Check that helm chart version is following semantic pattern:                    	This rule check verdict is false, and the description is as following:          	
+       	         	- For unreleased (pre-release) versions: MAJOR.MINOR.PATCH-BUILDNUMBER.         	Chart version doesn't match design rule DR-HC-001;                              	
+       	         	- For released versions: MAJOR.MINOR.PATCH+BUILDNUMBER.                         	==> This rule configure is set to SKIP.                                         	
+       	         	Labels can't have "+" character, so .Chart.Version should be transformed before 	So the check verdict is not concerned in the final result                       	
+       	         	used as label.                                                                  	                                                                                	
+PASS	DR-HC-010	Utilize predefined values by helm and avoid defining others with the same purpos	Chart.yaml is defined                                                           	
+    	         	e.                                                                              	                                                                                	
+PASS	DR-HC-020	livenessProbe and readinessProbe should be addressed.                           	-- livenessProbe: OK;                                                           	
+    	         	                                                                                	-- readinessProbe: OK;                                                          	
+    	         	                                                                                	readinessProbe is defined in the container(eric-bss-sd-dxp-address-validation-te	
+    	         	                                                                                	lstra).                                                                         	
+SKIPPED	DR-HC-021	Whenever there is a need to define an exposed parameter for several parts includ	This rule check verdict is true, and the description is as following:           	
+       	         	ed within the same helm chart                                                   	Code will not check this generic rule, please check it manually.                	
+       	         	DO NOT share/use a single exposed parameter instance among them.                	==> This rule configure is set to SKIP.                                         	
+       	         	(WARNING: This generic rule will not be checked by code, please manually check t	So the check verdict is not concerned in the final result                       	
+       	         	his rule).                                                                      	                                                                                	
+PASS	DR-HC-031	Dependencies between services (helm charts) should be addressed.                	no dependency is defined.                                                       	
+    	         	(WARNING: Tags and Condition fields are not checked because they are optional.) 	                                                                                	
+PASS	DR-HC-032	Optional dependency is achieved by defining a condition field associated with th	no dependency is defined.                                                       	
+    	         	e dependent chart. For example:                                                 	                                                                                	
+    	         	condition: eric-data-document-database-pg.enabled                               	                                                                                	
+PASS	GL-HC-033	When defining an optional dependency to a stateful backing service,             	no dependency is defined.                                                       	
+    	         	it is recommended that the default behavior be defined such that a dedicated ins	                                                                                	
+    	         	tance of the stateful backing service is deployed.                              	                                                                                	
+    	         	This means that the default value of the associated condition provided in values	                                                                                	
+    	         	.yaml file must be true.                                                        	                                                                                	
+PASS	GL-HC-040	A service designer must consider the need to allow the service to be deployed an	values.yaml is defined                                                          	
+    	         	d run as independent service instances when defining what must be parameterized 	                                                                                	
+    	         	as part of the helm chart.                                                      	                                                                                	
+    	         	(WARNING: Only whether there is parameter in values.yaml is checked, because it 	                                                                                	
+    	         	is hard to check which parameters should be defined for independent service).   	                                                                                	
+PASS	DR-HC-041	Don't make one big helm merged chart copying each service dependency as one yaml	deployment.yaml has 2 resources (ConfigMap, Deployment)                         	
+    	         	 template into the chart                                                        	                                                                                	
+    	         	(WARNING: Only the service dependencies are listed, but no force check one kind 	                                                                                	
+    	         	per one file.)                                                                  	                                                                                	
+PASS	DR-HC-050	images as separated under images section in values.yaml.                        	OK	
+    	         	The name and tag of each included container image shall be defined as images.con	  	
+    	         	tainer-image-name.name and images.container-image-name.tag                      	  	
+PASS	DR-HC-060	The update strategy used shall be configurable and exposed using the parameter. 	updateStrategy: {type=RollingUpdate, rollingUpdate={maxUnavailable=25%, maxSurge	
+    	         	- The update strategy used shall be configurable and exposed using the parameter	=25%}}                                                                          	
+    	         	 name updateStrategy.type.                                                      	                                                                                	
+    	         	(WARNING: updateStrategy.rollingUpdate.maxUnavailable and updateStrategy.rolling	                                                                                	
+    	         	Update.maxSurge are not checked because they are optional.)                     	                                                                                	
+PASS	DR-HC-061	Any defined function within the helm chart shall be prefixed by the chart name. 	OK	
+PASS	DR-HC-062	Annotate every resource (Deployments, StatefuleSets, Services, Pods etc.) with E	OK	
+    	         	ricsson product information.                                                    	  	
+PASS	DR-HC-070	Do not define/include namespaces object inside helm template files.             	OK	
+PASS	DR-HC-080	Always include PersistentVolumeClaim (PVC) objects inside the template file if p	OK	
+    	         	ersistent storage is required by the service.                                   	  	
+PASS	DR-HC-090	Always allow the user to define/provide the storage class name by providing a te	storageClassName is parameterized                                               	
+    	         	mplate for persistentVolumeClaim.storageClassName.                              	                                                                                	
+    	         	If storageClassName is left empty, it shall be assumed that default storageClass	                                                                                	
+    	         	 is applied.                                                                    	                                                                                	
+PASS	GL-HC-100	If Implementation of the service allows, provide the user with the option of cha	accessModes is parameterized                                                    	
+    	         	nging access modes by providing a template for persistentVolumeClaim.accessModes	                                                                                	
+    	         	.                                                                               	                                                                                	
+SKIPPED	DR-HC-101	The image registry path shall be parameterized to support deployments using a pr	This rule check verdict is false, and the description is as following:          	
+       	         	ivate registry.                                                                 	DR-HC-101 is broken: global.registry.url: sa-bss-telstra-docker.artifactory.rose	
+       	         	The parameter names shall be global.registry.url and imageCredentials.repoPath. 	tta.ericssondevops.com (default value: false)                                   	
+       	         	The default value for the registry url shall be armdocker.rnd.ericsson.se while 	==> This rule configure is set to SKIP.                                         	
+       	         	the repoPath shall include the image path relative to the registry url, excludin	So the check verdict is not concerned in the final result                       	
+       	         	g image name.                                                                   	                                                                                	
+       	         	In addition, it shall be possible to override the global registry url by using a	                                                                                	
+       	         	n alternative registry url on service level.                                    	                                                                                	
+       	         	The parameter name shall be imageCredentials.registry.url and shall be empty by 	                                                                                	
+       	         	default (to make use of the global defined registry url).                       	                                                                                	
+PASS	DR-HC-110	In production-grade systems, access to the container registry requires authz.   	OK	
+    	         	In Kubernetes, this is addressed by creating a docker registry secret per namesp	  	
+    	         	ace.                                                                            	  	
+    	         	One option is to include the secret in the Pod definition. This requires inclusi	  	
+    	         	on in the template.                                                             	  	
+    	         	To allow this, template designer must include PullSecret in the template. This P	  	
+    	         	ullSecret shall point to the name of a Kubernetes defined secret, and shall not 	  	
+    	         	hold the secret itself.                                                         	  	
+    	         	- For the global registry level, the parameter name shall be global.registry.pul	  	
+    	         	lSecret and shall by default not be set.                                        	  	
+    	         	- For the local registry, the parameter name shall be imageCredentials.registry.	  	
+    	         	pullSecret and shall by default not be set.                                     	  	
+PASS	DR-HC-111	A service interacting with Kubernetes API server is required to use Kubernetes R	OK	
+    	         	BAC API for authentication and authorization.                                   	  	
+    	         	To fulfill this requirement in the most secure way, the recommendation is to use	  	
+    	         	 a service-specific service account.                                            	  	
+    	         	In addition, the service shall deliver proper Role with minimum privileges neede	  	
+    	         	d to fulfill the task.                                                          	  	
+    	         	meaning that any 'get', 'delete', 'update', 'patch' verb must be restricted to a	  	
+    	         	 specific resource name.                                                        	  	
+    	         	The service shall also deliver the RoleBinding that binds the defined role to it	  	
+    	         	s service account.                                                              	  	
+    	         	As for the role, defining a ClusterRole by a service designer could result in na	  	
+    	         	ming conflicts and failure to deploy multiple service instances in the cluster. 	  	
+    	         	For that reason, the definition of ClusterRole, if and when needed, is recommend	  	
+    	         	ed to be performed only by a cluster admin who has a holistic view of the cluste	  	
+    	         	r.                                                                              	  	
+    	         	In addition, using RoleBinding instead of ClusterRoleBinding avoids giving clust	  	
+    	         	er-wide access to a service.                                                    	  	
+    	         	As a result, the service SHALL only deliver Role and RoleBinding and MUST avoid 	  	
+    	         	specifying ClusterRole or ClusterRoleBinding in its helm chart.                 	  	
+    	         	Any required exemption to this rule must be explicitly approved.                	  	
+SKIPPED	DR-HC-112	Secrets shall only be referenced and never be represented with their clear-text 	This rule check verdict is true, and the description is as following:           	
+       	         	value in a chart or its values.                                                 	Code will not check this generic rule, please check it manually.                	
+       	         	The reference should point to a secret identifier within the Key Management comp	==> This rule configure is set to SKIP.                                         	
+       	         	onent, or in exempted cases point to a Kubernetes secret.                       	So the check verdict is not concerned in the final result                       	
+       	         	The resource names shall be possible to be altered/adjusted as part of an instan	                                                                                	
+       	         	tiation use case.                                                               	                                                                                	
+       	         	(WARNING: This generic rule will not be checked by code, please manually check t	                                                                                	
+       	         	his rule).                                                                      	                                                                                	
+PASS	DR-HC-120	The resource names shall be possible to be altered/adjusted as part of an instan	OK	
+    	         	tiation use case.                                                               	  	
+    	         	This is achieved by using nameOverride                                          	  	
+PASS	DR-HC-121	the name defined in metadata should start with chart name.                      	OK	
+    	         	The resource name (including service name) pattern shall be: eric-context-servic	  	
+    	         	e name.                                                                         	  	
+    	         	The resource name should start with eric, and the length is less than 41 (eric=4	  	
+    	         	 + dash=1 + context=5 + dash=1 + service name=30)                               	  	
+PASS	DR-HC-122	Any release data (like release name, time, revision etc.) shall never be include	OK	
+    	         	d in any created Kubernetes resource name.                                      	  	
+    	         	No helm release information (e.g. .Release.Name or .Release.Revision) is include	  	
+    	         	d in any resource name                                                          	  	
+PASS	DR-HC-130	The configuration in the scaling policies shall be parameterized as it must be p	replicas is parameterized                                                       	
+    	         	ossible to be altered/adjusted as part of an instantiation use case.            	                                                                                	
+    	         	Check every Deployment and Statefulset that "replicas: " parameter is coming fro	                                                                                	
+    	         	m ".Values"                                                                     	                                                                                	
+PASS	DR-HC-140	The spec.selector.matchLabels shall always be set to at least an attribute:value	OK	
+    	         	 pair in order for pods to be identified by the deployments they belong to.     	  	
+    	         	Furthermore, labels used to identify the pod-deployment relationship shall not b	  	
+    	         	e variable values - such as a version number - in order to preserve upgradabilit	  	
+    	         	y.                                                                              	  	
+    	         	This results in the following three rules:                                      	  	
+    	         	- spec.selector.matchLabels should always be set.                               	  	
+    	         	- Don't add labels with changing values (like .Chart.Version) to spec.selector.m	  	
+    	         	atchLabels.                                                                     	  	
+    	         	- All labels defined in spec.selector.matchLabels should match labels defined in	  	
+    	         	 .spec.template.metadata.labels                                                 	  	
+SKIPPED	DR-HC-141	Proper way to support for a wider range of Kubernetes versions is by using 'semv	This rule check verdict is true, and the description is as following:           	
+       	         	erCompare' and '.Capabilities.KubeVersion.GitVersion'                           	OK                                                                              	
+       	         	                                                                                	==> This rule configure is set to SKIP.                                         	
+       	         	                                                                                	So the check verdict is not concerned in the final result                       	
+DISABLE	DR-HC-142	Helm chart parameters must be documented in a certain way to make it clear which	This check is disabled by configuration                                         	
+       	         	 parameters that are mandatory and which parameters that are optional.          	                                                                                	
+       	         	- Mandatory parameters must have a description prefixed with "Mandatory" ahead o	                                                                                	
+       	         	f the parameter description.                                                    	                                                                                	
+       	         	The parameter declaration must NOT be included as a comment and the value shall 	                                                                                	
+       	         	be empty.                                                                       	                                                                                	
+       	         	- Optional parameters must have a description ahead of the parameter declaration	                                                                                	
+       	         	.                                                                               	                                                                                	
+       	         	The parameter declaration shall be added as a comment and the value shall contai	                                                                                	
+       	         	n its default value.                                                            	                                                                                	
+PASS	DR-HC-143	Pod definitions must specify resource requests and limits.                      	OK	
+    	         	The "resource limits" section must not be the expected maximum use of the resour	  	
+    	         	ce.                                                                             	  	
+    	         	The "resources requests" section should be specified based on the maximum value 	  	
+    	         	corresponding to the capacity one instance must be able to handle without scalin	  	
+    	         	g.                                                                              	  	
+    	         	Both the 'resource requests' and 'resource limits' sections should be exposed to	  	
+    	         	 allow deployment adjustment of the values when needed.                         	  	
+PASS	DR-HC-144	The following de-facto labels shall be applied on every Kubernetes resource obje	OK	
+    	         	ct:                                                                             	  	
+    	         	app.kubernetes.io/name                                                          	  	
+    	         	app.kubernetes.io/version                                                       	  	
+PASS	DR-HC-145	To be able to identify all resources deployed as part of the same top-level inte	OK	
+    	         	gration Helm chart that defines the application/VNF,                            	  	
+    	         	the Kubernetes recommended label shall be applied on every Kubernetes resource o	  	
+    	         	bject:                                                                          	  	
+    	         	app.kubernetes.io/instance : {{ .Release.Name }}                                	  	
+SKIPPED	GL-HC-150	It is recommended to deliver test(s) that validate the chart works as expected w	This rule check verdict is true, and the description is as following:           	
+       	         	hen it is installed.                                                            	No installation is checked for this chart in the design rule check.             	
+       	         	(WARNING: no installation is tested in this helm design rule check, if you need 	==> This rule configure is set to SKIP.                                         	
+       	         	to test installation for this chart, please go for the adp staging pipeline).   	So the check verdict is not concerned in the final result                       	
+SKIPPED	DR-HC-160	Strings used as parameter value shall always be quoted; Integers as parameter va	This rule check verdict is true, and the description is as following:           	
+       	         	lue shall never be quoted.                                                      	Code will not check this generic rule, please check it manually.                	
+       	         	(WARNING: This generic rule will not be checked by code, please manually check t	==> This rule configure is set to SKIP.                                         	
+       	         	his rule).                                                                      	So the check verdict is not concerned in the final result                       	
+PASS	DR-HC-170	Helm charts shall not contain URIs pointing to public internet locations.       	OK	
+PASS	DR-HC-180	The services that are supposed to be exposed using Ingress Controller should onl	OK	
+    	         	y define ingress resource.                                                      	  	
+    	         	It shall be possible to enable or disable Ingress rule in helm chart by setting 	  	
+    	         	an attribute 'ingress.enabled' to true or false in Values.yaml.                 	  	
+    	         	The supported protocols by the Ingress are HTTP(s).                             	  	
+SKIPPED	DR-HC-181	To protect external traffic with TLS for the services exposed using ingress cont	This rule check verdict is false, and the description is as following:          	
+       	         	roller, helm chart shall include the below values.                              	ingress.hostname and/or ingress.tls.passthrough does not exist in values.yaml   	
+       	         	hostname : DNS name of the service towards which the request is sent.           	==> This rule configure is set to SKIP.                                         	
+       	         	tls.passthrough: true/false to bypass the traffic without terminating TLS at Ing	So the check verdict is not concerned in the final result                       	
+       	         	ress controller.                                                                	                                                                                	
+PASS	DR-HC-183	All internal services including the services exposed through ingress controller 	OK	
+    	         	should have the type ClusterIP.                                                 	  	
+PASS	DR-HC-184	To expose services externally without Ingress controller, service manifest must 	Skipping check since it is an internal service                                  	
+    	         	include type: Loadbalancer.                                                     	                                                                                	
+    	         	The helm chart must include:                                                    	                                                                                	
+    	         	* type: a parameter to set the service type. The type should be LoadBalancer.   	                                                                                	
+    	         	* loadBalancerIP: a parameter to add specific loadbalancerIP in cases like exter	                                                                                	
+    	         	nal DNS is configured with a specific VIP or a specific VIP is known by the exte	                                                                                	
+    	         	rnal applications.                                                              	                                                                                	
+    	         	* This IP address must be in the allowed External IP range that is configured by	                                                                                	
+    	         	 a cloud provider.                                                              	                                                                                	
+PASS	DR-HC-185	For those services that are ECFE dependent and are exposed directly using type: 	Check set to "Passed" since it is not ECFE dependent                            	
+    	         	Loadbalancer require sharing VIP and address pool,                              	                                                                                	
+    	         	helm chart must have annotations that includes below values:                    	                                                                                	
+    	         	* sharedVIPLabel: the value used with the annotation key to indicate the VIP add	                                                                                	
+    	         	ress is being shared among services that are using the same label.              	                                                                                	
+    	         	The service manifest should use this value for the annotation key provided by EC	                                                                                	
+    	         	M FE for sharing VIP. The value will be empty if sharing VIP is not required.   	                                                                                	
+    	         	* addressPoolName: To get VIP address from a specific address pool configured us	                                                                                	
+    	         	ing ECM FE service. The pool name must be configured in the ECM FE configuration	                                                                                	
+    	         	.                                                                               	                                                                                	
+    	         	Service manifest should include the annotation with the key provided by ECM FE a	                                                                                	
+    	         	nd the pool name for selecting address pool if the addressPoolName is not empty.	                                                                                	
+    	         	The value will be empty if specific address pool is not required.               	                                                                                	
+
+
+
+2021-02-01 19:20:50 INFO  DesginRuleCkChartLib:60 - The total result: true (more information can be seen: .bob//design-rule-check-report.html)
+2021-02-01 19:20:51,049 - [bob] - INFO - Execution finished in 0:00:17.958912 seconds
+section_end:1612207251:step_script
+[0Ksection_start:1612207251:upload_artifacts_on_success
+[0K[0K[36;1mUploading artifacts for successful job[0;m
+[0;m[32;1mUploading artifacts...[0;m
+.bob/: found 4 matching files and directories     [0;m 
+[0;33mWARNING: test-output/: no matching files          [0;m 
+Uploading artifacts as "archive" to coordinator... ok[0;m  id[0;m=3428787 responseStatus[0;m=201 Created token[0;m=9BHu_nEy
+[32;1mUploading artifacts...[0;m
+.bob/design-rule-check-report-junit.xml: found 1 matching files and directories[0;m 
+.bob/design-rule-check-report.xml: found 1 matching files and directories[0;m 
+[0;33mWARNING: test-output/**/*.xml: no matching files  [0;m 
+Uploading artifacts as "junit" to coordinator... ok[0;m  id[0;m=3428787 responseStatus[0;m=201 Created token[0;m=9BHu_nEy
+section_end:1612207258:upload_artifacts_on_success
+[0K[32;1mJob succeeded
+[0;m
