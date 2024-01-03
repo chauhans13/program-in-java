@@ -8,6 +8,7 @@ public class DBOperation {
         DBOperation op = new DBOperation();
         List<Employee> employeeList = op.getListOfEmployee();
         // 1. How many male and female employees are there in the organization
+
         Map<String, Long> noOfMaleAndFemaleEmployees = employeeList.stream().collect(Collectors.groupingBy(Employee::getGender, Collectors.counting()));
         System.out.println("Total Number of Male and Female Employees is="+noOfMaleAndFemaleEmployees);
         // 2. Print the name of all departments in the organization
@@ -120,6 +121,8 @@ public class DBOperation {
         System.out.println("sec sal:"+sec.get());
         // 17. 1st three employee details based on highest salary
         employeeList.stream().sorted(Comparator.comparingDouble(Employee::getSalary).reversed()).limit(3).forEach(System.out::println);
+        employeeList.stream().distinct().sorted();
+
     }
 
     private  List<Employee> getListOfEmployee() {
