@@ -1,0 +1,11 @@
+package scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.InsuranceProviders;
+
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.InsuranceProviders.TravlerAdapter.ClaimStatus;
+
+public interface TravelInsuranceAdapter {
+
+
+    public void claimSubmission(String userId, double amount);
+
+    public ClaimStatus checkStatus(String userId);
+}

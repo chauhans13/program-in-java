@@ -1,0 +1,90 @@
+1. Joe Bloggs is working on a class that handles both user authentication and database interactions. He finds that the class is responsible for verifying user credentials, querying the database, and updating user records. Which SOLID principle is violated in this scenario?
+
+ans: Single responsibility
+
+2. Joe Bloggs is developing a file processing utility. He has a class that reads files from disk, performs data transformations, and writes the results to different file formats. Which SOLID principle is violated in this scenario?
+
+ans: Single responsibility
+
+3. In an inventory management system, a class is responsible for handling inventory operations, generating sales reports, and sending notifications to suppliers. Which SOLID principle is violated in this scenario?
+
+ans: Single responsibility
+
+4. In a multimedia player application, there's a class responsible for playing audio and video files, managing playlists, and displaying visualizations. Which SOLID principle is violated in this scenario?
+ans: Single responsibility
+
+5. A messaging application has a class responsible for sending messages through different communication channels such as email, SMS, and push notifications. As new communication channels are added, the class's code needs to be modified to support them. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+6. A class is responsible for generating reports in different formats such as PDF, HTML, and CSV. It has a switch case with the implementation for each format as a case block. If you want to add support for TXT, you will have to modify the class. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+7. Joe Bloggs is working on a reporting module that generates various types of reports, including sales, inventory, and financial reports. As new types of reports are added, the module's code becomes more complex. Every time a new report type is added, the module's code needs to be modified. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+8. An online booking system has a class that calculates prices for different travel packages. Each package type has distinct pricing rules, leading to a complex pricing logic. The developer was in a hurry and implemented the pricing logic using if-else statements Now whenever a new package type is added, the class's code needs to be modified. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+9. In a video game, there's a class responsible for handling different enemy types and their behaviors. As new enemies are introduced, the developer has to add a new if-else block to handle the new enemy type. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+10. Joe Bloggs is working on a class that generates various types of notifications for a notification center. The class currently contains code for handling email notifications, SMS notifications, and app notifications. Addition of a new notification type requires modification of the class. Which SOLID principle is violated in this scenario?
+
+Ans: Open/closed
+
+11. In a geometric shapes library, there's a base class Shape with derived classes Rectangle and Circle . The Shape class has the methods setBreadth() and
+setLength() . These methods work for the Rectangle class, but are not applicable for the Circle class. The developer overrides these methods in the
+Circle class and throws an exception when they are called. Which SOLID principle is violated in this scenario?
+
+Ans: Liskov substitution
+
+12. In an educational software, there's a base class Course and derived classes MathCourse and ScienceCourse . The Course class has a method called performLabExperiment() . The ScienceCourse class implements this method, but the MathCourse class can not since it does not involve lab experiments. The developer overrides this method in the MathCourse class and leaves it empty. Which SOLID principle is violated in this scenario?
+
+Ans: Liskov substitution
+
+13. In a software application, there's a base class DatabaseConnection with derived classes MySQLConnection and OracleConnection . The DatabaseConnection
+class has an abstract method called createMaterialisedView . The MySQLConnection class cannot implement this method since MySQL does not
+support materialised views. The developer overrides this method in the MySQLConnection class and throws an exception when it is called. Which SOLID
+principle is violated in this scenario?
+
+Ans: Liskov substitution
+
+14. In a software application, there's a base class DatabaseConnection with derived classes MySQLConnection and OracleConnection . The DatabaseConnection
+class has an abstract method called createMaterialisedView . The MySQLConnection class cannot implement this method since MySQL does not
+support materialised views. The developer overrides this method in the MySQLConnection class and throws an exception when it is called. Which SOLID
+principle is violated in this scenario?
+
+Ans: Liskov substitution
+
+15. Joe Bloggs is designing a distributed system where components communicate over a network. He has a base class CommunicationModule and derived classes TCPCommunication and UDPCommunication . The TCPCommunication class uses TCP protocol, while the UDPCommunication class uses UDP protocol. There is a common method terminateConnection in the base class that is used to close the connection. A UDP connection cannot be closed, so the UDPCommunication class throws an exception when terminateConnection is called. Which SOLID principle is violated in this scenario?
+
+Ans: Liskov substitution
+
+16. In a software application, there's an interface called IShape with methods draw() , resize() , and rotate() . The interface is implemented by classes such as Rectangle , Circle , and Triangle . The Rectangle class implements all the methods, while the Circle class implements only the draw() method. The Triangle class implements only the draw() and rotate() methods. Due to the bulky interface, all the classes have to implement all the methods, even if they are not applicable. Which SOLID principle is violated in this scenario?
+
+Ans: Interface segregation
+
+17. In a software application, there's an interface called IEmployee with methods calculateSalary() , calculateTax() , and calculateBonus() . The interface is implemented by classes such as FullTimeEmployee and PartTimeEmployee. The FullTimeEmployee class implements all the methods, while the PartTimeEmployee class implements only the calculateSalary() method. Since the interface has multiple methods, all the classes have to implement all the methods, even if they are not applicable. Which SOLID principle is violated in this scenario?
+
+Ans: Interface segregation
+
+18. Joe Bloggs is working on a software project that involves creating interfaces for various components. He notices that one of the interfaces, IDataProcessor , has multiple methods including processData , saveData , and generateReport . Not all data processors need to generate reports, but the interface forces them to implement the method. Which SOLID principle is violated in this scenario?
+
+Ans: Interface segregation
+
+19. Joe Bloggs is developing a financial application that needs to retrieve exchange rates from external APIs. He is using the Fixer APIs to get the exchange rates. He is designing a ExchangeRateService class that has a reference to the external API class (FixerAPIClient). The ExchangeRateService class is tightly coupled to the Fixer API, and if the application needs to switch to a different API, the ExchangeRateService class will need to be modified. Which SOLID principle is violated in this scenario?
+
+Ans: Dependency inversion
+
+20. Joe Bloggs is building a logging framework for an application. He is designing a Logger class that writes log messages to the MySQL database. The file has a reference to the MySQL database class MySQLDatabase . If the application needs to switch to a different database, the Logger class will need to be modified due to the tight coupling with MySQLDatabase . Which SOLID principle is violated in this scenario?
+
+Ans: Dependency inversion
+
+21. In a game engine, Joe Bloggs is creating a rendering module named Renderer that directly interfaces with the graphics hardware to display 3D objects. At the moment, the Renderer class uses the OpenGLRenderer directly as the rendering engine. Later on, Joe wants to add support for DirectX rendering, but he realizes that the Renderer class is tightly coupled to OpenGLRenderer . Which SOLID principle is violated in this scenario?
+
+Ans: Dependency inversion

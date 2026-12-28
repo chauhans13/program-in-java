@@ -3,53 +3,44 @@ package scaler.Core_Skills_and_Curriculum.Module_2_Introduction_to_Problem_Solvi
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/**
- *Problem Description
- * Given an array, arr[] of size N, the task is to find the count of array indices such that removing an element from these indices makes the sum of even-indexed and odd-indexed array elements equal.
- *
- *
- *
- * Problem Constraints
- * 1 <= N <= 105
- * -105 <= A[i] <= 105
- * Sum of all elements of A <= 109
- *
- *
- * Input Format
- * First argument contains an array A of integers of size N
- *
- *
- * Output Format
- * Return the count of array indices such that removing an element from these indices makes the sum of even-indexed and odd-indexed array elements equal.
- *
- *
- *
- * Example Input
- * Input 1:
- * A = [2, 1, 6, 4]
- * Input 2:
- *
- * A = [1, 1, 1]
- *
- *
- * Example Output
- * Output 1:
- * 1
- * Output 2:
- *
- * 3
- *
- *
- * Example Explanation
- * Explanation 1:
- * Removing arr[1] from the array modifies arr[] to { 2, 6, 4 } such that, arr[0] + arr[2] = arr[1].
- * Therefore, the required output is 1.
- * Explanation 2:
- *
- * Removing arr[0] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
- * Removing arr[1] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
- * Removing arr[2] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
- * Therefore, the required output is 3.
+/*
+Problem Description
+Given an array, arr[] of size N, the task is to find the count of array indices such that removing an element from these indices makes the sum of even-indexed and odd-indexed array elements equal.
+
+Problem Constraints
+1 <= N <= 105
+-105 <= A[i] <= 105
+Sum of all elements of A <= 109
+
+Input Format
+First argument contains an array A of integers of size N
+
+Output Format
+Return the count of array indices such that removing an element from these indices makes the sum of even-indexed and odd-indexed array elements equal.
+
+Example Input
+Input 1:
+A = [2, 1, 6, 4]
+Input 2:
+
+A = [1, 1, 1]
+
+Example Output
+Output 1:
+1
+Output 2:
+3
+
+Example Explanation
+Explanation 1:
+Removing arr[1] from the array modifies arr[] to { 2, 6, 4 } such that, arr[0] + arr[2] = arr[1].
+Therefore, the required output is 1.
+Explanation 2:
+
+Removing arr[0] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
+Removing arr[1] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
+Removing arr[2] from the given array modifies arr[] to { 1, 1 } such that arr[0] = arr[1]
+Therefore, the required output is 3.
  */
 public class SpecialIndex {
 
@@ -58,9 +49,43 @@ public class SpecialIndex {
         SpecialIndex specialIndex = new SpecialIndex();
         ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(2, 1, 6, 4));
        // ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(1, 1, 1));
-        System.out.println("Special Count (Even Index and old index is sum equal)="+specialIndex.calculateSpecialSum(arr));
+        //System.out.println("Special Count (Even Index and old index is sum equal)="+specialIndex.calculateSpecialSum(arr));
+        System.out.println("calculateSpecialIndex (Count of Even Index sum and old index sum is)="+specialIndex.calculateSpecialIndex(arr));
     }
 
+    public int calculateSpecialIndex(ArrayList<Integer> arr){
+        int specialIndexCount = 0;
+        if(arr.size() ==1)
+            return specialIndexCount;
+        ArrayList<Long> pf_even = new ArrayList<>();
+        pf_even.add(0, Long.valueOf(arr.get(0)));
+        ArrayList<Long> pf_odd = new ArrayList<>();
+        pf_odd.add(0,0l);
+        for(int i=1;i<arr.size();i++){
+            if(i%2==0){
+                pf_even.add(i,pf_even.get(i-1) + arr.get(i));
+                pf_odd.add(i,pf_odd.get(i-1));
+            }else{
+                pf_even.add(i,pf_even.get(i-1));
+                pf_odd.add(i,pf_odd.get(i-1) + arr.get(i));
+            }
+        }
+
+        long sum_of_odd = 0;
+        long sum_of_even = 0;
+        for(int i=0;i<arr.size();i++){
+            if(i == 0){
+               sum_of_even =   (pf_odd.get(pf_odd.size()-1) - pf_odd.get(i));
+               sum_of_odd  =  (pf_even.get(pf_even.size()-1) - pf_even.get(i));
+            }else {
+                sum_of_even = (pf_even.get(i-1) + (pf_odd.get(pf_odd.size()-1) - pf_odd.get(i)));
+                sum_of_odd  =  (pf_odd.get(i-1) + (pf_even.get(pf_even.size()-1) - pf_even.get(i)));
+            }
+            if(sum_of_odd == sum_of_even)
+                specialIndexCount ++;
+        }
+        return specialIndexCount;
+    }
     public int calculateSpecialSum(ArrayList<Integer> arr){
         if(arr.size() ==1)
             return 1;
@@ -69,18 +94,6 @@ public class SpecialIndex {
         int count = 0;
         ArrayList<Long> oldPrefixSum = new ArrayList<>();
         ArrayList<Long> evenPrefixSum = new ArrayList<>();
-// long even = 0, odd = 0;
-// for(int i=0; i<arr.size(); i++) {
-//     int val = arr.get(i);
-//     if(i % 2 == 0) {
-//         even += val;
-//     } else {
-//         odd += val;
-//     }
-//     evenPrefixSum.add(even);
-//     oldPrefixSum.add(odd);
-// }
-
         evenPrefixSum.add(Long.valueOf(arr.get(0)));
         evenPrefixSum.add(evenPrefixSum.get(evenPrefixSum.size() - 1));
         oldPrefixSum.add(0L);
@@ -96,31 +109,18 @@ public class SpecialIndex {
             }
         }
         for(int i=0; i<arr.size();i++) {
-
             int oldCount = 0;
-
             int evenCount = 0;
-
             if(i == 0){
-
                 oldCount = (int) (evenPrefixSum.get(evenPrefixSum.size() -1) - evenPrefixSum.get(i));
-
                 evenCount = (int) (oldPrefixSum.get(oldPrefixSum.size() -1) - oldPrefixSum.get(i));
-
             }else {
-
                 oldCount = (int) (oldPrefixSum.get(i -1) + (evenPrefixSum.get(evenPrefixSum.size() -1) - evenPrefixSum.get(i)));
-
                 evenCount = (int) (evenPrefixSum.get(i - 1) + (oldPrefixSum.get(oldPrefixSum.size() -1) - oldPrefixSum.get(i)));
-
             }
-
             if(oldCount == evenCount)
-
                 count ++;
-
         }
-
         return count;
     }
     public ArrayList<Long> calculatePrefixSum(ArrayList<Integer> arr, String type){

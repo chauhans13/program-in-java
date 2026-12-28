@@ -1,0 +1,16 @@
+# cd /ppsr/backup (prod) 
+1)for (only data) backup ppsr_one_time_subscription table.
+# /usr/edb/as12/bin/pg_dump -Fc --data-only  -h 10.27.136.241 -p 5444 -U ppsr_db_admin  -W -d ppsrofflinedb -t ppsr_one_time_subscription > data_ppsr_one_time_subscription_Prod_$(date +%d-%m-%Y).sql
+2)for table backup .
+/usr/edb/as12/bin/pg_dump -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb -t ppsr_one_time_subscription > ppsr_one_time_subscription_table_Prod_$(date +%d-%m-%Y).sql
+3)create Partition ppsr_one_time_subscription script.
+psql -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb -t ppsr_one_time_subscription < ppsr_one_time_subscription_script.sql
+4) restore ppsr_one_time_subscription data only.
+pg_restore --data-only -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb -t ppsr_one_time_subscription < data_ppsr_one_time_subscription_Prod_$(date +%d-%m-%Y).sql
+
+5) login db to verify above steps
+psql -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb
+ 6)create index in ppsr_renewal.
+psql -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb -f index_ppsr_renewal_table.txt
+7)create index in ppsr_one_time_subscription. 
+psql -h 10.27.136.241 -p5444 -U ppsr_db_admin -d ppsrofflinedb -f index_ppsr_one_time_sub_table.txt

@@ -1,0 +1,138 @@
+------------------- Pre Expiry Notification Starts -------------------------------
+drop table if exists ppsr_notification_reminder;
+do $$
+declare
+x varchar(20);
+arr varchar(20)[] := array['ACTIVE','INACTIVE','SUSPENDED','CANCELLED','PREACT1', 'PREACT2','READY_TO_INACTIVE'];
+begin raise notice 'Started';
+
+CREATE TABLE if not exists public.ppsr_notification_reminder
+(
+    reminder_id bigint NOT NULL,
+    transaction_id character varying(32) COLLATE pg_catalog."default",
+    product_id character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    ruleset_name character varying(128) COLLATE pg_catalog."default",
+    reminder_count smallint,
+    reminder_status character varying(20) COLLATE pg_catalog."default",
+    last_reminder_on timestamp without time zone,
+    next_reminder_on timestamp without time zone,
+    created_on timestamp without time zone,
+    modified_on timestamp without time zone,
+    created_by character varying(10) COLLATE pg_catalog."default",
+    modified_by character varying(10) COLLATE pg_catalog."default",
+    reason character varying(128) COLLATE pg_catalog."default",
+    msisdn bigint NOT NULL,
+    simulator BOOLEAN,
+    row_id CHARACTER VARYING(20),
+    sim_id CHARACTER VARYING (30),
+    external_id character varying(32) COLLATE pg_catalog."default",
+    subscription_status character varying(20) COLLATE pg_catalog."default"
+) PARTITION BY LIST ("right"((msisdn)::text, 1));
+
+ALTER TABLE public.ppsr_notification_reminder
+    OWNER to postgres;
+
+CREATE SEQUENCE if not exists public.seq_reminder_id
+    INCREMENT 1
+    START 1
+    MINVALUE 1
+    MAXVALUE 9223372036854775807
+    CACHE 1;
+
+for segment in 0..9 loop raise notice 'Segment %',
+segment ;
+
+execute FORMAT ('CREATE TABLE public.ppsr_notification_reminder_segment_%1$s PARTITION OF public.ppsr_notification_reminder
+    FOR VALUES IN (%1$s)
+    PARTITION BY LIST (subscription_status)',segment);
+
+execute FORMAT ('ALTER TABLE public.ppsr_notification_reminder_segment_%1$s
+    OWNER to postgres',segment);
+
+    for i in array_lower(arr, 1) .. array_upper(arr, 1) loop
+	  x = arr[i];
+	  raise notice 'segment % value % % x %',segment,i,arr[i],x;
+	 	execute FORMAT ('CREATE TABLE public.ppsr_notification_reminder_segment_%1$s_%2$s PARTITION OF public.ppsr_notification_reminder_segment_%1$s
+    		FOR VALUES IN (''%2$s'')', segment,x);
+    	execute FORMAT ('ALTER TABLE public.ppsr_notification_reminder_segment_%1$s_%2$s
+    		OWNER to postgres',segment,x);
+	 end loop;
+
+end loop;
+
+raise notice 'End';
+end;
+
+$$;
+
+
+drop table if exists ppsr_notification_reminder_aud;
+
+do $$
+declare
+startYear integer := 2023;
+endYear integer := 2024;
+begin raise notice 'Started';
+
+CREATE TABLE if not exists public.ppsr_notification_reminder_aud
+(
+    reminder_id bigint NOT NULL,
+    transaction_id character varying(32) COLLATE pg_catalog."default",
+    product_id character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    ruleset_name character varying(128) COLLATE pg_catalog."default",
+    reminder_count smallint,
+    reminder_status character varying(20) COLLATE pg_catalog."default",
+    last_reminder_on timestamp without time zone,
+    next_reminder_on timestamp without time zone,
+    created_on timestamp without time zone,
+    modified_on timestamp without time zone,
+    created_by character varying(10) COLLATE pg_catalog."default",
+    modified_by character varying(10) COLLATE pg_catalog."default",
+    reason character varying(128) COLLATE pg_catalog."default",
+    msisdn bigint NOT NULL,
+    simulator BOOLEAN,
+    row_id CHARACTER VARYING(20),
+    sim_id CHARACTER VARYING (30),
+    external_id character varying(32) COLLATE pg_catalog."default",
+    subscription_status character varying(20) COLLATE pg_catalog."default",
+    rev integer NOT NULL,
+    revtype smallint
+)partition by range (date_part('year' :: text, modified_on));
+ALTER TABLE public.ppsr_notification_reminder_aud
+    OWNER to postgres;
+
+
+-- Creating partitions of table for next 10 years
+ for year in startYear..endYear loop raise notice 'Year %',
+year ;
+
+execute FORMAT ('CREATE TABLE public.ppsr_notification_reminder_aud_%1$s PARTITION OF public.ppsr_notification_reminder_aud
+    FOR VALUES FROM (%1$s) TO (%2$s) PARTITION BY RANGE (date_part(''month''::text, modified_on))',year,year + 1);
+
+execute FORMAT ('ALTER TABLE public.ppsr_notification_reminder_aud_%1$s
+    		OWNER to postgres',year);
+
+for month in 1..12 loop
+raise notice 'Month %', month ;
+execute FORMAT ('CREATE TABLE public.ppsr_notification_reminder_aud_%1$s_%2$s PARTITION OF public.ppsr_notification_reminder_aud_%1$s
+    FOR VALUES FROM (%2$s) TO (%3$s) PARTITION BY RANGE (date_part(''day''::text, modified_on))',year,month,month + 1);
+execute FORMAT ('ALTER TABLE public.ppsr_notification_reminder_aud_%1$s_%2$s
+    		OWNER to postgres',year,month);
+
+for day in 1..31 loop
+raise notice 'Day %', day ;
+execute FORMAT ('CREATE TABLE public.ppsr_notification_reminder_aud_%1$s_%2$s_%3$s PARTITION OF public.ppsr_notification_reminder_aud_%1$s_%2$s
+    FOR VALUES FROM (%3$s) TO (%4$s)',year,month,day,day + 1);
+execute FORMAT ('ALTER TABLE public.ppsr_notification_reminder_aud_%1$s_%2$s_%3$s
+    		OWNER to postgres',year,month,day);
+
+
+end loop;
+end loop;
+end loop;
+
+raise notice 'End';
+end;
+
+$$;
+------------------- Pre Expiry Notification Ends -------------------------------

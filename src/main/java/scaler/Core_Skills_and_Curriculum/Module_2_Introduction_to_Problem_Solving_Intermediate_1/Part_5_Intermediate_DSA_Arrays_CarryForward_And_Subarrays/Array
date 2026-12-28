@@ -1,0 +1,19 @@
+1. Given A = [1, -2, 5, 2, -1, 6]. Choose all the valid subarrays of the array
+    Option:
+            [5, 2, -1]
+            [-2, -1, 6]
+            [1, -2, 5, 2]
+            [6]
+    output:  [5, 2, -1], [1, -2, 5, 2],[6]
+2. Given an array of size 21, find the total number of subarrays of the array.
+    Option: 254
+            231
+            369
+            441
+    output:  231
+3. Given a string A = "amazon", find the number of subarrays starting with the character 'a'.
+   Option: 4
+           6
+           10
+           12
+   output: 10

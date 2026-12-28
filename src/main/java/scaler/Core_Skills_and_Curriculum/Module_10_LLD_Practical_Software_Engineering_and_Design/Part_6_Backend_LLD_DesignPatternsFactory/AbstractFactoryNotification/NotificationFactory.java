@@ -1,0 +1,15 @@
+package scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryNotification;
+
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryNotification.notification.Notification;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryNotification.sender.NotificationSender;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryNotification.template.NotificationTemplate;
+
+public abstract class NotificationFactory {
+    public abstract NotificationType notificationType();
+
+    public abstract Notification createNotification(String recipient, String sender, NotificationTemplate template);
+    public abstract NotificationTemplate createTemplate(String templateName);
+    public abstract NotificationSender createSender(Notification notification);
+
+
+}

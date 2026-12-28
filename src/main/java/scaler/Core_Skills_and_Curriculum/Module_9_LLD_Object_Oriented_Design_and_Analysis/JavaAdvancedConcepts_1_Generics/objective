@@ -1,0 +1,68 @@
+1. What does the "extends" keyword signify in the context of Java generics?
+It specifies a lower bound for a type parameter.
+
+It restricts the use of wildcard types.
+
+It indicates inheritance for a generic class.
+
+ correct ->It denotes an upper bound for a type parameter.
+
+2. How does a wildcard "?" behave in Java generics?
+correct -> It represents an unknown type.
+
+It can be used as a type parameter.
+
+It specifies an upper bound for the type parameter.
+
+It denotes a specific type within a generic class.
+
+3. public class Box<T> {
+       // class implementation
+   }
+
+   correct -> Type parameter
+
+   Generic instance
+
+   Class name
+
+   Class type
+
+ 4. What is the purpose of using bounded wildcards in Java generics?
+
+    To allow any type to be passed as an argument
+
+   correct ->  To restrict the type of objects that can be used
+
+    To enforce type safety in generic classes
+
+    To simplify the syntax of generic declarations
+
+  5. Suppose you are writing a generic method to return the first element of a list. What will be the correct method declaration.
+
+   correct -> public static T getFirstElement(List list)
+
+  public static T getFirstElement(List list)
+
+  public static void getFirstElement(List list)
+
+  public static void getFirstElement(List list)
+
+  6. When is it appropriate to use wildcards with an upper bound in Java generics?
+  To allow any type as a method parameter
+
+     correct ->When the method should work with specific subclasses
+
+  When the method should work with any object type
+
+  To specify a lower limit on the allowed types
+
+  7. Which of the following is a benefit of using generics in Java?
+
+Improved performance
+
+correct -> Type safety
+
+Dynamic typing
+
+Reduced code complexity

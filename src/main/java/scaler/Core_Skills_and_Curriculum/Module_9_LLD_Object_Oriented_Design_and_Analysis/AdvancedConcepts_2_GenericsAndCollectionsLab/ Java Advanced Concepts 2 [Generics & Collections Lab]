@@ -1,0 +1,76 @@
+1. Which of the following classes doesn’t implement the List interface (directly or indirectly)
+Vector
+
+Stack
+
+ArrayList
+
+correct -> PriorityQueue
+
+2. Consider the following two statements about Vector, ArrayList and LinkedList
+
+   1. Both vector and arraylist are dynamic arrays but the vector is thread-safe while arraylist is not
+   2. Both arraylist and linkedlist can grow dynamically but memory in an arraylist is contiguous while not so in linkedlist
+   Which of the following is correct?
+
+  Both 1 and 2 are true
+
+  Only 1 is true
+
+  Only 2 is true
+
+ correct -> Both 1 and 2 are false
+
+ 3. Which of the following is thread-safe?
+ ArrayList
+
+ HashMap
+
+ correct ->Hashtable
+
+ LinkedList
+
+ 4. Which of the following require the elements passed to implement Comparable interface?
+ HashSet
+
+ ArrayDeque
+
+  correct -> TreeSet
+
+ Stack
+
+ 5. What should go inside <> if you want to write a generic compare method?
+
+    public static <_____> int compare(T a, T b) {
+       return a.compareTo(b);
+    T
+
+    ?
+
+    correct ->  T extends Comparable
+
+    T extends Comparator
+ 6. Consider the following two statements about HashSet and TreeSet
+
+    The underlying data structure for a HashSet is hashtable
+    The underlying data structure for a TreeSet is Red-Black Tree
+    Which of the following is correct?
+
+  correct -> Both 1 and 2 are true
+
+  Only 1 is true
+
+  Only 2 is true
+
+  Both 1 and 2 are false
+
+  7. What is the loading factor in a HashSet?
+   correct -> Average number of elements per bucket in underlying data structure
+
+  Total number of buckets
+
+  Total number of elements
+
+  None of the above
+
+

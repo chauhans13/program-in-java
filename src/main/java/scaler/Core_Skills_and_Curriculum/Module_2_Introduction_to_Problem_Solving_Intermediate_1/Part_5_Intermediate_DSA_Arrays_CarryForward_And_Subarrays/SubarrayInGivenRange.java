@@ -3,56 +3,99 @@ package scaler.Core_Skills_and_Curriculum.Module_2_Introduction_to_Problem_Solvi
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/**
- * Problem Description
- * Given an array A of length N, return the subarray from B to C.
- *
- *
- * Problem Constraints
- * 1 <= N <= 105
- *
- * 1 <= A[i] <= 109
- *
- * 0 <= B <= C < N
- *
- *
- *
- * Input Format
- * The first argument A is an array of integers
- *
- * The remaining argument B and C are integers.
- *
- *
- *
- * Output Format
- * Return a subarray
- *
- *
- * Example Input
- * Input 1:
- * A = [4, 3, 2, 6]
- * B = 1
- * C = 3
- * Input 2:
- *
- * A = [4, 2, 2]
- * B = 0
- * C = 1
- *
- *
- * Example Output
- * Output 1:
- * [3, 2, 6]
- * Output 2:
- *
- * [4, 2]
- *
- *
- * Example Explanation
- * Explanation 1:
- * The subarray of A from 1 to 3 is [3, 2, 6].
- * Explanation 2:
- * The subarray of A from 0 to 1 is [4, 2].
+/*
+Problem Description
+Given an array A of length N, return the subarray from B to C.
+
+
+Problem Constraints
+1 <= N <= 105
+
+1 <= A[i] <= 109
+
+0 <= B <= C < N
+
+
+
+Input Format
+The first argument A is an array of integers
+
+The remaining argument B and C are integers.
+
+
+
+Output Format
+Return a subarray
+
+
+Example Input
+Input 1:
+A = [4, 3, 2, 6]
+B = 1
+C = 3
+Input 2:
+
+A = [4, 2, 2]
+B = 0
+C = 1
+
+
+Example Output
+Output 1:
+[3, 2, 6]
+Output 2:
+
+[4, 2]
+
+
+Example Explanation
+Explanation 1:
+The subarray of A from 1 to 3 is [3, 2, 6].
+Explanation 2:
+The subarray of A from 0 to 1 is [4, 2].
+ */
+
+//====================== General All subarray
+/*
+Problem Description
+You are given an array A of N integers.
+Return a 2D array consisting of all the subarrays of the array
+
+Note : The order of the subarrays in the resulting 2D array does not matter.
+
+
+Problem Constraints
+1 <= N <= 100
+1 <= A[i] <= 105
+
+
+Input Format
+First argument A is an array of integers.
+
+
+Output Format
+Return a 2D array of integers in any order.
+
+
+Example Input
+Input 1:
+A = [1, 2, 3]
+Input 2:
+A = [5, 2, 1, 4]
+
+
+Example Output
+Output 1:
+[[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]
+Output 2:
+[[1 ], [1 4 ], [2 ], [2 1 ], [2 1 4 ], [4 ], [5 ], [5 2 ], [5 2 1 ], [5 2 1 4 ] ]
+
+
+Example Explanation
+For Input 1:
+All the subarrays of the array are returned. There are a total of 6 subarrays.
+For Input 2:
+All the subarrays of the array are returned. There are a total of 10 subarrays.
  */
 public class SubarrayInGivenRange {
 
@@ -64,6 +107,7 @@ public class SubarrayInGivenRange {
         // ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(2, 6, 1, 6, 9));
        // System.out.println("Find Subarray In Given Range="+subArrray.findSubarrayInGivenRange(arr,lowerIndex,higherIndex));
         ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(1, 2, 3));
+        subArrray.printAllSubarray(arr);
         //System.out.println("Find Subarray In Given Range="+subArrray.findAllSubarray(arr));
        subArrray.bruteforseSumAllSubarray(arr);
         //subArrray.prefixSumAllSubarray(arr);
@@ -95,6 +139,16 @@ public class SubarrayInGivenRange {
         }
 
         return subArray;
+    }
+
+    private void printAllSubarray(ArrayList<Integer> arr) {
+        for(int i=0;i<arr.size();i++){
+            System.out.println(i);
+             for(int j=i+1;j<arr.size();j++){
+                 System.out.println(i+" "+j);
+                }
+            }
+
     }
     private void bruteforseSumAllSubarray(ArrayList<Integer> arr) {
         ArrayList<ArrayList<Integer>> subArray = new ArrayList<>();

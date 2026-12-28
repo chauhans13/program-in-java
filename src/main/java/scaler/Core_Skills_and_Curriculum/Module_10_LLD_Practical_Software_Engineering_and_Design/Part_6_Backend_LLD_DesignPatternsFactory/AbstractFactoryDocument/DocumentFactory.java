@@ -1,0 +1,15 @@
+package scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryDocument;
+
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryDocument.parser.DocumentParser;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryDocument.printer.DocumentPrinter;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_6_Backend_LLD_DesignPatternsFactory.AbstractFactoryDocument.processor.DocumentProcessor;
+
+public abstract class DocumentFactory {
+    public abstract DocumentType supportsType();
+
+    // Abstract methods for creating different parts of a document
+    public abstract DocumentProcessor createProcessor(String documentName);
+    public abstract DocumentParser createParser(String path);
+    public abstract DocumentPrinter createPrinter(DocumentProcessor processor);
+
+}

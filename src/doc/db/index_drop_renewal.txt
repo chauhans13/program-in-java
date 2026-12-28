@@ -1,0 +1,143 @@
+CREATE INDEX IF NOT EXISTS ppsr_renewal_order_id_idx ON ppsr_renewal (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_service_registry_id_idx ON ppsr_renewal (service_registry_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_subscription_status_idx ON ppsr_renewal (subscription_status);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_next_renewal_date_idx ON ppsr_renewal_segment_0 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_external_id_idx ON ppsr_renewal_segment_0 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_next_renewal_date_idx ON ppsr_renewal_segment_1 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_external_id_idx ON ppsr_renewal_segment_1 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_next_renewal_date_idx ON ppsr_renewal_segment_2 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_external_id_idx ON ppsr_renewal_segment_2 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_next_renewal_date_idx ON ppsr_renewal_segment_3 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_external_id_idx ON ppsr_renewal_segment_3 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_next_renewal_date_idx ON ppsr_renewal_segment_4 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_external_id_idx ON ppsr_renewal_segment_4 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_next_renewal_date_idx ON ppsr_renewal_segment_5 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_external_id_idx ON ppsr_renewal_segment_5 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_next_renewal_date_idx ON ppsr_renewal_segment_6 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_external_id_idx ON ppsr_renewal_segment_6 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_next_renewal_date_idx ON ppsr_renewal_segment_7 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_external_id_idx ON ppsr_renewal_segment_7 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_next_renewal_date_idx ON ppsr_renewal_segment_8 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_external_id_idx ON ppsr_renewal_segment_8 (external_id);
+
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_next_renewal_date_idx ON ppsr_renewal_segment_9 (next_renewal_date);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_external_id_idx ON ppsr_renewal_segment_9 (external_id);
+
+DROP INDEX IF EXISTS idx_ppsr_renewal_renewal_status;
+DROP INDEX IF EXISTS idx_ppsr_renewal_txn_id;
+DROP INDEX IF EXISTS ppsr_renewal_created_by_index;
+DROP INDEX IF EXISTS ppsr_renewal_id_index;
+DROP INDEX IF EXISTS ppsr_renewal_master_rule_id_created_by_index;
+DROP INDEX IF EXISTS ppsr_renewal_product_id_created_by_index;
+DROP INDEX IF EXISTS msisdn_ppsr_renewal_index;
+DROP INDEX IF EXISTS ppsr_renewal_ruleset_name_index;
+DROP INDEX IF EXISTS idx_ppsr_renewal_product_id;
+DROP INDEX IF EXISTS idx_ppsr_renewal_ruleset_name;
+DROP INDEX IF EXISTS ppsr_renewal_segment_0_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_1_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_2_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_3_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_4_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_5_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_6_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_7_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_8_ruleset_name_idx1;
+DROP INDEX IF EXISTS ppsr_renewal_segment_9_ruleset_name_idx1;
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_ppsr_renewal_id_idx ON ppsr_renewal_segment_0 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_msisdn_idx ON ppsr_renewal_segment_0 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_renewal_status_idx ON ppsr_renewal_segment_0 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_transaction_id_idx ON ppsr_renewal_segment_0 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_product_id_idx ON ppsr_renewal_segment_0 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_order_id_idx ON ppsr_renewal_segment_0 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_0_ruleset_name_idx ON ppsr_renewal_segment_0 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_ppsr_renewal_id_idx ON ppsr_renewal_segment_1 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_msisdn_idx ON ppsr_renewal_segment_1 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_renewal_status_idx ON ppsr_renewal_segment_1 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_transaction_id_idx ON ppsr_renewal_segment_1 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_product_id_idx ON ppsr_renewal_segment_1 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_order_id_idx ON ppsr_renewal_segment_1 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_1_ruleset_name_idx ON ppsr_renewal_segment_1 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_ppsr_renewal_id_idx ON ppsr_renewal_segment_2 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_msisdn_idx ON ppsr_renewal_segment_2 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_renewal_status_idx ON ppsr_renewal_segment_2 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_transaction_id_idx ON ppsr_renewal_segment_2 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_product_id_idx ON ppsr_renewal_segment_2 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_order_id_idx ON ppsr_renewal_segment_2 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_2_ruleset_name_idx ON ppsr_renewal_segment_2 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_ppsr_renewal_id_idx ON ppsr_renewal_segment_3 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_msisdn_idx ON ppsr_renewal_segment_3 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_renewal_status_idx ON ppsr_renewal_segment_3 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_transaction_id_idx ON ppsr_renewal_segment_3 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_product_id_idx ON ppsr_renewal_segment_3 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_order_id_idx ON ppsr_renewal_segment_3 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_3_ruleset_name_idx ON ppsr_renewal_segment_3 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_ppsr_renewal_id_idx ON ppsr_renewal_segment_4 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_msisdn_idx ON ppsr_renewal_segment_4 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_renewal_status_idx ON ppsr_renewal_segment_4 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_transaction_id_idx ON ppsr_renewal_segment_4 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_product_id_idx ON ppsr_renewal_segment_4 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_order_id_idx ON ppsr_renewal_segment_4 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_4_ruleset_name_idx ON ppsr_renewal_segment_4 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_ppsr_renewal_id_idx ON ppsr_renewal_segment_5 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_msisdn_idx ON ppsr_renewal_segment_5 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_renewal_status_idx ON ppsr_renewal_segment_5 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_transaction_id_idx ON ppsr_renewal_segment_5 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_product_id_idx ON ppsr_renewal_segment_5 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_order_id_idx ON ppsr_renewal_segment_5 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_5_ruleset_name_idx ON ppsr_renewal_segment_5 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_ppsr_renewal_id_idx ON ppsr_renewal_segment_6 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_msisdn_idx ON ppsr_renewal_segment_6 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_renewal_status_idx ON ppsr_renewal_segment_6 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_transaction_id_idx ON ppsr_renewal_segment_6 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_product_id_idx ON ppsr_renewal_segment_6 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_order_id_idx ON ppsr_renewal_segment_6 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_6_ruleset_name_idx ON ppsr_renewal_segment_6 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_ppsr_renewal_id_idx ON ppsr_renewal_segment_7 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_msisdn_idx ON ppsr_renewal_segment_7 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_renewal_status_idx ON ppsr_renewal_segment_7 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_transaction_id_idx ON ppsr_renewal_segment_7 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_product_id_idx ON ppsr_renewal_segment_7 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_order_id_idx ON ppsr_renewal_segment_7 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_7_ruleset_name_idx ON ppsr_renewal_segment_7 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_ppsr_renewal_id_idx ON ppsr_renewal_segment_8 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_msisdn_idx ON ppsr_renewal_segment_8 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_renewal_status_idx ON ppsr_renewal_segment_8 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_transaction_id_idx ON ppsr_renewal_segment_8 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_product_id_idx ON ppsr_renewal_segment_8 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_order_id_idx ON ppsr_renewal_segment_8 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_8_ruleset_name_idx ON ppsr_renewal_segment_8 (ruleset_name);
+
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_ppsr_renewal_id_idx ON ppsr_renewal_segment_9 (ppsr_renewal_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_msisdn_idx ON ppsr_renewal_segment_9 (msisdn);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_renewal_status_idx ON ppsr_renewal_segment_9 (renewal_status);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_transaction_id_idx ON ppsr_renewal_segment_9 (transaction_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_product_id_idx ON ppsr_renewal_segment_9 (product_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_order_id_idx ON ppsr_renewal_segment_9 (order_id);
+CREATE INDEX IF NOT EXISTS ppsr_renewal_segment_9_ruleset_name_idx ON ppsr_renewal_segment_9 (ruleset_name);

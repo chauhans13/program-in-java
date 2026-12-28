@@ -1,0 +1,23 @@
+https://hackmd.io/@scaler-topics-main/BkoMbbCs6
+https://hackmd.io/@scaler-topics-main/ByCLU0No0
+https://hackmd.io/@scaler-topics-main/HJHF8AEiR
+https://hackmd.io/@scaler-topics-main/HkDjUREs0
+https://hackmd.io/@scaler-topics-main/ByFa8RViC
+https://hackmd.io/@scaler-topics-main/Syrpd0Nj0
+
+
+https://docs.google.com/document/d/19mWysmys4DdFfUtd97tCfiTziQuuubAxvSVRqvC2F5s/edit?tab=t.0#heading=h.jiajinych0wd
+https://docs.google.com/document/d/1HU9_0CsrIgvEMSVFCwG2t878rg5Bh60EgJF9d9puraU/edit?tab=t.0
+
+https://leetcode.com/studyplan/top-interview-150/
+
+
+[Installation]
+  Mysql
+     1. downlaod and install mySql
+	    https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/
+	 2. Download Workbench 
+        https://dev.mysql.com/doc/workbench/en/wb-installing.html
+     3. downlaod Sakila for praties
+        https://dev.mysql.com/doc/sakila/en/sakila-installation.html
+		

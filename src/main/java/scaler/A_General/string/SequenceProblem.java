@@ -1,5 +1,8 @@
 package scaler.A_General.string;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /*
   Sequence String
   - You are given string A and integer array B, each of size N. Each element in array denote the cost of
@@ -26,7 +29,7 @@ public class SequenceProblem {
         int [] B = {3,5,2,4,1,1};
         String C = "ab";
         System.out.println((-1*-1) % 20);
-        //System.out.println(findMinimumSum(A,B,C));
+        System.out.println(findMinCost(A,B,C));
     }
 
     private static int findMinimumSum(String a, int[] b, String c) {
@@ -40,4 +43,34 @@ public class SequenceProblem {
         }
         return sum;
     }
+
+    public static int findMinCost(String A, int[] B, String C) {
+        Map<Character, Integer> costMap = new HashMap<>();
+        int n = A.length();
+
+        for (int i = 0; i < n; i++) {
+            costMap.put(A.charAt(i), B[i]);
+        }
+
+        int cost = 0;
+        int i = 0, j = 0;
+
+        while (i < C.length()) {
+            char c = C.charAt(i);
+
+            if (!costMap.containsKey(c)) {
+                return -1; // Character not present in A
+            }
+
+            cost += costMap.get(c);
+            i++;
+
+            if (j < A.length() && A.charAt(j) == c) {
+                j++;
+            }
+        }
+
+        return cost;
+    }
+
 }

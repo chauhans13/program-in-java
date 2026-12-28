@@ -1,0 +1,22 @@
+package scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation;
+
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation.external.GoogleTranslateApi;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation.external.GoogleTranslationRequest;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation.external.MicrosoftTranslateApi;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation.langualteTrnaslateradapter.TranslationProviderAdapter;
+import scaler.Core_Skills_and_Curriculum.Module_10_LLD_Practical_Software_Engineering_and_Design.Part_7_Backend_LLD_DesignPatternsAdapterAndFacadeDesignPattern.adapter.LanguageTranslation.langualteTrnaslateradapter.TranslationRequest;
+
+public class TranslationManager {
+
+    public String translate(String text, String sourceLanguage, String targetLanguage, String provider) {
+
+        TranslationRequest translationRequest = new TranslationRequest();
+        translationRequest.setText(text);
+        translationRequest.setSourceLanguage(sourceLanguage);
+        translationRequest.setTargetLanguage(targetLanguage);
+        TranslationProviderAdapter translationProviderAdapter = Plateform.getProvider(provider);
+        return translationProviderAdapter.translate(translationRequest);
+
+    }
+
+}
